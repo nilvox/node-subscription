@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   update:
-    name: Fetch, validate and publish subscriptions
+    name: Fetch all sources, dedupe and save pool
     runs-on: ubuntu-latest
     timeout-minutes: 55
     env:
@@ -36,10 +36,8 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Download mihomo
-        run: python3 scripts/fetch_mihomo.py /tmp/mihomo
-      - name: Fetch sources, validate every node, build outputs
-        run: python3 scripts/update.py --mihomo /tmp/mihomo
+      - name: Fetch sources, dedupe and save complete pool
+        run: python3 scripts/update.py --pool-only
       - name: Commit refreshed subscriptions
         run: |
           git config user.name "github-actions[bot]"
@@ -48,7 +46,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "chore: refresh free node subscriptions [skip ci]"
+            git commit -m "chore: refresh deduped node pool [skip ci]"
             git push
           fi
       - name: Configure GitHub Pages

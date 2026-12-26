@@ -19,12 +19,12 @@ GitHub Pages 访问较慢时，可直接使用仓库 raw 地址：
 
 ## 工作方式
 
-- **自动更新**：GitHub Actions 每 2 小时运行一次，也支持手动触发。
-- **多数据源**：`sources.json` 中维护 137 个公开节点数据源，包括 GitHub 节点聚合仓库、每日自动更新仓库，以及 `ermao.net` 等公开网站订阅入口；单源最多取 250 个候选，全局去重后每轮随机取样 150 个（可用环境变量 `SAMPLE_SIZE` 调整）交给 mihomo 验证，最多发布 150 个可用节点，避免单个巨型源占满结果或验证耗时过长。
-- **取样验证**：随机取样的候选交由 mihomo 逐个测速，依次尝试 `https://www.gstatic.com/generate_204` 与 `https://cp.cloudflare.com/generate_204`，任意一个成功才发布；每轮取样种子按小时变化，持续轮换覆盖节点池。
-- **去重**：聚合后先按节点配置全局去重（名称不影响判断），保留首次出现的配置；`dist/stats.json` 记录 `duplicates_removed` 与 `duplicate_groups`。
+- **自动抓取**：GitHub Actions 每 2 小时抓取全部 137 个公开数据源，解析后先全局去重，把完整的去重配置池保存到 `dist/all.yaml`，同时更新 `dist/pool-stats.json`；这一步不覆盖已验证订阅。
+- **多数据源**：`sources.json` 中维护 137 个公开节点数据源，包括 GitHub 节点聚合仓库、每日自动更新仓库，以及 `ermao.net` 等公开网站订阅入口；单源最多取 250 个候选。
+- **先完整去重再取样**：聚合后先按连接配置全局去重（标签、来源、显示名不影响判断），保留首次出现的配置；`stats.json`、`pool-stats.json` 记录 `duplicates_removed` 与 `duplicate_groups`。之后只从去重池里随机抽 150 个候选验证（环境变量 `SAMPLE_SIZE` 可调）。
+- **连通性验证**：由设备网络的本地 mihomo 加载抽样节点，通过 mihomo API 让每个节点真实访问 `https://www.gstatic.com/generate_204` 与 `https://cp.cloudflare.com/generate_204`（超时 5 秒），任意一个成功才算通过。验证必须在使用订阅的设备网络上跑，GitHub 国外 runner 的验证结果不能代表本地网络。
 - **节点命名**：发布节点统一命名为 `@yudievilla 国旗 国家/地区简称-序号`，例如 `@yudievilla 🇺🇸 US-01`。国家优先从节点名里的旗帜、中文国家/城市名或 ISO 简称识别；没有提示的通过服务器 IP 批量定位，失败用 `UN` 兜底。
-- **只发布可用节点**：本轮无可用节点时不会覆盖上一次结果。
+- **只发布可用节点**：验证通过的节点才改名为 `@yudievilla ...` 并写入订阅；无可用节点时保留上一次已验证结果。已验证订阅由本地 `scripts/publish_local.sh` 更新。
 - **输出格式**：Clash / Mihomo 完整配置（含自动测速策略组）、V2Ray base64 订阅、纯 URI 列表。
 - **支持协议**：Shadowsocks、VMess、VLESS（含 Reality）、Trojan、Hysteria2、TUIC、AnyTLS；转换为 Clash 时会跳过 Clash 不支持的传输方式。
 
@@ -47,11 +47,11 @@ python3 scripts/dedupe.py clash.yaml --in-place --report /tmp/duplicates.json
 
 - **Clash Verge Rev / FlClash / Clash Meta for Android**：添加配置 → URL → 粘贴 Clash 订阅地址。
 - **v2rayN / v2rayNG / NekoBox**：订阅设置 → 添加订阅 → 粘贴 V2Ray 订阅地址。
-- 订阅内容每 2 小时刷新一次，客户端定时更新即可。
+- 数据源池每 2 小时自动抓取去重；已验证订阅在设备网络抽样验证后更新。
 
 ## 说明
 
-- 免费公共节点稳定性没有保证，可能随时失效；仓库会在下一轮自动剔除失效节点。
+- 免费公共节点稳定性没有保证，可能随时失效；重新运行本地验证只会发布本次通过抽样的节点。
 - 所有节点均来自公开数据源，仅做聚合与可用性验证，不承诺速度、隐私或安全性。不要通过来历不明的免费节点登录账号、支付或传输敏感信息。
 - 对 TLS 节点默认开启 `skip-cert-verify`（接受自签名/过期证书），这是为了最大化免费节点可用率；对安全要求高的场景请改用可信节点。
 - 若某个数据源失效，会在 `dist/stats.json` 的 `source_status` 中记录错误，但不会影响其他源。
@@ -61,10 +61,11 @@ python3 scripts/dedupe.py clash.yaml --in-place --report /tmp/duplicates.json
 ```bash
 pip install -r requirements.txt
 python3 scripts/fetch_mihomo.py /tmp/mihomo
-python3 scripts/update.py --mihomo /tmp/mihomo
+python3 scripts/update.py --pool-only     # 抓取全部数据源 + 去重，只写 dist/all.yaml
+bash scripts/publish_local.sh             # 设备网络取样验证并发布订阅
 ```
 
-输出写入 `dist/`。仅解析数据源、不验证节点时可运行：
+`fetch_mihomo.py` 会按当前系统架构（arm64/amd64）下载对应的 mihomo。输出写入 `dist/`。仅解析数据源、不验证节点时可运行：
 
 ```bash
 python3 scripts/update.py --dry-run

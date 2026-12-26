@@ -24,6 +24,8 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 SOURCES_FILE = ROOT / "sources.json"
@@ -342,42 +344,105 @@ def main() -> int:
     if "--mihomo" in sys.argv:
         mihomo = sys.argv[sys.argv.index("--mihomo") + 1]
     dry = "--dry-run" in sys.argv
+    pool_only = "--pool-only" in sys.argv
+    validate_pool = "--validate-pool" in sys.argv
 
     sources = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))
-    log(f"loading {len(sources)} sources...")
     stats: list[dict[str, Any]] = []
     nodes: list[dict[str, Any]] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=FETCH_CONCURRENCY) as pool:
-        futures = [pool.submit(process_source, source) for source in sources]
-        for future in concurrent.futures.as_completed(futures):
-            stat = future.result()
-            label = stat.get("name")
-            if stat.get("error"):
-                log(f"  [ERR] {label}: {stat['error']}")
-            else:
-                log(f"  [OK]  {label}: parsed {stat['parsed']} -> {stat['nodes'] and len(stat['nodes']) or 0} kept")
-            stats.append({k: v for k, v in stat.items() if k != "nodes"})
-            nodes.extend(stat.get("nodes") or [])
+    pool_meta: dict[str, Any] = {}
+    if validate_pool:
+        pool_path = DIST / "all.yaml"
+        if not pool_path.exists():
+            log(f"FATAL: stored deduped pool not found: {pool_path}")
+            return 4
+        nodes = extract_nodes(pool_path.read_text(encoding="utf-8"))
+        meta_path = DIST / "pool-stats.json"
+        if meta_path.exists():
+            try:
+                pool_meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            except Exception:
+                pool_meta = {}
+        sources_total = int(pool_meta.get("sources") or len(sources))
+        sources_ok = int(pool_meta.get("sources_ok") or sources_total)
+        log(f"loaded stored deduped pool: {len(nodes)} nodes from {pool_path}")
+    else:
+        log(f"loading {len(sources)} sources...")
+        with concurrent.futures.ThreadPoolExecutor(max_workers=FETCH_CONCURRENCY) as pool:
+            futures = [pool.submit(process_source, source) for source in sources]
+            for future in concurrent.futures.as_completed(futures):
+                stat = future.result()
+                label = stat.get("name")
+                if stat.get("error"):
+                    log(f"  [ERR] {label}: {stat['error']}")
+                else:
+                    log(f"  [OK]  {label}: parsed {stat['parsed']} -> {stat['nodes'] and len(stat['nodes']) or 0} kept")
+                stats.append({k: v for k, v in stat.items() if k != "nodes"})
+                nodes.extend(stat.get("nodes") or [])
 
-    if dry:
-        log(f"parsed total {len(nodes)}; sample: {proxy_summary(nodes)}")
-        return 0
+        if dry:
+            log(f"parsed total {len(nodes)}; sample: {proxy_summary(nodes)}")
+            return 0
+        sources_total = len(sources)
+        sources_ok = sum(1 for s in stats if not s.get("error"))
 
     # Global dedupe: first occurrence wins; exact duplicate proxy configs are removed.
     public_nodes = [node for node in nodes if is_public_server(str(node.get("server") or ""))]
     deduped, duplicate_groups = dedupe_nodes(public_nodes)
-    duplicates_removed = len(public_nodes) - len(deduped)
+    if validate_pool:
+        duplicates_removed = int(pool_meta.get("duplicates_removed") or (len(public_nodes) - len(deduped)))
+        duplicate_group_count = int(pool_meta.get("duplicate_groups") or len(duplicate_groups))
+    else:
+        duplicates_removed = len(public_nodes) - len(deduped)
+        duplicate_group_count = len(duplicate_groups)
     log(
         f"unique candidates: {len(deduped)} "
-        f"(removed {duplicates_removed} duplicate configs in {len(duplicate_groups)} groups; "
+        f"(removed {duplicates_removed} duplicate configs in {duplicate_group_count} groups; "
         f"{proxy_summary(deduped)})"
     )
 
-    # Validate a random sample of the unique pool each run instead of every candidate.
+    if not validate_pool:
+        # Persist the complete deduplicated pool BEFORE any validation.
+        DIST.mkdir(parents=True, exist_ok=True)
+        pool_used = set(RESERVED_NAMES)
+        pool_proxies: list[dict[str, Any]] = []
+        for node in deduped:
+            item = dict(node)
+            item["name"] = make_unique_name(item.get("name"), pool_used)
+            pool_proxies.append(clash_proxy(item))
+        (DIST / "all.yaml").write_text(
+            yaml.safe_dump({"proxies": pool_proxies}, allow_unicode=True, sort_keys=False, width=100000),
+            encoding="utf-8",
+        )
+        now_pool = dt.datetime.now(dt.timezone.utc)
+        pool_payload = {
+            "updated_at": now_pool.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "updated_local": (now_pool + dt.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M:%S +08:00"),
+            "sources": len(sources),
+            "sources_ok": sum(1 for s in stats if not s.get("error")),
+            "candidates": len(deduped),
+            "duplicates_removed": duplicates_removed,
+            "duplicate_groups": duplicate_group_count,
+            "pool_file": "all.yaml",
+            "pool_note": "Complete deduplicated candidate pool saved before sampling/validation; not a tested subscription.",
+            "source_status": sorted(stats, key=lambda s: str(s.get("name"))),
+        }
+        (DIST / "pool-stats.json").write_text(
+            json.dumps(pool_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        log(f"saved complete deduped pool: {len(deduped)} unique nodes -> dist/all.yaml")
+        if pool_only:
+            log("DONE: pool-only mode; validation and published subscriptions left untouched")
+            return 0
+
+    # Validate a random sample of the unique pool; never validate the whole pool.
+    sample_seed = ""
     if len(deduped) > SAMPLE_SIZE:
-        seed_text = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H") + f":{SAMPLE_SIZE}"
-        sampled = random.Random(seed_text).sample(deduped, SAMPLE_SIZE)
-        log(f"sampled {len(sampled)} of {len(deduped)} unique candidates for validation (seed {seed_text})")
+        sample_seed = os.environ.get("SAMPLE_SEED") or (
+            dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M%S") + f":{SAMPLE_SIZE}"
+        )
+        sampled = random.Random(sample_seed).sample(deduped, SAMPLE_SIZE)
+        log(f"sampled {len(sampled)} of {len(deduped)} unique candidates for validation (seed {sample_seed})")
     else:
         sampled = list(deduped)
         log(f"validating all {len(sampled)} unique candidates (pool smaller than sample size {SAMPLE_SIZE})")
@@ -472,8 +537,6 @@ def main() -> int:
         ],
     }
 
-    import yaml
-
     DIST.mkdir(parents=True, exist_ok=True)
     (DIST / "clash.yaml").write_text(
         yaml.safe_dump(clash_config, allow_unicode=True, sort_keys=False, width=100000),
@@ -495,20 +558,31 @@ def main() -> int:
     stats_payload = {
         "updated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "updated_local": (now + dt.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M:%S +08:00"),
-        "sources": len(sources),
-        "sources_ok": sum(1 for s in stats if not s.get("error")),
+        "sources": sources_total,
+        "sources_ok": sources_ok,
         "candidates": len(deduped),
         "duplicates_removed": duplicates_removed,
-        "duplicate_groups": len(duplicate_groups),
+        "duplicate_groups": duplicate_group_count,
+        "pool_file": "all.yaml",
         "sample_size": len(sampled),
+        "sample_seed": sample_seed,
         "validated": len(valid),
         "published": len(selected),
         "v2ray_uris": len(uris),
         "protocols": {p: sum(1 for n in selected if n.get("type") == p) for p in sorted({str(n.get("type")) for n in selected})},
-        "source_status": sorted(stats, key=lambda s: str(s.get("name"))),
+        "source_status": (
+            pool_meta.get("source_status")
+            if validate_pool and pool_meta.get("source_status")
+            else sorted(stats, key=lambda s: str(s.get("name")))
+        ),
+        "pool_stats": {
+            "updated_at": pool_meta.get("updated_at", ""),
+            "updated_local": pool_meta.get("updated_local", ""),
+        },
         "note": (
-            "Duplicate configs were removed globally. A random sample of the unique pool "
-            "was tested per run; every published node passed a real HTTPS request through mihomo."
+            "Complete deduplicated pool saved in dist/all.yaml before validation. "
+            "Only a small random sample is tested from the device network with mihomo; "
+            "every published node passed a real HTTPS request before being renamed."
         ),
     }
     (DIST / "stats.json").write_text(json.dumps(stats_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -519,17 +593,18 @@ def main() -> int:
 <style>body{{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;max-width:720px;margin:32px auto;padding:0 18px;line-height:1.65;color:#1d232b}}code,textarea{{font-family:ui-monospace,Menlo,monospace}}textarea{{width:100%;height:110px}}a{{word-break:break-all}}li{{margin:10px 0}}</style></head>
 <body><h1>节点订阅 · Clash / V2Ray</h1>
 <p>免费公共节点自动采集与可用性验证。每个节点发布前都通过 mihomo 真实发起 HTTPS 请求，失败节点直接丢弃。</p>
-<p>最近更新（UTC）：<code>{stats_payload['updated_at']}</code><br>本轮发布 <strong>{len(selected)}</strong> 个可用节点，V2Ray 链接 <strong>{len(uris)}</strong> 条；共配置 <strong>{stats_payload['sources']}</strong> 个数据源，其中 <strong>{stats_payload['sources_ok']}</strong> 个可用。去重后候选 <strong>{stats_payload['candidates']}</strong> 个，移除重复配置 <strong>{stats_payload['duplicates_removed']}</strong> 个；本轮随机取样 <strong>{stats_payload['sample_size']}</strong> 个验证，通过 <strong>{stats_payload['validated']}</strong> 个。</p>
+<p>最近更新（UTC）：<code>{stats_payload['updated_at']}</code><br>当前发布 <strong>{len(selected)}</strong> 个可用节点，V2Ray 链接 <strong>{len(uris)}</strong> 条；共配置 <strong>{stats_payload['sources']}</strong> 个数据源，其中 <strong>{stats_payload['sources_ok']}</strong> 个可用。去重后候选 <strong>{stats_payload['candidates']}</strong> 个，移除重复配置 <strong>{stats_payload['duplicates_removed']}</strong> 个；随机取样 <strong>{stats_payload['sample_size']}</strong> 个验证，通过 <strong>{stats_payload['validated']}</strong> 个。</p>
 <h2>订阅链接</h2><ul>
 <li>Clash / Mihomo：<a href="./clash.yaml">clash.yaml</a></li>
 <li>V2Ray / v2rayN / v2rayNG：<a href="./v2ray.txt">v2ray.txt</a></li>
 <li>纯 URI 列表：<a href="./uri.txt">uri.txt</a></li>
 <li>抓取统计：<a href="./stats.json">stats.json</a></li>
+<li>完整去重节点池（未验证）：<a href="./all.yaml">all.yaml</a>（<a href="./pool-stats.json">pool-stats.json</a>）</li>
 <li>数据源清单：<a href="https://github.com/nilvox/node-subscription/blob/main/sources.json">sources.json</a></li></ul>
 <h2>Clash 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/clash.yaml</textarea>
 <h2>V2Ray 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/v2ray.txt</textarea>
 <p>若 GitHub Pages 访问较慢，可使用 raw 链接：<code>https://raw.githubusercontent.com/nilvox/node-subscription/main/dist/clash.yaml</code> 与 <code>.../dist/v2ray.txt</code>。</p>
-<p>免费公共节点随时可能失效，本仓库每 2 小时自动重新抓取、验证并覆盖发布。</p>
+<p>GitHub Actions 每 2 小时抓取全部数据源、去重并更新 dist/all.yaml；能连通节点用设备网络的本地 mihomo 抽样验证后发布。</p>
 </body></html>
 """
     (DIST / "index.html").write_text(html, encoding="utf-8")
