@@ -1001,5 +1001,53 @@
     "url": "https://www.ermao.net/sub/v2ray/ermao.net",
     "max_nodes": 250,
     "kind": "website"
+  },
+  {
+    "name": "freeclashnode-site-clash",
+    "site": "https://www.freeclashnode.com/free-node/",
+    "kind": "website_daily",
+    "article_pattern": "/free-node/.*20\\d{2}-\\d{2}-\\d{2}.*\\.html?$",
+    "subscription_pattern": "https://node\\.freeclashnode\\.com/uploads/\\d{4}/\\d{2}/\\d+-\\d{8}\\.yaml",
+    "max_nodes": 250
+  },
+  {
+    "name": "freeclashnode-site-v2ray",
+    "site": "https://www.freeclashnode.com/free-node/",
+    "kind": "website_daily",
+    "article_pattern": "/free-node/.*20\\d{2}-\\d{2}-\\d{2}.*\\.html?$",
+    "subscription_pattern": "https://node\\.freeclashnode\\.com/uploads/\\d{4}/\\d{2}/\\d+-\\d{8}\\.txt",
+    "max_nodes": 250
+  },
+  {
+    "name": "v2raynode-site-clash",
+    "site": "https://v2raynode.github.io/free-nodes/",
+    "kind": "website_daily",
+    "article_pattern": "/free-nodes/.*20\\d{2}-\\d{2}-\\d{2}.*\\.html?$",
+    "subscription_pattern": "https://v2raynode\\.github\\.io/uploads/\\d{4}/\\d{2}/\\d+-\\d{8}\\.yaml",
+    "max_nodes": 250
+  },
+  {
+    "name": "v2raynode-site-v2ray",
+    "site": "https://v2raynode.github.io/free-nodes/",
+    "kind": "website_daily",
+    "article_pattern": "/free-nodes/.*20\\d{2}-\\d{2}-\\d{2}.*\\.html?$",
+    "subscription_pattern": "https://v2raynode\\.github\\.io/uploads/\\d{4}/\\d{2}/\\d+-\\d{8}\\.txt",
+    "max_nodes": 250
+  },
+  {
+    "name": "freev2rayclash-site-clash",
+    "site": "https://freev2rayclash.github.io/free-nodes/",
+    "kind": "website_daily",
+    "article_pattern": "/free-nodes/.*20\\d{2}-\\d{2}-\\d{2}.*\\.html?$",
+    "subscription_pattern": "https://freev2rayclash\\.github\\.io/uploads/\\d{4}/\\d{2}/\\d+-\\d{8}\\.yaml",
+    "max_nodes": 250
+  },
+  {
+    "name": "freev2rayclash-site-v2ray",
+    "site": "https://freev2rayclash.github.io/free-nodes/",
+    "kind": "website_daily",
+    "article_pattern": "/free-nodes/.*20\\d{2}-\\d{2}-\\d{2}.*\\.html?$",
+    "subscription_pattern": "https://freev2rayclash\\.github\\.io/uploads/\\d{4}/\\d{2}/\\d+-\\d{8}\\.txt",
+    "max_nodes": 250
   }
 ]

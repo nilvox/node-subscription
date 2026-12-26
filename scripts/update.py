@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import base64
 import concurrent.futures
+import hashlib
+import html as html_lib
 import datetime as dt
 import json
 import os
@@ -43,6 +45,21 @@ TEST_URLS = [
     "https://www.gstatic.com/generate_204",
     "https://cp.cloudflare.com/generate_204",
 ]
+# Client/protocol capability matrix. A subscription must only contain protocols
+# that the named client/core can actually parse.
+V2RAY_TYPES = {"ss", "vmess", "vless", "trojan"}
+CLASH_TYPES = {"ss", "vmess", "vless", "trojan", "hysteria2", "tuic", "anytls"}
+SINGBOX_TYPES = {"ss", "vmess", "vless", "trojan", "hysteria2", "tuic", "anytls"}
+PROTOCOL_FILES = {
+    "ss": "shadowsocks.txt",
+    "vmess": "vmess.txt",
+    "vless": "vless.txt",
+    "trojan": "trojan.txt",
+    "hysteria2": "hysteria2.txt",
+    "tuic": "tuic.txt",
+    "anytls": "anytls.txt",
+}
+BASE_URL = "https://nilvox.github.io/node-subscription"
 RESERVED_NAMES = {
     "DIRECT",
     "REJECT",
@@ -75,6 +92,7 @@ from archive import (  # noqa: E402
     save_raw,
 )
 from singbox import build_singbox_config  # noqa: E402
+from source_health import assess_source, check_repo_activity, now_utc  # noqa: E402
 
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 USER_AGENT = (
@@ -100,8 +118,54 @@ def github_json(path: str) -> Any:
         return json.loads(response.read(8 * 1024 * 1024))
 
 
+_PAGE_CACHE: dict[str, tuple[float, str]] = {}
+
+
+def fetch_page_cached(url: str, ttl: int = 300) -> str:
+    """Fetch an HTML/index page once per process (short TTL) for website_daily sources."""
+    now = time.time()
+    cached = _PAGE_CACHE.get(url)
+    if cached and now - cached[0] < ttl:
+        return cached[1]
+    text = fetch_text(url)
+    _PAGE_CACHE[url] = (now, text)
+    return text
+
+
+def _date_key(url: str) -> str:
+    match = re.search(r"(20\d{2})[-/]?(\d{2})[-/]?(\d{2})", url)
+    return f"{match.group(1)}{match.group(2)}{match.group(3)}" if match else ""
+
+
 def resolve_source_url(source: dict[str, Any]) -> str:
-    """Resolve latest daily file for github_latest sources."""
+    """Resolve dynamic article/subscription links and github_latest files."""
+    if source.get("kind") == "website_daily":
+        index_url = str(source.get("site") or source.get("article_index") or "").strip()
+        article_pattern = str(source.get("article_pattern") or "")
+        subscription_pattern = str(source.get("subscription_pattern") or "")
+        if not index_url or not subscription_pattern:
+            raise ValueError("website_daily source needs site and subscription_pattern")
+        page = fetch_page_cached(index_url)
+        hrefs = re.findall(r"""href\s*=\s*["']([^"']+)["']""", page, re.I)
+        candidates: list[str] = []
+        for href in hrefs:
+            full = urllib.parse.urljoin(index_url, html_lib.unescape(href))
+            if full == index_url:
+                continue
+            if article_pattern and not re.search(article_pattern, full):
+                continue
+            if full not in candidates:
+                candidates.append(full)
+        candidates.sort(key=lambda u: (_date_key(u), u), reverse=True)
+        for article_url in candidates[:6]:
+            try:
+                article_html = fetch_page_cached(article_url)
+            except Exception:
+                continue
+            match = re.search(subscription_pattern, article_html)
+            if match:
+                return html_lib.unescape(match.group(0)).strip()
+        raise ValueError("website_daily: no subscription link found in recent articles")
     url = source.get("url")
     if url:
         return str(url)
@@ -170,6 +234,7 @@ def process_source(source: dict[str, Any], archive_dir: Path | None = None) -> d
             raise ValueError("no source url")
         stat["url"] = url
         text = fetch_text(url)
+        stat["content_sha256"] = hashlib.sha256(text.encode("utf-8")).hexdigest()
         if archive_dir is not None:
             try:
                 raw_path, raw_bytes = save_raw(archive_dir, name, text, url)
@@ -369,6 +434,9 @@ def main() -> int:
     nodes: list[dict[str, Any]] = []
     pool_meta: dict[str, Any] = {}
     archive_summary: dict[str, Any] = {}
+    dead_sources: list[dict[str, Any]] = []
+    health_entries: dict[str, dict[str, Any]] = {}
+    health_now = now_utc()
     if validate_pool:
         pool_path = DIST / "all.yaml"
         if not pool_path.exists():
@@ -383,9 +451,45 @@ def main() -> int:
                 pool_meta = {}
         sources_total = int(pool_meta.get("sources") or len(sources))
         sources_ok = int(pool_meta.get("sources_ok") or sources_total)
+        sources_checked_count = int(pool_meta.get("sources_checked") or sources_total)
+        sources_removed_count = int(pool_meta.get("sources_removed") or 0)
         log(f"loaded stored deduped pool: {len(nodes)} nodes from {pool_path}")
     else:
         log(f"loading {len(sources)} sources...")
+        source_by_name = {str(source.get("name") or ""): source for source in sources}
+        prev_sources: dict[str, Any] = {}
+        if not dry:
+            state_path = DIST / "source-state.json"
+            if state_path.exists():
+                try:
+                    prev_sources = json.loads(state_path.read_text(encoding="utf-8")).get("sources") or {}
+                except Exception:
+                    prev_sources = {}
+        repo_meta_by_name: dict[str, dict[str, Any]] = {}
+        if not dry:
+            repo_sources = [
+                (name, source)
+                for name, source in source_by_name.items()
+                if source.get("repo")
+            ]
+            if repo_sources:
+                with concurrent.futures.ThreadPoolExecutor(max_workers=6) as repo_pool:
+                    repo_futures = {
+                        repo_pool.submit(
+                            check_repo_activity,
+                            source,
+                            prev_sources.get(name),
+                            health_now,
+                            github_json,
+                        ): name
+                        for name, source in repo_sources
+                    }
+                    for future in concurrent.futures.as_completed(repo_futures):
+                        name = repo_futures[future]
+                        try:
+                            repo_meta_by_name[name] = future.result()
+                        except Exception as exc:  # noqa: BLE001
+                            log(f"  [health] {name}: repo check skipped: {str(exc)[:100]}")
         archive_dir = archive_day_dir() if not dry else None
         staging_dir = new_staging_dir() if archive_dir is not None else None
         try:
@@ -398,8 +502,37 @@ def main() -> int:
                         log(f"  [ERR] {label}: {stat['error']}")
                     else:
                         log(f"  [OK]  {label}: parsed {stat['parsed']} -> {stat['nodes'] and len(stat['nodes']) or 0} kept")
+                    stat_nodes = stat.get("nodes") or []
+                    is_dead = False
+                    if not dry:
+                        source = source_by_name.get(str(label) or "", {})
+                        entry, reasons = assess_source(
+                            stat,
+                            source,
+                            prev_sources.get(str(label) or ""),
+                            health_now,
+                            repo_meta_by_name.get(str(label) or ""),
+                        )
+                        health_entries[str(label) or ""] = entry
+                        stat["health"] = {"status": entry.get("status"), "reasons": reasons}
+                        if reasons:
+                            is_dead = True
+                            reason_text = "; ".join(str(r) for r in reasons)
+                            dead_sources.append(
+                                {
+                                    "name": label,
+                                    "url": stat.get("url", ""),
+                                    "error": stat.get("error", ""),
+                                    "parsed": stat.get("parsed", 0),
+                                    "reasons": reasons,
+                                    "removed_at": health_now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                }
+                            )
+                            stat["dead_reason"] = reason_text
+                            log(f"  [DEAD] {label}: {reason_text}")
                     stats.append({k: v for k, v in stat.items() if k != "nodes"})
-                    nodes.extend(stat.get("nodes") or [])
+                    if not is_dead:
+                        nodes.extend(stat_nodes)
 
             if archive_dir is not None:
                 archive_dir.mkdir(parents=True, exist_ok=True)
@@ -447,8 +580,65 @@ def main() -> int:
         if dry:
             log(f"parsed total {len(nodes)}; sample: {proxy_summary(nodes)}")
             return 0
+        if dead_sources:
+            dead_names = {str(item.get("name") or "") for item in dead_sources}
+            sources = [source for source in sources if str(source.get("name") or "") not in dead_names]
+            SOURCES_FILE.write_text(
+                json.dumps(sources, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            )
+            log(f"removed {len(dead_sources)} dead/stale sources; {len(sources)} active sources remain")
+        DIST.mkdir(parents=True, exist_ok=True)
+        removed_path = DIST / "sources-removed.json"
+        removed_by_name: dict[str, Any] = {}
+        if removed_path.exists():
+            try:
+                previous_removed = json.loads(removed_path.read_text(encoding="utf-8"))
+                for item in previous_removed.get("sources") or []:
+                    if isinstance(item, dict) and item.get("name"):
+                        removed_by_name[str(item["name"])] = item
+            except Exception:
+                removed_by_name = {}
+        for item in dead_sources:
+            removed_by_name[str(item.get("name") or "")] = item
+        (removed_path).write_text(
+            json.dumps(
+                {
+                    "updated_at": health_now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "count": len(removed_by_name),
+                    "sources": [removed_by_name[key] for key in sorted(removed_by_name)],
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        (DIST / "source-state.json").write_text(
+            json.dumps(
+                {
+                    "updated_at": health_now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "policy": {
+                        "consecutive_failures_to_remove": 6,
+                        "no_success_hours_to_remove": 48,
+                        "unchanged_days_to_remove": 7,
+                        "github_repo_pushed_days_to_remove": 14,
+                    },
+                    "sources": health_entries,
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
         sources_total = len(sources)
-        sources_ok = sum(1 for s in stats if not s.get("error"))
+        sources_ok = sum(
+            1
+            for s in stats
+            if not s.get("error") and (s.get("health") or {}).get("status") == "active"
+        )
+        sources_checked_count = len(stats)
+        sources_removed_count = len(dead_sources)
 
     # Global dedupe: first occurrence wins; exact duplicate proxy configs are removed.
     public_nodes = [node for node in nodes if is_public_server(str(node.get("server") or ""))]
@@ -483,7 +673,9 @@ def main() -> int:
             "updated_at": now_pool.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "updated_local": (now_pool + dt.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M:%S +08:00"),
             "sources": len(sources),
-            "sources_ok": sum(1 for s in stats if not s.get("error")),
+            "sources_ok": sources_ok,
+            "sources_checked": sources_checked_count,
+            "sources_removed": sources_removed_count,
             "candidates": len(deduped),
             "duplicates_removed": duplicates_removed,
             "duplicate_groups": duplicate_group_count,
@@ -608,16 +800,33 @@ def main() -> int:
         encoding="utf-8",
     )
 
-    uris: list[str] = []
+    all_uris: list[str] = []
+    v2ray_uris: list[str] = []
+    protocol_uris: dict[str, list[str]] = {name: [] for name in PROTOCOL_FILES}
     for proxy in selected:
         uri = proxy_to_uri(proxy)
-        if uri:
-            uris.append(uri)
-    (DIST / "uri.txt").write_text("\n".join(uris) + "\n", encoding="utf-8")
+        if not uri:
+            continue
+        ptype = str(proxy.get("type") or "").strip().lower()
+        if ptype == "hy2":
+            ptype = "hysteria2"
+        all_uris.append(uri)
+        if ptype in protocol_uris:
+            protocol_uris[ptype].append(uri)
+        if ptype in V2RAY_TYPES:
+            v2ray_uris.append(uri)
+    (DIST / "uri.txt").write_text("\n".join(all_uris) + "\n", encoding="utf-8")
+    # v2rayNG / v2rayN use the Xray/V2Ray core: classic base64 URI list only.
     (DIST / "v2ray.txt").write_text(
-        base64.b64encode(("\n".join(uris) + "\n").encode("utf-8")).decode("ascii") + "\n",
+        base64.b64encode(("\n".join(v2ray_uris) + "\n").encode("utf-8")).decode("ascii") + "\n",
         encoding="utf-8",
     )
+    protocol_dir = DIST / "protocols"
+    protocol_dir.mkdir(parents=True, exist_ok=True)
+    for ptype, filename in PROTOCOL_FILES.items():
+        (protocol_dir / filename).write_text(
+            "\n".join(protocol_uris[ptype]) + "\n", encoding="utf-8"
+        )
 
     singbox_mixed, singbox_nodes, singbox_skipped = build_singbox_config(selected, inbound_type="mixed")
     singbox_subscription, _, _ = build_singbox_config(selected, inbound_type="tun")
@@ -640,11 +849,78 @@ def main() -> int:
         log("WARN: no sing-box compatible nodes; keeping previous sing-box outputs untouched")
 
     now = dt.datetime.now(dt.timezone.utc)
+    client_manifest = {
+        "updated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "published": len(selected),
+        "clients": {
+            "clash-meta": {
+                "name": "Clash Meta / Mihomo / FlClash / Clash Verge Rev",
+                "file": "clash.yaml",
+                "url": BASE_URL + "/clash.yaml",
+                "format": "Clash YAML",
+                "supported_protocols": sorted(CLASH_TYPES),
+                "count": len(clash_config["proxies"]),
+            },
+            "v2ray": {
+                "name": "v2rayNG / v2rayN (Xray core)",
+                "file": "v2ray.txt",
+                "url": BASE_URL + "/v2ray.txt",
+                "format": "base64 URI subscription",
+                "supported_protocols": sorted(V2RAY_TYPES),
+                "count": len(v2ray_uris),
+            },
+            "sing-box": {
+                "name": "sing-box",
+                "file": "sing-box-subscription.json",
+                "config_file": "sing-box.json",
+                "nodes_file": "sing-box-nodes.json",
+                "url": BASE_URL + "/sing-box-subscription.json",
+                "format": "sing-box JSON (TUN subscription) / mixed config / outbounds",
+                "supported_protocols": sorted(SINGBOX_TYPES),
+                "count": len(singbox_nodes),
+                "skipped": singbox_skipped,
+            },
+            "all-uri": {
+                "name": "全协议 URI（NekoBox 等支持全部协议的客户端）",
+                "file": "uri.txt",
+                "url": BASE_URL + "/uri.txt",
+                "format": "plain URI list",
+                "supported_protocols": sorted(CLASH_TYPES),
+                "count": len(all_uris),
+            },
+        },
+        "protocol_files": {
+            ptype: {
+                "file": f"protocols/{PROTOCOL_FILES[ptype]}",
+                "url": f"{BASE_URL}/protocols/{PROTOCOL_FILES[ptype]}",
+                "protocol": ptype,
+                "count": len(protocol_uris[ptype]),
+            }
+            for ptype in PROTOCOL_FILES
+        },
+    }
+    (DIST / "clients.json").write_text(
+        json.dumps(client_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    log(
+        "client subscriptions: clash=%d, v2ray=%d, sing-box=%d, all-uri=%d; "
+        "protocol files: %s"
+        % (
+            len(clash_config["proxies"]),
+            len(v2ray_uris),
+            len(singbox_nodes),
+            len(all_uris),
+            ", ".join(f"{p}:{len(protocol_uris[p])}" for p in PROTOCOL_FILES),
+        )
+    )
+
     stats_payload = {
         "updated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "updated_local": (now + dt.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M:%S +08:00"),
         "sources": sources_total,
         "sources_ok": sources_ok,
+        "sources_checked": sources_checked_count,
+        "sources_removed": sources_removed_count,
         "candidates": len(deduped),
         "duplicates_removed": duplicates_removed,
         "duplicate_groups": duplicate_group_count,
@@ -653,7 +929,11 @@ def main() -> int:
         "sample_seed": sample_seed,
         "validated": len(valid),
         "published": len(selected),
-        "v2ray_uris": len(uris),
+        "v2ray_uris": len(v2ray_uris),
+        "all_uris": len(all_uris),
+        "clients_file": "clients.json",
+        "client_counts": {cid: info["count"] for cid, info in client_manifest["clients"].items()},
+        "protocol_files": {ptype: {"file": f"protocols/{PROTOCOL_FILES[ptype]}", "count": len(protocol_uris[ptype])} for ptype in PROTOCOL_FILES},
         "singbox_nodes": len(singbox_nodes),
         "singbox_skipped": singbox_skipped,
         "singbox_files": {
@@ -687,18 +967,20 @@ def main() -> int:
 <style>body{{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;max-width:720px;margin:32px auto;padding:0 18px;line-height:1.65;color:#1d232b}}code,textarea{{font-family:ui-monospace,Menlo,monospace}}textarea{{width:100%;height:110px}}a{{word-break:break-all}}li{{margin:10px 0}}</style></head>
 <body><h1>节点订阅 · Clash / V2Ray</h1>
 <p>免费公共节点自动采集与可用性验证。每个节点发布前都通过 mihomo 真实发起 HTTPS 请求，失败节点直接丢弃。</p>
-<p>最近更新（UTC）：<code>{stats_payload['updated_at']}</code><br>当前发布 <strong>{len(selected)}</strong> 个可用节点，V2Ray 链接 <strong>{len(uris)}</strong> 条；共配置 <strong>{stats_payload['sources']}</strong> 个数据源，其中 <strong>{stats_payload['sources_ok']}</strong> 个可用。去重后候选 <strong>{stats_payload['candidates']}</strong> 个，移除重复配置 <strong>{stats_payload['duplicates_removed']}</strong> 个；随机取样 <strong>{stats_payload['sample_size']}</strong> 个验证，通过 <strong>{stats_payload['validated']}</strong> 个。</p>
+<p>最近更新（UTC）：<code>{stats_payload['updated_at']}</code><br>当前发布 <strong>{len(selected)}</strong> 个可用节点，V2Ray 兼容链接 <strong>{len(v2ray_uris)}</strong> 条；共配置 <strong>{stats_payload['sources']}</strong> 个数据源，其中 <strong>{stats_payload['sources_ok']}</strong> 个可用。去重后候选 <strong>{stats_payload['candidates']}</strong> 个，移除重复配置 <strong>{stats_payload['duplicates_removed']}</strong> 个；随机取样 <strong>{stats_payload['sample_size']}</strong> 个验证，通过 <strong>{stats_payload['validated']}</strong> 个。</p>
 <h2>订阅链接</h2><ul>
-<li>Clash / Mihomo：<a href="./clash.yaml">clash.yaml</a></li>
-<li>V2Ray / v2rayN / v2rayNG：<a href="./v2ray.txt">v2ray.txt</a></li>
-<li>sing-box 完整配置：<a href="./sing-box.json">sing-box.json</a></li>
-<li>sing-box 订阅配置（TUN 入站）：<a href="./sing-box-subscription.json">sing-box-subscription.json</a></li>
-<li>sing-box 仅节点 JSON：<a href="./sing-box-nodes.json">sing-box-nodes.json</a></li>
-<li>纯 URI 列表：<a href="./uri.txt">uri.txt</a></li>
+<li>Clash Meta / Mihomo / FlClash（SS、VMess、VLESS、Trojan、Hysteria2、TUIC、AnyTLS）：<a href="./clash.yaml">clash.yaml</a>（{len(clash_config["proxies"])} 个）</li>
+<li>v2rayNG / v2rayN（Xray core，只含 SS、VMess、VLESS、Trojan）：<a href="./v2ray.txt">v2ray.txt</a>（{len(v2ray_uris)} 个）</li>
+<li>sing-box 完整配置（mixed 入站）：<a href="./sing-box.json">sing-box.json</a></li>
+<li>sing-box 订阅配置（TUN 入站）：<a href="./sing-box-subscription.json">sing-box-subscription.json</a>（{len(singbox_nodes)} 个）</li>
+<li>sing-box 仅节点 JSON：<a href="./sing-box-nodes.json">sing-box-nodes.json</a>（{len(singbox_nodes)} 个）</li>
+<li>全协议 URI（NekoBox 等支持全部协议的客户端）：<a href="./uri.txt">uri.txt</a>（{len(all_uris)} 个）</li>
+<li>客户端协议能力与文件清单：<a href="./clients.json">clients.json</a></li>
 <li>抓取统计：<a href="./stats.json">stats.json</a></li>
 <li>完整去重节点池（未验证）：<a href="./all.yaml">all.yaml</a>（<a href="./pool-stats.json">pool-stats.json</a>）</li>
 <li>原始数据归档（保留 3 天，未去重未测试）：<a href="https://github.com/nilvox/node-subscription/tree/main/raw">raw/</a></li>
 <li>数据源清单：<a href="https://github.com/nilvox/node-subscription/blob/main/sources.json">sources.json</a></li></ul>
+<h2>分协议 URI（只含该协议）</h2><ul>{''.join(f'<li>{p} 专用：<a href="./protocols/{PROTOCOL_FILES[p]}">{PROTOCOL_FILES[p]}</a>（{len(protocol_uris[p])} 个）</li>' for p in PROTOCOL_FILES)}</ul>
 <h2>Clash 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/clash.yaml</textarea>
 <h2>V2Ray 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/v2ray.txt</textarea>
 <h2>sing-box 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/sing-box-subscription.json</textarea>
@@ -709,7 +991,7 @@ def main() -> int:
 """
     (DIST / "index.html").write_text(html, encoding="utf-8")
 
-    log(f"DONE: published {len(selected)}/{len(valid)} valid nodes ({proxy_summary(selected)}), {len(uris)} v2ray URIs")
+    log(f"DONE: published {len(selected)}/{len(valid)} valid nodes ({proxy_summary(selected)}), {len(v2ray_uris)} v2ray-compatible URIs, {len(all_uris)} total URIs")
     return 0
 
 
