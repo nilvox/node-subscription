@@ -1,4 +1,5 @@
-hysteria2://b652305a-0c63-4527-8cb3-0ea582076124@23.82.99.162:2443?sni=dal3.freeguard.org&insecure=1#%40yudievilla%20%F0%9F%87%BA%F0%9F%87%B8%20US-07
-hysteria2://kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU@172.235.182.106:47751?sni=api.push.apple.com&insecure=1&obfs=salamander&obfs-password=wyoOcudctAvHXATWFq6_2dNYgOD3htWY#%40yudievilla%20%F0%9F%87%B3%F0%9F%87%B1%20NL-01
-hysteria2://b0917015b656b3dd2286b5633af0c5c1@31.57.248.176:50160?sni=www.bing.com%23%E9%A6%83%E5%9A%9F%E9%A6%83%E5%9A%A2%7Chk%7C%40wxgqlfx%7C147&insecure=1#%40yudievilla%20%F0%9F%87%AD%F0%9F%87%B0%20HK-01
-hysteria2://4e6e5846-ba8a-4282-8ba4-83f7512ea07a@31.56.184.37:37447?sni=sin.wolfrzb.com&insecure=1#%40yudievilla%20%F0%9F%87%B3%F0%9F%87%B1%20NL-07
+hysteria2://capadm0121188a%3A7GwCxrA3X6hhmf5ivbcHqNUl@66.70.179.198:8445?sni=vpn.local&insecure=1&obfs=salamander&obfs-password=KCxd7iT2uwrrWvLM#%40yudievilla%20%F0%9F%87%A8%F0%9F%87%A6%20CA-01
+hysteria2://capadm0121188a%3A7GwCxrA3X6hhmf5ivbcHqNUl@66.70.179.198:8446?sni=vpn.local&insecure=1&obfs=salamander&obfs-password=KCxd7iT2uwrrWvLM#%40yudievilla%20%F0%9F%87%A8%F0%9F%87%A6%20CA-02
+hy2://a1af96a453698e684a4837a5112cb1b2@129.153.220.80:443?insecure=1&sni=www.bing.com#%40yudievilla%20%F0%9F%87%BA%F0%9F%87%B8%20US-59
+hysteria2://kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU@172.233.38.91:47751?insecure=1&sni=api.push.apple.com&obfs=salamander&obfs-password=wyoOcudctAvHXATWFq6_2dNYgOD3htWY#%40yudievilla%20%F0%9F%87%B3%F0%9F%87%B1%20NL-01
+hysteria2://capadm7792ee98%3AF0N5vY8ihGmvjBd8hEKJcuEt@57.131.38.163:8444?sni=vpn.local&insecure=1&obfs=salamander&obfs-password=XeOkp8byYwmJn2rw#%40yudievilla%20%F0%9F%87%AE%F0%9F%87%B9%20IT-01
