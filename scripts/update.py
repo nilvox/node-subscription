@@ -29,12 +29,12 @@ DIST = ROOT / "dist"
 SOURCES_FILE = ROOT / "sources.json"
 
 MAX_FETCH_BYTES = 16 * 1024 * 1024
-FETCH_TIMEOUT = 40
+FETCH_TIMEOUT = 25
 MAX_PER_SOURCE = 250
-SAMPLE_SIZE = int(os.environ.get("SAMPLE_SIZE", "1200"))
-MAX_OUTPUT = 1200
-FETCH_CONCURRENCY = 12
-BATCH_SIZE = 180
+SAMPLE_SIZE = int(os.environ.get("SAMPLE_SIZE", "150"))
+MAX_OUTPUT = 150
+FETCH_CONCURRENCY = 20
+BATCH_SIZE = 150
 TEST_CONCURRENCY = 80
 TEST_TIMEOUT_MS = 5000
 TEST_URLS = [
@@ -114,7 +114,7 @@ def resolve_source_url(source: dict[str, Any]) -> str:
     return f"https://raw.githubusercontent.com/{repo}/{branch}/{urllib.parse.quote(latest)}"
 
 
-def fetch_text(url: str, attempts: int = 4) -> str:
+def fetch_text(url: str, attempts: int = 2) -> str:
     last_error: Exception | None = None
     for attempt in range(attempts):
         try:
