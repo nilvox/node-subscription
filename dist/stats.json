@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-26T11:03:17Z",
-  "updated_local": "2026-12-26 19:03:17 +08:00",
-  "sources": 42,
-  "sources_ok": 36,
+  "updated_at": "2026-12-26T11:11:18Z",
+  "updated_local": "2026-12-26 19:11:18 +08:00",
+  "sources": 40,
+  "sources_ok": 40,
   "candidates": 4200,
-  "validated": 2990,
+  "validated": 2919,
   "published": 1200,
   "v2ray_uris": 1200,
   "protocols": {
     "anytls": 1,
-    "hysteria2": 3,
-    "ss": 391,
-    "vless": 302,
-    "vmess": 503
+    "hysteria2": 6,
+    "ss": 352,
+    "vless": 291,
+    "vmess": 550
   },
   "source_status": [
     {
@@ -35,8 +35,8 @@
     },
     {
       "name": "anaer-clash",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 2314,
+      "error": "",
       "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
     },
     {
@@ -101,26 +101,26 @@
     },
     {
       "name": "ermao-v2ray",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 293,
+      "error": "",
       "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/reachable/v2ray.txt"
     },
     {
       "name": "freeharbor-b64",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 1109,
+      "error": "",
       "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt"
     },
     {
       "name": "freeharbor-clash",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 1110,
+      "error": "",
       "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/clients/clash.yaml"
     },
     {
       "name": "haiwanai-clash",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 118,
+      "error": "",
       "url": "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.yaml"
     },
     {
@@ -130,20 +130,14 @@
       "url": "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.txt"
     },
     {
-      "name": "longyang-clash",
-      "parsed": 0,
-      "error": "",
-      "url": "https://raw.githubusercontent.com/longyang1233/free-nodes-sub/main/clash.yaml"
-    },
-    {
       "name": "metafetch-b64",
-      "parsed": 399,
+      "parsed": 247,
       "error": "",
       "url": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.b64"
     },
     {
       "name": "metafetch-clash",
-      "parsed": 404,
+      "parsed": 252,
       "error": "",
       "url": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.meta.yml"
     },
@@ -152,12 +146,6 @@
       "parsed": 6,
       "error": "",
       "url": "https://raw.githubusercontent.com/danmaifu/mianfeijiedian/main/sub/subs.txt"
-    },
-    {
-      "name": "morpheus-verified",
-      "parsed": 0,
-      "error": "",
-      "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/proxies/all.txt"
     },
     {
       "name": "nomorewalls-clash",
@@ -179,7 +167,7 @@
     },
     {
       "name": "proxyrift-all",
-      "parsed": 1931,
+      "parsed": 1909,
       "error": "",
       "url": "https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/all.txt"
     },
@@ -227,8 +215,8 @@
     },
     {
       "name": "shaoyouvip-all",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 5,
+      "error": "",
       "url": "https://raw.githubusercontent.com/shaoyouvip/free/main/all.yaml"
     },
     {
