@@ -4,84 +4,119 @@ mode: rule
 log-level: info
 proxies:
 - name: '@yudievilla 🇺🇸 US-01'
+  server: aws27-a0b2.ir-learn.com
+  port: 443
+  udp: true
+  type: vless
+  uuid: 535dc4e2-6a46-423e-9dd8-256fbd31d1c6
+  tls: true
+  servername: aws27-a0b2.ir-learn.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=qy790m4udxr3zizd2jr4b3wit3n2cvwa7oqpyvn4a43sojmxeggxy1s1m0x1si60
+- name: '@yudievilla 🇺🇳 UN-01'
   type: ss
-  server: 38.107.226.194
+  server: 38.143.66.204
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇺🇳 UN-02'
+  type: ss
+  server: 45.86.50.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇺🇳 UN-03'
+  type: ss
+  server: 15.204.106.100
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: '@yudievilla 🇺🇸 US-02'
-  server: 67.220.95.70
-  port: 19999
+  server: 45.86.50.7
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  skip-cert-verify: true
+- name: '@yudievilla 🇺🇳 UN-04'
+  type: vmess
+  server: 15.204.106.176
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇺🇳 UN-05'
   type: ss
+  server: 139.64.165.94
+  port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: '@yudievilla 🇺🇸 US-03'
-  type: vless
-  server: 45.86.51.7
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  type: ss
+  server: 76.9.109.81
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
 - name: '@yudievilla 🇺🇸 US-04'
-  type: vless
-  server: 216.106.176.112
+  type: ss
+  server: 82.102.31.194
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇺🇳 UN-06'
+  type: ss
+  server: 45.43.206.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇺🇳 UN-07'
+  type: ss
+  server: 82.102.31.178
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇬🇧 GB-01'
+  server: 185.122.130.16
   port: 52014
+  type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
   flow: xtls-rprx-vision
   tls: true
   servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: random
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇺🇸 US-05'
-  type: ss
-  server: 142.202.48.120
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇺🇸 US-06'
-  type: ss
-  server: 198.98.53.130
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: eDfN7SODQceIOmIAbtJJtK
-  udp: true
-- name: '@yudievilla 🇺🇸 US-07'
-  type: vless
-  server: 140.174.186.5
-  port: 443
-  uuid: 80183e62-bbbf-44bc-bf61-b668f0e4bbb4
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: q02Pca5OGdTkcpCAKds1EjHX49pnnDABufY5vbdRJ2U
-    short-id: f26d7bf37d722479
+    support-x25519mlkem768: true
   client-fingerprint: chrome
-- name: '@yudievilla 🇺🇸 US-08'
-  type: ss
-  server: 38.91.101.204
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇺🇸 US-09'
+  skip-cert-verify: true
+- name: '@yudievilla 🇺🇳 UN-08'
   type: vless
-  server: 173.232.186.34
+  server: 185.122.130.7
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
@@ -93,9 +128,59 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇺🇸 US-10'
+- name: '@yudievilla 🇺🇳 UN-09'
+  type: vless
+  server: 176.116.34.16
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- alterId: 0
+  cipher: auto
+  name: '@yudievilla 🇺🇳 UN-10'
+  network: tcp
+  port: 11371
+  server: 45.43.206.159
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
   type: vmess
-  server: 169.197.141.169
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: '@yudievilla 🇺🇳 UN-11'
+  type: vmess
+  server: 45.43.206.35
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- alterId: 0
+  cipher: auto
+  name: '@yudievilla 🇺🇳 UN-12'
+  network: raw
+  port: 11371
+  server: 45.43.206.141
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: '@yudievilla 🇺🇳 UN-13'
+  type: vmess
+  server: 45.43.206.51
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -105,21 +190,104 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: true
   client-fingerprint: chrome
-- name: '@yudievilla 🇺🇸 US-11'
+- type: ss
+  server: 50.3.39.63
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  name: '@yudievilla 🇺🇸 US-05'
+- name: '@yudievilla 🇺🇸 US-06'
   type: vmess
-  server: 142.202.48.87
+  server: 176.126.194.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇺🇸 US-07'
+  server: 45.43.192.88
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  skip-cert-verify: true
+- name: '@yudievilla 🇺🇸 US-08'
+  type: vmess
+  server: 172.252.128.8
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
+  udp: true
   tls: true
+  skip-cert-verify: true
   servername: ''
-  network: tcp
+- name: '@yudievilla 🇺🇳 UN-14'
+  type: ss
+  server: 173.232.182.153
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇺🇳 UN-15'
+  type: hysteria2
+  server: 51.81.87.73
+  port: 2443
+  password: b652305a-0c63-4527-8cb3-0ea582076124
   skip-cert-verify: true
   udp: true
-- name: '@yudievilla 🇳🇱 NL-01'
+  sni: rs6.freeguard.org
+- name: '@yudievilla 🇺🇳 UN-16'
+  type: ss
+  server: 216.152.155.210
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇺🇸 US-09'
+  type: ss
+  server: 149.88.105.198
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇺🇸 US-10'
+  type: ss
+  server: 216.152.155.209
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇺🇳 UN-17'
+  type: ss
+  server: 178.93.212.99
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇺🇸 US-11'
+  server: 216.106.178.235
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇺🇳 UN-18'
   type: vless
-  server: 38.86.135.39
+  server: 169.197.142.218
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
@@ -127,12 +295,12 @@ proxies:
   tls: true
   servername: cloudflare.com
   skip-cert-verify: true
-  client-fingerprint: chrome
+  client-fingerprint: random
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
 - name: '@yudievilla 🇺🇸 US-12'
-  server: 216.106.178.238
+  server: 38.68.134.64
   port: 19999
   type: ss
   cipher: aes-256-gcm
@@ -140,566 +308,21 @@ proxies:
   udp: true
 - name: '@yudievilla 🇺🇸 US-13'
   type: ss
-  server: 31.56.102.18
+  server: 67.220.73.178
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: '@yudievilla 🇺🇸 US-14'
+  type: ss
+  server: 216.106.178.79
+  port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 38.64.138.228
-  sub_tag: A004-260618
-  type: ss
   udp: true
-- name: '@yudievilla 🇺🇸 US-15'
-  server: 38.86.135.125
-  port: 52014
+- name: '@yudievilla 🇺🇳 UN-19'
   type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  skip-cert-verify: true
-- name: '@yudievilla 🇨🇦 CA-01'
-  type: ss
-  server: 178.93.212.189
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇺🇸 US-16'
-  type: vless
-  server: 3.19.178.72
-  port: 443
-  uuid: 57c405e5-814d-428a-b039-86c1d5a2ea36
-  udp: true
-  network: ws
-  tls: true
-  servername: aws79-5734.ir-learn.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=dn0y3998efafvbtn02ldk0i10w876sl8wmb9w4ufthwcx1qv38cdrh2utbqzwpvh
-    headers:
-      Host: ''
-  skip-cert-verify: true
-- name: '@yudievilla 🇺🇸 US-17'
-  type: ss
-  server: 162.251.62.20
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇺🇸 US-18'
-  type: ss
-  server: 149.40.57.134
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇺🇸 US-19'
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 169.197.140.219
-  sub_tag: A004-260618
-  type: ss
-  udp: true
-- name: '@yudievilla 🇺🇸 US-20'
-  server: 38.18.231.123
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇺🇸 US-21'
-  server: 216.122.186.9
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '@yudievilla 🇺🇸 US-22'
-  type: ss
-  server: 216.122.186.54
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇺🇸 US-23'
-  server: 173.232.182.135
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '@yudievilla 🇺🇸 US-24'
-  type: ss
-  server: 68.67.199.117
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇺🇸 US-25'
-  type: ss
-  server: 162.251.61.199
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇺🇸 US-26'
-  type: ss
-  server: 67.220.74.31
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇺🇸 US-27'
-  type: ss
-  server: 68.67.199.54
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇺🇸 US-28'
-  type: vmess
-  server: 23.175.145.21
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇺🇸 US-29'
-  type: ss
-  server: 38.121.43.231
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇺🇸 US-30'
-  type: ss
-  server: 167.88.62.4
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇺🇸 US-31'
-  type: vless
-  server: 169.197.141.231
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇺🇸 US-32'
-  type: ss
-  server: 38.91.106.13
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇺🇸 US-33'
-  type: vmess
-  server: 40.27.216.44
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇺🇸 US-34'
-  type: vless
-  server: 38.91.100.114
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇺🇸 US-35'
-  type: ss
-  server: 69.33.238.27
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇺🇸 US-36'
-  type: vmess
-  server: 40.27.216.78
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇺🇸 US-37'
-  type: vless
-  server: 18.227.189.119
-  port: 443
-  uuid: 2818bf9f-edde-4fe2-aeb0-dd76ab33abb5
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: aws52-f20e.ir-learn.com
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=ia27a37ly3zhw4mimwjrbihd380fq704xnto3kdu6g4xk1d4gm5fe8e82k41me1q
-    headers:
-      Host: 18.227.189.119
-- name: '@yudievilla 🇨🇦 CA-02'
-  server: 178.93.212.79
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  skip-cert-verify: true
-- name: '@yudievilla 🇺🇸 US-38'
-  server: 40.27.216.16
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  skip-cert-verify: true
-- name: '@yudievilla 🇺🇸 US-39'
-  server: 38.64.138.108
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  skip-cert-verify: true
-- name: '@yudievilla 🇨🇦 CA-03'
-  type: vmess
-  server: 178.93.212.42
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: 178.93.212.42
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇨🇦 CA-04'
-  type: vless
-  server: 178.93.212.34
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
-  skip-cert-verify: true
-  udp: true
-- name: '@yudievilla 🇺🇸 US-40'
-  type: ss
-  server: 167.88.63.50
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇨🇦 CA-05'
-  type: vmess
-  server: 178.93.212.24
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇺🇸 US-41'
-  type: ss
-  server: 207.210.125.27
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇨🇦 CA-06'
-  type: vmess
-  server: 178.93.212.206
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇺🇸 US-42'
-  type: vmess
-  server: 149.88.108.123
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇺🇸 US-43'
-  server: 38.64.138.217
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-  skip-cert-verify: true
-- name: '@yudievilla 🇨🇦 CA-07'
-  type: vmess
-  server: 178.93.212.197
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-  skip-cert-verify: true
-- name: '@yudievilla 🇨🇦 CA-08'
-  type: vless
-  server: 209.200.246.148
-  port: 443
-  uuid: ca52e2b6-fb9f-4dac-b6dc-49da9923f251
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: uTmb-ytXsx8p0fkBz7A76SHpWk7_oVutIA4LGTE8BQk
-    short-id: f98843107912e782
-- name: '@yudievilla 🇺🇸 US-44'
-  type: vless
-  server: 38.64.138.142
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: random
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇺🇸 US-45'
-  type: vmess
-  server: 173.232.182.53
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: 173.232.182.53
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇺🇸 US-46'
-  alterId: 0
-  cipher: auto
-  network: raw
-  packet-encoding: xudp
-  port: 11371
-  server: 216.122.186.24
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  sub_tag: A004-260618
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
-- name: '@yudievilla 🇺🇸 US-47'
-  type: vless
-  server: 167.17.69.247
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- alterId: 0
-  cipher: auto
-  name: '@yudievilla 🇺🇸 US-48'
-  network: raw
-  port: 11371
-  server: 173.232.182.33
-  skip-cert-verify: true
-  sub_tag: A004-260618
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
-  packet-encoding: xudp
-  servername: xmfhlpy.com
-- name: '@yudievilla 🇺🇸 US-49'
-  type: vmess
-  server: 173.232.182.168
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: 173.232.182.168
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇺🇸 US-50'
-  server: 173.232.182.178
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  skip-cert-verify: true
-- name: '@yudievilla 🇺🇸 US-51'
-  type: vless
-  server: 149.40.57.135
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇺🇸 US-52'
-  type: vmess
-  server: 68.67.199.240
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇺🇸 US-53'
-  type: vmess
-  server: 172.111.36.149
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: 172.111.36.149
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇺🇸 US-54'
-  type: vless
-  server: 68.67.199.43
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇺🇸 US-55'
-  type: vless
-  server: leviko-us7702.shopingggg.ir
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: random
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇺🇸 US-56'
-  type: vless
-  server: 92.113.194.7
+  server: 169.197.142.126
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
@@ -712,157 +335,141 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
 - cipher: aes-256-gcm
-  name: '@yudievilla 🇺🇸 US-57'
+  name: '@yudievilla 🇺🇸 US-15'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 109.104.152.216
-  sub_tag: A004-260618
+  server: 95.173.217.116
+  sub_tag: B007-260618
   type: ss
   udp: true
-- name: '@yudievilla 🇺🇸 US-58'
-  server: 173.249.164.16
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+- name: '@yudievilla 🇺🇸 US-16'
+  type: ss
+  server: 207.210.125.36
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
+- name: '@yudievilla 🇺🇳 UN-20'
+  type: ss
+  server: 216.106.178.242
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇨🇦 CA-01'
+  type: hysteria2
+  server: 66.70.179.198
+  port: 8445
+  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
+  sni: vpn.local
   skip-cert-verify: true
-- name: '@yudievilla 🇺🇸 US-59'
+  obfs: salamander
+  obfs-password: KCxd7iT2uwrrWvLM
+  udp: true
+- name: '@yudievilla 🇺🇳 UN-21'
+  type: ss
+  server: 62.169.132.209
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇺🇸 US-17'
+  server: 38.91.101.183
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '@yudievilla 🇺🇸 US-18'
   type: vmess
-  server: 185.215.133.15
+  server: 40.27.216.15
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
   udp: true
   tls: true
-  servername: xmfhlpy.com
   skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇺🇸 US-60'
+  servername: ''
+- name: '@yudievilla 🇺🇸 US-19'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 172.111.38.93
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+- name: '@yudievilla 🇺🇸 US-20'
+  type: ss
+  server: 38.91.101.148
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇨🇦 CA-02'
+  type: ss
+  server: 138.197.141.58
+  port: 8080
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+  udp: true
+- name: '@yudievilla 🇺🇸 US-21'
+  server: 173.232.182.114
+  port: 11371
   type: vmess
-  server: 76.9.109.8
-  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
+  udp: true
   tls: true
+  network: tcp
   skip-cert-verify: true
-  udp: true
-- name: '@yudievilla 🇺🇸 US-61'
-  server: 76.9.109.34
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  skip-cert-verify: true
-- name: '@yudievilla 🇺🇸 US-62'
-  type: ss
-  server: 95.173.217.118
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇪🇸 ES-01'
-  type: hysteria2
-  server: 212.227.235.66
-  port: 8444
-  password: capadm912be8e6:oOFamDlufuLeHFOMNHg5qoj1
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: DPFFQi18XEIWDuvG
-  udp: true
-- name: '@yudievilla 🇺🇸 US-63'
-  type: ss
-  server: 107.158.254.10
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - alterId: 0
   cipher: auto
-  name: '@yudievilla 🇺🇸 US-64'
-  network: tcp
+  name: '@yudievilla 🇺🇳 UN-22'
+  network: raw
   port: 1270
-  server: 76.9.109.44
-  servername: ''
+  server: 173.232.182.17
+  servername: xmfhlpy.com
   skip-cert-verify: true
   tls: true
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '@yudievilla 🇺🇸 US-65'
-  network: ws
-  port: 443
-  server: 104.18.99.69
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
+- name: '@yudievilla 🇺🇸 US-22'
+  type: ss
+  server: 169.197.141.37
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '@yudievilla 🇺🇸 US-23'
+  type: vless
+  server: 104.18.94.238
+  port: 443
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  network: ws
   ws-opts:
+    path: /
     headers:
       Host: xx.jimobenpao.com
-    path: /
-  skip-cert-verify: true
-- type: ss
-  name: '@yudievilla 🇺🇸 US-66'
-  server: 185.116.173.18
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
-- type: ss
-  server: 188.208.51.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  name: '@yudievilla 🇺🇸 US-67'
-- name: '@yudievilla 🇺🇸 US-68'
-  type: ss
-  server: 167.88.61.232
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-- name: '@yudievilla 🇺🇸 US-69'
-  type: vless
-  server: 140.174.60.5
-  port: 443
-  uuid: 1fc77a9a-def5-4dd1-8700-d588f630190a
-  udp: true
   tls: true
-  servername: www.cloudflare.com
+  servername: xx.jimobenpao.com
   skip-cert-verify: true
   client-fingerprint: chrome
-  reality-opts:
-    public-key: yDDYTYtkbUzQX8ednwVfTzTr82b4ZyAumHxXO9rHRRI
-    short-id: 203a26ad1f416a64
-- name: '@yudievilla 🇲🇽 MX-01'
+  alpn:
+  - http/1.1
+- name: '@yudievilla 🇺🇸 US-24'
+  type: ss
+  server: 169.197.141.150
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇺🇳 UN-23'
   type: vless
-  server: 151.242.20.34
+  server: 178.93.212.79
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
@@ -874,12 +481,24 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
+- name: '@yudievilla 🇨🇦 CA-03'
+  type: vmess
+  server: 178.93.212.152
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
 - alterId: 0
   cipher: auto
-  name: '@yudievilla 🇺🇸 US-70'
-  network: tcp
+  name: '@yudievilla 🇨🇦 CA-04'
+  network: raw
   port: 1270
-  server: 45.43.206.125
+  server: 178.93.212.125
   skip-cert-verify: true
   sub_tag: A004-260618
   tls: true
@@ -889,9 +508,9 @@ proxies:
   xudp: true
   packet-encoding: xudp
   servername: xmfhlpy.com
-- name: '@yudievilla 🇺🇸 US-71'
+- name: '@yudievilla 🇨🇦 CA-05'
   type: vmess
-  server: 45.43.206.123
+  server: 178.93.212.6
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -901,59 +520,42 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: true
   client-fingerprint: chrome
-- name: '@yudievilla 🇬🇧 GB-01'
-  type: ss
-  server: 87.82.61.99
-  port: 19999
-  cipher: aes-256-gcm
+- cipher: aes-256-gcm
+  name: '@yudievilla 🇺🇸 US-25'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 169.197.141.29
+  sub_tag: A004-260618
+  type: ss
   udp: true
-- name: '@yudievilla 🇺🇸 US-72'
-  network: ws
-  port: 443
-  server: 152.67.255.223
-  type: vless
-  udp: true
-  uuid: 21c3e20d-f0e2-4d6c-b489-bc8801686fed
-- name: '@yudievilla 🇺🇸 US-73'
+- name: '@yudievilla 🇺🇳 UN-24'
   type: vmess
-  server: 67.220.70.102
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇺🇸 US-74'
-  type: vmess
-  server: 173.232.201.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  udp: true
-- sni: xmfhlpy.com
-  tls: true
-  name: '@yudievilla 🇺🇸 US-75'
-  type: vmess
-  server: 45.86.50.17
+  server: 216.152.155.240
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
-  network: raw
+  udp: true
+  tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
+  client-fingerprint: chrome
+- alterId: 0
+  cipher: auto
+  name: '@yudievilla 🇺🇸 US-26'
+  port: 1270
+  server: 172.111.36.156
+  skip-cert-verify: true
+  sub_tag: C001-260618
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   udp: true
-- name: '@yudievilla 🇺🇸 US-76'
+  network: tcp
+  servername: xmfhlpy.com
+- name: '@yudievilla 🇨🇦 CA-06'
   type: vless
-  server: 173.232.201.25
+  server: 178.93.212.214
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
@@ -961,13 +563,434 @@ proxies:
   tls: true
   servername: cloudflare.com
   skip-cert-verify: true
-  client-fingerprint: firefox
+  client-fingerprint: chrome
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇺🇸 US-77'
+- name: '@yudievilla 🇺🇳 UN-25'
+  type: ss
+  server: 109.104.152.96
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇺🇳 UN-26'
   type: vless
-  server: 173.232.201.52
+  server: 38.128.66.32
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: '@yudievilla 🇺🇸 US-27'
+  type: ss
+  server: 216.106.183.189
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇺🇳 UN-27'
+  type: ss
+  server: 67.220.85.197
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇺🇸 US-28'
+  type: vmess
+  server: 38.64.138.148
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇺🇳 UN-28'
+  type: ss
+  server: 162.251.62.20
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇺🇳 UN-29'
+  type: ss
+  server: 142.202.49.94
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇺🇸 US-29'
+  server: 157.254.251.7
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  skip-cert-verify: true
+- name: '@yudievilla 🇺🇸 US-30'
+  type: vmess
+  server: 38.91.101.177
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇺🇸 US-31'
+  type: vmess
+  server: 38.99.82.25
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇺🇳 UN-30'
+  type: vmess
+  server: 68.67.199.107
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇺🇳 UN-31'
+  type: vmess
+  server: 68.67.199.51
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇺🇸 US-32'
+  type: vmess
+  server: 216.122.186.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+- name: '@yudievilla 🇺🇸 US-33'
+  type: vless
+  server: 23.154.136.233
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: random
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: '@yudievilla 🇺🇳 UN-32'
+  type: vmess
+  server: 216.122.186.35
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇺🇳 UN-33'
+  type: vless
+  server: 172.111.38.60
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: '@yudievilla 🇳🇱 NL-01'
+  type: hysteria2
+  server: promo.betust.net
+  port: 443
+  password: d4ca9415f0eac7897472e1e5b86d2e96
+  sni: promo.betust.net
+  skip-cert-verify: true
+  udp: true
+- name: '@yudievilla 🇯🇵 JP-01'
+  server: jp.sth-outline.giize.com
+  port: 1081
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: rTAXUE1Txj2TDUAV6OCwWw
+- name: '@yudievilla 🇨🇦 CA-07'
+  type: vless
+  server: lfk45ky1.zibayeman.com
+  port: 8443
+  uuid: 75689fde-9424-4005-aece-5718bb202b8a
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: lfk45ky1.zibayeman.com
+  tls: true
+  servername: lfk45ky1.zibayeman.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇺🇸 US-34'
+  type: vmess
+  server: 185.230.230.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '@yudievilla 🇲🇽 MX-01'
+  type: vmess
+  server: 151.242.20.33
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '@yudievilla 🇺🇸 US-35'
+  type: vmess
+  server: 188.208.48.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: 188.208.48.8
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇺🇳 UN-34'
+  type: vless
+  server: 5.161.29.23
+  port: 443
+  uuid: cdb5ab76-8610-45d9-b22d-dbb351e2b135
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.python.org
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: IYPQm99cxRVVB_mrSBDHwfcuuCLBN0VtBmVf7Ad8Gjk
+    short-id: f79125b987dc2e81
+- name: '@yudievilla 🇺🇸 US-36'
+  type: vless
+  server: 173.232.186.25
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: random
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: '@yudievilla 🇺🇸 US-37'
+  type: vless
+  server: 216.122.186.16
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: '@yudievilla 🇺🇳 UN-35'
+  type: vmess
+  server: 149.22.94.216
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇺🇸 US-38'
+  type: vmess
+  server: 193.151.160.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇫🇷 FR-01'
+  type: hysteria2
+  server: 51.77.217.70
+  port: 8446
+  password: capadma26f24cf:3ZtQ1zDfeljXsFWQUWI0y5Bi
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: f60kKHxrdcf8Ic4W
+  udp: true
+- name: '@yudievilla 🇷🇴 RO-01'
+  type: vmess
+  network: tcp
+  server: 176.116.35.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  udp: true
+- name: '@yudievilla 🇺🇸 US-39'
+  type: vmess
+  server: 67.220.74.148
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇺🇳 UN-36'
+  type: vless
+  server: 38.91.106.13
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: '@yudievilla 🇨🇦 CA-08'
+  type: vless
+  server: 66.70.179.198
+  port: 2053
+  uuid: ac456b61-b608-4975-bf35-b5ae9b006e3b
+  network: tcp
+  tls: true
+  servername: www.google.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: M4KMy1H25lBtgDaONRFg-p9bdDieF8a_8EruTljF5yU
+    short-id: d9706edfd06bbdd1
+  skip-cert-verify: true
+  udp: true
+- name: '@yudievilla 🇺🇳 UN-37'
+  type: vless
+  server: 38.91.100.240
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: '@yudievilla 🇺🇳 UN-38'
+  type: vless
+  server: 38.91.106.78
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: '@yudievilla 🇪🇸 ES-01'
+  type: hysteria2
+  server: 212.227.235.66
+  port: 8447
+  password: capadm912be8e6:oOFamDlufuLeHFOMNHg5qoj1
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: DPFFQi18XEIWDuvG
+  udp: true
+- name: '@yudievilla 🇺🇸 US-40'
+  type: ss
+  server: 142.202.48.118
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇦🇺 AU-01'
+  server: 159.13.55.48
+  port: 20000
+  type: hysteria2
+  password: b42d90fa667942aebc734d60
+  auth: b42d90fa667942aebc734d60
+  sni: hy2-au2.whuiy.xyz
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: b42d90fa667942aebc734d60
+  ports: 20000-30000
+  udp: true
+- name: '@yudievilla 🇺🇸 US-41'
+  type: vless
+  server: 216.106.183.140
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
@@ -980,1062 +1003,203 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
 - name: '@yudievilla 🇩🇪 DE-01'
+  type: vless
+  server: 172.66.1.211
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  tls: true
+  servername: xx.jimobenpao.com
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+  skip-cert-verify: true
+- name: '@yudievilla 🇬🇧 GB-02'
   type: ss
-  server: 151.242.31.18
+  server: 87.82.61.126
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: '@yudievilla 🇳🇱 NL-02'
   type: ss
-  server: 147.90.31.18
+  server: 108.181.124.226
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: 6daLqV3AjUb3
+  udp: true
+- name: '@yudievilla 🇳🇱 NL-03'
+  type: ss
+  server: 95.155.131.117
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇬🇧 GB-03'
+  type: ss
+  server: 38.114.120.210
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇺🇳 UN-39'
+  type: ss
+  server: 95.155.131.153
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇬🇧 GB-04'
+  type: ss
+  server: 38.114.120.48
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇨🇴 CO-01'
+  type: ss
+  server: 78.105.114.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇬🇧 GB-05'
+  type: ss
+  server: 66.163.117.245
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: n87cM0Lv7Y3T
+  udp: true
+- name: '@yudievilla 🇺🇳 UN-40'
+  type: ss
+  server: 64.204.147.36
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇸🇬 SG-01'
+  type: ss
+  server: 155.117.215.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇳🇱 NL-04'
+  type: ss
+  server: 217.217.212.54
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: '@yudievilla 🇩🇪 DE-02'
   type: ss
-  server: 82.153.62.172
+  server: 82.153.62.27
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '@yudievilla 🇩🇪 DE-03'
-  type: ss
-  server: 151.242.31.81
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '@yudievilla 🇫🇮 FI-01'
+  type: vmess
+  server: 185.212.149.7
+  port: 2053
+  uuid: aeb3c019-ae83-4677-af97-846baa787ad5
+  alterId: 0
+  cipher: auto
   udp: true
-- name: '@yudievilla 🇫🇷 FR-01'
-  type: ss
-  server: 162.19.28.118
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇱🇺 LU-01'
-  type: ss
-  server: 158.173.198.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /3x
+    headers:
+      Host:
+      - down-cdn.dingtalk.com
 - name: '@yudievilla 🇨🇭 CH-01'
   type: ss
-  server: 178.94.213.9
+  server: 134.195.199.25
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: '@yudievilla 🇨🇭 CH-02'
-  server: 79.127.184.83
-  port: 19999
   type: ss
+  server: 186.190.215.60
+  port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- alterId: 0
-  cipher: auto
-  name: '@yudievilla 🇺🇸 US-78'
-  network: raw
-  port: 11371
-  server: 172.252.128.15
-  skip-cert-verify: true
-  sub_tag: A004-260618
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
-  packet-encoding: xudp
-  servername: xmfhlpy.com
 - name: '@yudievilla 🇨🇭 CH-03'
   type: ss
-  server: 186.190.215.207
+  server: 79.127.184.78
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '@yudievilla 🇪🇸 ES-02'
-  type: ss
-  server: 93.177.115.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇺🇸 US-79'
+- name: '@yudievilla 🇯🇵 JP-02'
   type: vless
-  server: 15.204.108.116
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
+  server: 38.207.136.179
+  port: 443
+  uuid: aadf7985-9cc4-456b-b8ec-7cdd7d5f11a6
+  network: raw
   flow: xtls-rprx-vision
   tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: random
+  servername: www.apple.com
   reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
+    public-key: qU5Hj4zl68gH-PoXoM8mFW0Ow0HT0xbxsbwgk5aQ0Co
+    short-id: e60808a5876b245d
+  client-fingerprint: safari
+  skip-cert-verify: true
+  udp: true
+- name: '@yudievilla 🇬🇧 GB-06'
+  type: ss
+  server: 82.153.233.54
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '@yudievilla 🇸🇸 SS-01'
   type: ss
-  server: 202.50.253.18
+  server: 202.50.253.81
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: '@yudievilla 🇮🇹 IT-01'
   type: ss
-  server: 202.50.253.45
+  server: 202.50.253.54
   port: 2999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇺🇸 US-80'
-  server: 172.252.128.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  skip-cert-verify: true
-- name: '@yudievilla 🇳🇱 NL-03'
-  type: ss
-  server: 82.38.31.189
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-- name: '@yudievilla 🇸🇸 SS-02'
-  type: ss
-  server: 202.50.253.18
-  port: 2999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇯🇵 JP-01'
-  type: hysteria2
-  server: 8.211.175.236
-  port: 8443
-  password: u63SxILNwtrQZ7Y1ZrFaZfsA
-  sni: 8.211.175.236,jp
-  skip-cert-verify: true
   udp: true
 - name: '@yudievilla 🇸🇪 SE-01'
   type: ss
-  server: 46.246.98.155
-  port: 44013
-  cipher: chacha20-ietf-poly1305
-  password: C18xZzLLidINcA02DYVMgH
-  udp: true
-- name: '@yudievilla 🇦🇹 AT-01'
-  type: ss
-  server: 154.47.19.33
+  server: 138.199.55.243
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '@yudievilla 🇬🇧 GB-02'
-  type: vless
-  server: 142.202.51.52
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: random
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇬🇧 GB-03'
-  type: vmess
-  server: 87.82.61.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇵🇱 PL-01'
+- name: '@yudievilla 🇸🇸 SS-02'
   type: ss
-  server: 178.95.224.9
+  server: 202.50.253.90
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '@yudievilla 🇸🇪 SE-02'
-  type: ss
-  server: 45.159.13.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇨🇭 CH-04'
-  type: ss
-  server: 208.69.78.133
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: ncIkubmoDGslAA
-  udp: true
-- name: '@yudievilla 🇫🇷 FR-02'
-  server: 178.92.58.26
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-  skip-cert-verify: true
-- name: '@yudievilla 🇬🇧 GB-04'
-  type: vless
-  server: 87.82.61.34
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: random
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇪🇸 ES-03'
-  type: ss
-  server: 108.181.121.178
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: WSyL4XTwNsdv
-  udp: true
-- name: '@yudievilla 🇮🇪 IE-01'
-  type: ss
-  server: 54.155.81.210
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: SRAIiClAipYSIfxmEaHg0+2BUgIHkAsUt1rq4HUUAK8=
-  udp: true
-- alterId: 0
-  cipher: auto
-  network: tcp
-  port: 11371
-  server: 95.155.131.69
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '@yudievilla 🇳🇱 NL-04'
-  udp: true
-- name: '@yudievilla 🇫🇷 FR-03'
-  type: vmess
-  server: 91.134.35.19
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇮🇪 IE-02'
-  type: ss
-  server: 108.130.99.113
-  port: 443
-  password: I93wFuJExzHqGU4ITlMnP2hBDGdPKfbySEzIc8bW2qY=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-- name: '@yudievilla 🇩🇪 DE-04'
-  server: 151.242.31.6
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-  skip-cert-verify: true
-- name: '@yudievilla 🇺🇸 US-81'
-  type: vless
-  server: 188.221.171.16
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: random
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- alterId: 0
-  cipher: auto
-  network: tcp
-  port: 1270
-  server: 82.153.62.144
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '@yudievilla 🇬🇧 GB-05'
-  udp: true
-- name: '@yudievilla 🇷🇸 RS-01'
-  type: vmess
-  server: 87.86.210.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: 87.86.210.17
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇩🇪 DE-05'
-  server: 64.204.147.177
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  network: tcp
-  skip-cert-verify: true
-- name: '@yudievilla 🇩🇪 DE-06'
-  type: vmess
-  server: 64.204.147.215
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇫🇷 FR-04'
-  type: vless
-  server: 162.19.28.118
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: random
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇳🇱 NL-05'
-  server: 217.217.212.25
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: chrome
-  skip-cert-verify: true
-- name: '@yudievilla 🇬🇧 GB-06'
-  type: vless
-  server: 82.153.62.143
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇩🇪 DE-07'
-  type: vless
-  server: 95.177.109.35
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇩🇪 DE-08'
-  type: vmess
-  server: 64.204.147.69
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: 64.204.147.69
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇫🇷 FR-05'
-  type: vmess
-  server: 46.105.222.153
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇩🇪 DE-09'
-  type: vmess
-  server: 151.242.31.89
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇬🇧 GB-07'
-  server: 82.153.233.35
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  network: tcp
-  skip-cert-verify: true
-- name: '@yudievilla 🇩🇪 DE-10'
-  type: vmess
-  server: 178.208.178.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇧🇪 BE-01'
-  type: vmess
-  server: 82.152.192.118
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇫🇷 FR-06'
-  type: vmess
-  server: 167.17.64.54
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-- name: '@yudievilla 🇧🇪 BE-02'
-  type: vmess
-  server: 82.152.192.79
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇮🇱 IL-01'
-  type: vless
-  server: 109.66.98.46
-  port: 443
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  udp: true
-  tls: true
-  servername: 5d0319t.nl7.h1clayd.click
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-    short-id: 361d0dd59c70516f
-- name: '@yudievilla 🇫🇷 FR-07'
-  type: vless
-  server: 167.17.64.139
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: random
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇩🇪 DE-11'
-  type: vmess
-  server: 64.204.147.188
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: 64.204.147.188
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇺🇸 US-82'
-  type: vless
-  server: 179.254.94.184
-  port: 443
-  uuid: 2f12e5b5-6ce7-47ab-88b9-6110c1a3fc60
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.bing.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  alpn:
-  - h2
-  - http/1.1
-  reality-opts:
-    public-key: q49v36UVMNsNION3nn-cQU6_8VwgM_psm1s5z7XVaWc
-    short-id: e6052385636f0700
-- name: '@yudievilla 🇫🇷 FR-08'
-  type: vless
-  server: 167.17.64.24
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: random
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇫🇷 FR-09'
-  type: vless
-  server: 167.17.64.125
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: random
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇧🇪 BE-03'
-  type: vmess
-  server: 82.152.192.225
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇪🇸 ES-04'
-  server: 93.177.115.78
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  network: tcp
-  skip-cert-verify: true
-- name: '@yudievilla 🇧🇪 BE-04'
-  type: vmess
-  server: 82.152.192.161
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇫🇷 FR-10'
-  type: vless
-  server: 167.17.64.45
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: random
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
 - name: '@yudievilla 🇮🇹 IT-02'
-  type: vless
-  server: 57.131.38.163
-  port: 2053
-  uuid: e057cedf-fefb-4e86-bfc4-2f1173d6fd22
-  network: tcp
-  tls: true
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: r0dikfj3S7_pyyxCvciNVDIlCHhM3JUgWbqCOOeAIVI
-    short-id: 26add55edd7d1e11
-  skip-cert-verify: true
-  udp: true
-- name: '@yudievilla 🇺🇦 UA-01'
   type: ss
-  server: 178.94.237.18
+  server: 202.50.253.128
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '@yudievilla 🇺🇸 US-83'
-  server: 52.32.174.95
-  port: 443
-  udp: true
-  type: vless
-  uuid: 9015c509-fcfe-46b9-b417-cebac4a0273b
-  tls: true
-  servername: aws36-dec3.ir-learn.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=ai6vmhp33s654tgkqkt6iswsb1v3p4my2ootmzy8tpuo7wuxc5j18t30a5aldjud
-- name: '@yudievilla 🇫🇷 FR-11'
-  type: vless
-  server: 38.109.228.130
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇬🇧 GB-08'
+- name: '@yudievilla 🇨🇴 CO-02'
   type: vmess
-  server: 82.110.60.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: 82.110.60.6
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇨🇭 CH-05'
-  type: vmess
-  server: 178.83.209.132
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: 178.83.209.132
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇮🇹 IT-03'
-  type: vless
-  server: 185.164.175.7
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇨🇭 CH-06'
-  type: vmess
-  server: 178.83.209.60
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇫🇷 FR-12'
-  server: 167.17.64.244
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-  skip-cert-verify: true
-- name: '@yudievilla 🇮🇹 IT-04'
-  type: vmess
-  server: 185.164.175.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇳🇿 NZ-01'
-  type: vmess
-  server: 202.50.253.69
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇮🇹 IT-05'
-  type: vless
-  server: 202.50.253.34
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇮🇹 IT-06'
-  type: vless
-  server: 185.164.175.16
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇪🇸 ES-05'
-  server: 151.247.78.42
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-  skip-cert-verify: true
-- name: '@yudievilla 🇺🇸 US-84'
-  type: vless
-  server: 104.17.134.117
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  udp: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-  tls: true
-  servername: xx.jimobenpao.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-- name: '@yudievilla 🇸🇪 SE-03'
-  server: 151.247.88.89
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  network: tcp
-  skip-cert-verify: true
-- name: '@yudievilla 🇩🇪 DE-12'
-  type: vless
-  server: www.digitalocean.com
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  udp: true
-  tls: true
-  servername: xx.jimobenpao.com
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-  skip-cert-verify: true
-- name: '@yudievilla 🇸🇪 SE-04'
-  type: vmess
-  server: 62.93.166.180
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇸🇪 SE-05'
-  type: vless
-  server: 45.159.13.16
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇩🇪 DE-13'
-  type: vless
-  server: 57.129.76.106
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: adfstat.yandex.ru
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇯🇵 JP-02'
-  type: ss
-  server: 47.91.18.202
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- type: vless
-  name: '@yudievilla 🇦🇪 AE-01'
-  server: 151.247.88.70
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: cloudflare.com
-  sni: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: random
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇯🇵 JP-03'
-  type: ss
-  server: 8.216.17.86
-  port: 6666
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '@yudievilla 🇺🇸 US-85'
-  type: vless
-  server: 84.75.64.108
-  port: 443
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: bcd707t.es21.hopnode.icu
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: WgZwocWa7C-smuu-d1SreoeSHICZ-MTilrIA5XQ0lmY
-    short-id: 44c5c40fa91e2b97
-- name: '@yudievilla 🇸🇬 SG-01'
-  type: hysteria2
-  server: 66.90.116.144
-  port: 443
-  password: ff7af332-575f-4078-b4cc-0c6945a90fa6
-  skip-cert-verify: true
-  udp: true
-  sni: app.streamru30.net
-- name: '@yudievilla 🇳🇴 NO-01'
-  type: vmess
-  server: 84.75.165.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇯🇵 JP-04'
-  type: vless
-  server: 188.164.248.18
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  udp: true
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-  skip-cert-verify: true
-- name: '@yudievilla 🇳🇴 NO-02'
-  type: vless
-  server: 82.40.51.16
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: random
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇧🇷 BR-01'
-  type: vmess
-  server: 151.244.213.51
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇹🇷 TR-01'
-  type: vmess
-  server: 168.222.66.17
-  port: 1270
-  cipher: auto
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  tls: true
-  skip-cert-verify: true
-  network: tcp
-  udp: true
-- name: '@yudievilla 🇬🇧 GB-09'
-  server: leviko-gb5946.shopingggg.ir
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  skip-cert-verify: true
-- name: '@yudievilla 🇳🇱 NL-06'
-  type: vless
-  server: 45.86.61.133
-  port: 443
-  uuid: e2f3ddd0-10f1-421f-b684-4c943986da65
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: deepl.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: GwjzHvbNB5Wn6Jj7E3WSc5pc32bjeJCvv9yf0ibDnRs
-    short-id: 15affa0af66dfc79
-- name: '@yudievilla 🇫🇮 FI-01'
-  type: vless
-  server: 66.151.34.234
-  port: 443
-  uuid: c5499b59-f1f5-4245-83b7-dcc057ca4971
-  udp: true
-  tls: true
-  servername: 5post-gate.x5.ru
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 4eQItUpygXb5-K6w56pQXpYshFZs8TPSsSZhT_AA3VY
-    short-id: '92'
-- name: '@yudievilla 🇯🇵 JP-05'
-  type: vmess
-  server: 82.47.148.6
+  server: 78.105.114.15
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -2047,14 +1211,76 @@ proxies:
   client-fingerprint: chrome
 - name: '@yudievilla 🇸🇬 SG-02'
   type: ss
-  server: 149.88.107.47
+  server: 158.173.142.209
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '@yudievilla 🇰🇷 KR-01'
+- name: '@yudievilla 🇮🇳 IN-01'
+  type: hysteria2
+  server: 194.61.31.126
+  port: 8446
+  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 4Aq0dfygV4UbmCmN
+  udp: true
+- name: '@yudievilla 🇺🇦 UA-01'
+  type: ss
+  server: 91.124.168.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇬🇧 GB-07'
+  type: vmess
+  server: 87.82.61.80
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇳🇿 NZ-01'
+  type: vmess
+  server: 151.241.36.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇬🇧 GB-08'
   type: vless
-  server: 158.247.239.153
+  server: 38.114.120.172
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: '@yudievilla 🇮🇷 IR-01'
+  type: ss
+  server: 151.244.213.27
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇬🇧 GB-09'
+  type: vless
+  server: 87.82.61.88
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
@@ -2066,16 +1292,80 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇩🇪 DE-14'
+- name: '@yudievilla 🇺🇳 UN-41'
   type: ss
-  server: 3.251.96.193
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: n8rZ0rlTspRbKPFxPaLJ3om6ZlQGoUT2GPXNT9j1AiA=
+  server: 79.127.176.65
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '@yudievilla 🇦🇺 AU-01'
+- name: '@yudievilla 🇬🇧 GB-10'
+  server: 38.114.120.198
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
+  network: tcp
+  skip-cert-verify: true
+- name: '@yudievilla 🇨🇴 CO-03'
+  type: vless
+  server: 78.105.114.16
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  network: tcp
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  skip-cert-verify: true
+- name: '@yudievilla 🇮🇪 IE-01'
+  type: vless
+  server: 52.210.159.34
+  port: 443
+  uuid: 9dd9257b-60a9-4f6d-82e8-a24674aa1f86
+  udp: true
+  network: ws
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=s6878jcbfkaf2q39dlkwta071mrl6pbbxw5hb2oaq6h7g804vabf3w64ztw4y8vg
+  tls: true
+  servername: aws77-6ead.ir-learn.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+- name: '@yudievilla 🇩🇪 DE-03'
   type: vmess
-  server: 158.173.18.208
+  server: 64.204.147.53
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: 64.204.147.53
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇸🇰 SK-01'
+  server: 178.83.150.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@yudievilla 🇩🇪 DE-04'
+  type: vmess
+  server: 64.204.147.224
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -2085,10 +1375,24 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: true
   client-fingerprint: chrome
-- name: '@yudievilla 🇭🇰 HK-01'
+- name: '@yudievilla 🇩🇪 DE-05'
+  type: vless
+  server: 151.242.31.34
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: '@yudievilla 🇩🇪 DE-06'
   type: vmess
-  server: 151.247.44.6
-  port: 11371
+  server: 64.204.147.143
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
@@ -2097,26 +1401,9 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: true
   client-fingerprint: chrome
-- name: '@yudievilla 🇷🇺 RU-01'
+- name: '@yudievilla 🇩🇪 DE-07'
   type: vless
-  server: 91.215.42.128
-  port: 443
-  uuid: 00000000-0000-0001-0000-000000000000
-  udp: true
-  network: ws
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.dobrotogether.fun
-  tls: true
-  servername: cdn.dobrotogether.fun
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-- name: '@yudievilla 🇿🇦 ZA-01'
-  type: vless
-  server: 217.217.207.7
+  server: 64.204.147.223
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
@@ -2128,7 +1415,507 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
+- name: '@yudievilla 🇺🇳 UN-42'
+  type: vmess
+  server: 164.37.216.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇪🇪 EE-01'
+  type: vless
+  server: 51.158.206.34
+  port: 23576
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: fuck.rkn
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
+- name: '@yudievilla 🇩🇪 DE-08'
+  type: vless
+  server: 64.204.147.34
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: '@yudievilla 🇺🇳 UN-43'
+  type: vmess
+  server: 64.204.147.44
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇮🇪 IE-02'
+  type: vless
+  server: aws32-6220.ir-learn.com
+  port: 443
+  uuid: b2c1eb5d-8c0e-4fbe-8949-d45e86a096a4
+  udp: true
+  network: ws
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=qstd2vqyg3ew8fkjtcpvdgsz7l7ssxcygfom0hc9czrke0f0t5j1w45tr9a56rol
+  tls: true
+  servername: aws32-6220.ir-learn.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+- name: '@yudievilla 🇩🇪 DE-09'
+  server: 82.153.62.26
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+  skip-cert-verify: true
+- name: '@yudievilla 🇫🇷 FR-02'
+  type: vmess
+  server: 178.92.58.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇪🇸 ES-02'
+  server: 151.247.78.51
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  network: tcp
+  skip-cert-verify: true
+- name: '@yudievilla 🇺🇳 UN-44'
+  type: vmess
+  server: 82.153.62.162
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: 82.153.62.162
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇬🇧 GB-11'
+  type: vmess
+  server: 82.153.62.105
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇩🇪 DE-10'
+  type: vmess
+  server: 95.177.109.37
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: ''
+- alterId: 0
+  cipher: auto
+  name: '@yudievilla 🇩🇪 DE-11'
+  network: tcp
+  port: 1270
+  server: 82.153.62.44
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  udp: true
+- name: '@yudievilla 🇩🇪 DE-12'
+  type: vmess
+  server: 158.173.140.208
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇳🇱 NL-05'
+  type: ss
+  server: 82.38.31.201
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+- name: '@yudievilla 🇩🇪 DE-13'
+  type: vmess
+  server: 82.153.62.169
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: 82.153.62.169
+- name: '@yudievilla 🇺🇳 UN-45'
+  type: vmess
+  server: 82.152.192.79
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇩🇪 DE-14'
+  type: vless
+  server: 82.153.62.188
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  network: tcp
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  skip-cert-verify: true
+- name: '@yudievilla 🇪🇸 ES-03'
+  type: vmess
+  server: 151.247.78.53
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇫🇷 FR-03'
+  type: vless
+  server: 167.17.64.154
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: random
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: '@yudievilla 🇳🇿 NZ-02'
+  type: vless
+  server: 151.241.36.16
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: random
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: '@yudievilla 🇩🇪 DE-15'
+  type: vless
+  server: 82.153.62.70
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: '@yudievilla 🇸🇪 SE-02'
+  type: vmess
+  server: 194.45.47.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇺🇳 UN-46'
+  server: 79.127.141.110
+  port: 52014
+  type: vless
+  tls: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  servername: cloudflare.com
+  host: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
+  skip-cert-verify: true
+  tfo: false
+  udp: true
+- name: '@yudievilla 🇪🇸 ES-04'
+  server: 151.247.78.78
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+  skip-cert-verify: true
+- name: '@yudievilla 🇨🇭 CH-04'
+  type: vless
+  server: 178.83.209.16
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: '@yudievilla 🇨🇭 CH-05'
+  server: 178.83.209.96
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: '@yudievilla 🇬🇧 GB-12'
+  type: vmess
+  server: 82.153.233.60
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇨🇭 CH-06'
+  type: vmess
+  server: 178.83.209.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
 - name: '@yudievilla 🇸🇬 SG-03'
+  type: vmess
+  server: 195.133.135.238
+  port: 10086
+  uuid: b831381d-6324-4d53-ad4f-8cda48b30811
+  alterId: 0
+  cipher: auto
+  udp: true
+- name: '@yudievilla 🇵🇹 PT-01'
+  type: vmess
+  server: 185.222.203.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇧🇪 BE-01'
+  type: vmess
+  server: 82.152.192.209
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇦🇪 AE-01'
+  type: vmess
+  server: 151.247.88.80
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇸🇪 SE-03'
+  type: vless
+  server: 62.93.166.132
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: random
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: '@yudievilla 🇺🇳 UN-47'
+  type: vmess
+  server: 185.164.175.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: 185.164.175.6
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇺🇳 UN-48'
+  type: vless
+  server: 78.47.57.251
+  port: 443
+  uuid: df51af29-7422-4aa7-84ce-6b3a02f06572
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.asus.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: XlmKBwO7OHMchXlNNntDNZ9de946d3_2ot8R-mPZmXE
+    short-id: a7eaa85e1caf87f3
+- name: '@yudievilla 🇦🇹 AT-01'
+  type: vless
+  server: 82.110.60.97
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: '@yudievilla 🇬🇧 GB-13'
+  type: vmess
+  server: 57.129.132.223
+  port: 80
+  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /vmess/
+    headers:
+      Host: 57.129.132.223
+- name: '@yudievilla 🇬🇧 GB-14'
+  type: vless
+  server: 149.7.16.86
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: random
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- client-fingerprint: random
+  flow: xtls-rprx-vision
+  name: '@yudievilla 🇺🇳 UN-49'
+  network: raw
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  server: 91.124.168.16
+  servername: cloudflare.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  skip-cert-verify: true
+- name: '@yudievilla 🇺🇳 UN-50'
+  type: vmess
+  server: 178.83.114.42
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇺🇳 UN-51'
   type: vmess
   server: 178.83.114.44
   port: 1270
@@ -2140,9 +1927,9 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: true
   client-fingerprint: chrome
-- name: '@yudievilla 🇸🇬 SG-04'
+- name: '@yudievilla 🇧🇷 BR-01'
   type: vmess
-  server: 155.117.215.17
+  server: 151.245.115.8
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -2152,9 +1939,38 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: true
   client-fingerprint: chrome
-- name: '@yudievilla 🇸🇬 SG-05'
+- name: '@yudievilla 🇫🇷 FR-04'
+  server: 172.99.189.184
+  port: 8443
   type: vless
-  server: 149.88.107.54
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+  skip-cert-verify: true
+- name: '@yudievilla 🇺🇳 UN-52'
+  type: vless
+  server: 172.99.189.7
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: adfstat.yandex.ru
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: '@yudievilla 🇺🇳 UN-53'
+  type: vless
+  server: 149.88.107.38
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
@@ -2162,104 +1978,112 @@ proxies:
   tls: true
   servername: cloudflare.com
   skip-cert-verify: true
-  client-fingerprint: firefox
+  client-fingerprint: random
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-- name: '@yudievilla 🇯🇵 JP-06'
-  type: ss
-  server: 8.209.198.176
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '@yudievilla 🇸🇬 SG-06'
-  server: 163.128.98.104
-  port: 443
-  udp: true
+- name: '@yudievilla 🇺🇳 UN-54'
   type: vless
-  uuid: ea4aec36-df85-4369-b8f1-1d8da83ab1c7
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.apple.com
-  alpn:
-  - networld_vpn-channel
-  reality-opts:
-    public-key: fWP9KP0Wscz-lyLv3xq36KCSM6vdVtvG2zWu66wHZVs
-    short-id: 147ee475565ba91c
-  client-fingerprint: chrome
-  skip-cert-verify: true
-- name: '@yudievilla 🇱🇰 LK-01'
-  type: vmess
-  server: 95.134.118.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇺🇸 US-86'
-  type: vless
-  server: xx.jimobenpao.com
+  server: 104.21.70.228
   port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  tls: true
-  servername: xx.jimobenpao.com
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  udp: true
   network: ws
   ws-opts:
-    path: /
+    path: /tyxyws
     headers:
-      Host: xx.jimobenpao.com
+      Host: jp3.yohototo.top
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: true
+  client-fingerprint: firefox
+- type: vless
+  name: '@yudievilla 🇱🇻 LV-01'
+  server: 46.28.64.160
+  port: 443
+  uuid: 351955cd-fcd8-437a-85fa-1e8f223aa662
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.ubuntu.com
+  sni: www.ubuntu.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: UdORWupnFMb9iXNe961xx4QrCuVwuEg9XCkLOE5eRSg
+    short-id: 532e18d89700dc9b
+- name: '@yudievilla 🇳🇬 NG-01'
+  type: hysteria2
+  server: 103.97.91.17
+  port: 2443
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  sni: la.freeguard.org
   skip-cert-verify: true
   udp: true
-- name: '@yudievilla 🇺🇸 US-87'
+- name: '@yudievilla 🇮🇹 IT-03'
   type: ss
-  server: 16.8.9.3
-  port: 8443
-  cipher: aes-256-gcm
-  password: m13uRzJs5YfZXFkaPTuxYdI8Ee+4nvvg
+  server: 91.201.65.122
+  port: 9097
+  cipher: aes-256-cfb
+  password: Sn5B7jTqr76aCJT8
   udp: true
-- name: '@yudievilla 🇸🇬 SG-07'
+- name: '@yudievilla 🇧🇬 BG-01'
   type: vless
-  server: 103.106.229.177
-  port: 21004
-  uuid: 67952583-8572-42e1-943d-0602794f885b
+  server: 195.123.227.30
+  port: 4443
+  uuid: 729fb096-fbee-11f1-8229-2b51a9fc0fbf
   udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.chatgpt.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: RUEbF1_5M5q5FOruXFAS30LXXsVYijYCrZnvLksTRyo
+    short-id: c12684306c7cd4ec
+- name: '@yudievilla 🇬🇧 GB-15'
+  type: vmess
+  server: 57.129.132.223
+  port: 80
+  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
+  alterId: 0
+  cipher: none
+  udp: true
+  network: ws
+  ws-opts:
+    path: /vmess/
+    headers:
+      Host: google.com
+- name: '@yudievilla 🇰🇷 KR-01'
+  server: 132.145.80.230
+  port: 80
+  udp: true
+  type: vmess
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: kr02.a0a.xyz
+- name: '@yudievilla 🇮🇶 IQ-01'
+  type: vless
+  server: 51.161.204.242
+  port: 443
+  uuid: 3c778768-d511-4221-8be3-3eba45640e9e
+  udp: true
+  flow: xtls-rprx-vision
   tls: true
   servername: www.cloudflare.com
   skip-cert-verify: true
   client-fingerprint: chrome
   reality-opts:
-    public-key: IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA
-    short-id: 4e0418d648f86141
-- name: '@yudievilla 🇯🇵 JP-07'
+    public-key: l0I4SmPtUDyjp1PAeSxBJ5qr9vubCOl9w3b-eDI4x24
+    short-id: d432fe14bbdc17f6
+- name: '@yudievilla 🇺🇳 UN-55'
   type: vless
-  server: 172.64.151.178
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  udp: true
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-  skip-cert-verify: true
-- name: '@yudievilla 🇯🇵 JP-08'
-  type: ss
-  server: 8.216.17.52
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '@yudievilla 🇺🇸 US-88'
-  type: vless
-  server: www.fiverr.com
+  server: www.digitalocean.com
   port: 443
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   udp: true
@@ -2270,92 +2094,163 @@ proxies:
       Host: xx.jimobenpao.com
   tls: true
   servername: xx.jimobenpao.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '@yudievilla 🇸🇬 SG-08'
-  type: vless
-  server: 138.2.100.146
-  port: 8443
-  uuid: 4e45bb9e-df5c-430d-8204-d43b12ae528a
-  udp: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 138.2.100.146
-- name: '@yudievilla 🇺🇸 US-89'
-  type: ss
-  server: 23.154.136.236
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇺🇸 US-90'
-  server: 162.251.61.232
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '@yudievilla 🇩🇪 DE-15'
-  server: 63.180.94.47
-  port: 443
-  type: vless
-  uuid: 7105fc6b-928b-4526-936b-1ee8eb154796
-  udp: true
-  tls: true
-  servername: aws28-0cb6.ir-learn.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=m2tf7i63ju60i14jva3f8c2eofa3481j2ai7gpwxx3dihnqrvli1xyrqx181g4u8
-    headers:
-      Host: aws28-0cb6.ir-learn.com
-  skip-cert-verify: true
-- alterId: 0
-  cipher: auto
-  name: '@yudievilla 🇸🇬 SG-09'
-  network: raw
-  port: 11371
-  server: 178.83.114.69
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '@yudievilla 🇧🇱 BL-01'
-  type: vless
-  server: 188.114.99.0
-  port: 443
-  uuid: 538193f3-8f09-483f-9a0c-4ee2b2af9d0e
-  udp: true
-  network: ws
-  ws-opts:
-    path: /l33tLhx0SFASG4l9FERJ1g
-    headers:
-      Host: abibas.nl.eu.org
-  tls: true
-  servername: abibas.nl.eu.org
   skip-cert-verify: true
   client-fingerprint: chrome
   alpn:
   - http/1.1
-- name: '@yudievilla 🇺🇸 US-91'
+- name: '@yudievilla 🇺🇳 UN-56'
   type: vless
-  server: 195.211.98.43
+  server: 185.67.126.88
   port: 443
-  uuid: 1b4b11d5-4c2d-4533-9a55-636757cdee94
+  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+  udp: true
+  tls: true
+  servername: www.speedtest.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇩🇪 DE-16'
+  type: vless
+  server: 91.107.188.129
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+  tls: true
+  servername: site.check-looks.space
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇺🇸 US-42'
+  type: vless
+  server: 188.114.99.137
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  udp: true
+  network: ws
+  ws-opts:
+    path: /?TELEGRAM---Npv_iR---Npv_iR---Npv_iR---Npv_iR---Npv_iR---Npv_iR---Npv_iR
+    headers:
+      Host: site.check-looks.space
+  tls: true
+  servername: site.check-looks.space
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇦🇺 AU-02'
+  type: vless
+  server: ct.090227.xyz
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+  tls: true
+  servername: xx.jimobenpao.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: '@yudievilla 🇿🇦 ZA-01'
+  server: 217.217.207.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: firefox
+  network: tcp
+  skip-cert-verify: true
+- name: '@yudievilla 🇩🇪 DE-17'
+  type: ss
+  server: 54.247.210.198
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 1D5X8ualiJ/ce/3+wgcKASZlj+OC7zIoHYUUkTuQ3N8=
+  udp: true
+- name: '@yudievilla 🇸🇰 SK-02'
+  type: vless
+  server: 196.245.153.92
+  port: 443
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  udp: true
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 204adda7e3da
+  tls: true
+  servername: 717252g.nl8.h1clayd.click
+  skip-cert-verify: true
+  client-fingerprint: ios
+  reality-opts:
+    public-key: PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU
+    short-id: d3bd772514c87d28
+- name: '@yudievilla 🇺🇳 UN-57'
+  type: vless
+  server: 717252g.nl8.h1clayd.click
+  port: 443
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  udp: true
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 204adda7e3da
+  tls: true
+  servername: 717252g.nl8.h1clayd.click
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU
+    short-id: d3bd772514c87d28
+- name: '@yudievilla 🇺🇸 US-43'
+  server: guanwang.awsno.com
+  port: 443
+  type: vmess
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  sni: null
+  udp: true
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: ''
+  skip-cert-verify: true
+- name: '@yudievilla 🇩🇪 DE-18'
+  type: vless
+  server: xx.jimobenpao.com
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  tls: true
+  servername: xx.jimobenpao.com
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+  skip-cert-verify: true
+- name: '@yudievilla 🇨🇭 CH-07'
+  type: vless
+  server: 171.22.136.144
+  port: 443
+  uuid: 67eb6b17-7797-4ded-bf52-423c4c5f6cbd
   udp: true
   flow: xtls-rprx-vision
   tls: true
-  servername: www.cloudflare.com
+  servername: www.foxsports.com
   skip-cert-verify: true
-  client-fingerprint: firefox
+  client-fingerprint: chrome
   reality-opts:
-    public-key: xPnpkXu5qfwIArlHKvJsqKJnGdGbJK1tT2GzWMyLohA
-    short-id: 9c56fddf237e8eaf
-- name: '@yudievilla 🇺🇸 US-92'
+    public-key: G7bpUPFSW28-oE6ff8qZac1_apU6PiJ-GHmi7tAPDSY
+    short-id: 91af08b1ce1f
+- name: '@yudievilla 🇺🇳 UN-58'
   type: vmess
   server: 172.66.0.1
   port: 8443
@@ -2371,25 +2266,75 @@ proxies:
       Host: v2ray1.dozapp.xyz
   skip-cert-verify: true
   udp: true
-- name: '@yudievilla 🇺🇸 US-93'
-  type: vmess
-  server: 104.27.0.1
-  port: 8443
-  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
-  alterId: 0
-  cipher: auto
+- name: '@yudievilla 🇮🇳 IN-02'
+  type: vless
+  server: 178.212.35.198
+  port: 443
+  uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
+  udp: true
+  network: tcp
   tls: true
-  servername: v2ray1.dozapp.xyz
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
+    short-id: 6bdc8320
+  skip-cert-verify: true
+- name: '@yudievilla 🇺🇸 US-44'
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  encryption: none
+  network: ws
+  packet-encoding: xudp
+  port: 443
+  server: www.upwork.com
+  servername: xx.jimobenpao.com
+  sub_tag: M003-260806
+  tls: true
+  type: vless
+  udp: true
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  ws-opts:
+    headers:
+      Host: xx.jimobenpao.com
+      User-Agent: Mozilla/5.0 (Windows NT 6.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.90 Safari/537.36
+    path: /
+  xudp: true
+  skip-cert-verify: true
+- name: '@yudievilla 🇺🇸 US-45'
+  server: 67.220.73.229
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  skip-cert-verify: true
+- name: '@yudievilla 🇺🇸 US-46'
+  type: vmess
+  server: cf.0sm.com
+  port: 443
+  cipher: auto
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  tls: true
+  skip-cert-verify: true
   network: ws
   ws-opts:
-    path: /lMnsZUN4/
+    path: /ws
     headers:
-      Host: v2ray1.dozapp.xyz
-  skip-cert-verify: true
+      host: vmess.lbw666.dpdns.org
   udp: true
-- name: '@yudievilla 🇳🇱 NL-07'
+- name: '@yudievilla 🇳🇱 NL-06'
   type: vless
-  server: foriran.captain-na.com
+  server: 167.17.33.127
   port: 49448
   uuid: 0aee6f21-b9cc-47e4-a447-c83d0976d57c
   udp: true
@@ -2408,32 +2353,6 @@ proxies:
   reality-opts:
     public-key: NfFW9fJiDRgE8y9wzlkW1YiSu8zc-cG6h04o6UBdUkY
     short-id: 896ca4
-- name: '@yudievilla 🇰🇷 KR-02'
-  type: vmess
-  server: 132.145.80.230
-  port: 80
-  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
-  alterId: 0
-  cipher: auto
-  udp: true
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
-- name: '@yudievilla 🇸🇬 SG-10'
-  type: vless
-  server: 141.193.213.20
-  port: 2096
-  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
-  udp: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: specialforces.asia
-  tls: true
-  servername: specialforces.asia
-  skip-cert-verify: true
-  client-fingerprint: chrome
 proxy-groups:
 - name: 🚀 节点选择
   type: select
@@ -2441,219 +2360,214 @@ proxy-groups:
   - ♻️ 自动选择
   - DIRECT
   - '@yudievilla 🇺🇸 US-01'
+  - '@yudievilla 🇺🇳 UN-01'
+  - '@yudievilla 🇺🇳 UN-02'
+  - '@yudievilla 🇺🇳 UN-03'
   - '@yudievilla 🇺🇸 US-02'
+  - '@yudievilla 🇺🇳 UN-04'
+  - '@yudievilla 🇺🇳 UN-05'
   - '@yudievilla 🇺🇸 US-03'
   - '@yudievilla 🇺🇸 US-04'
+  - '@yudievilla 🇺🇳 UN-06'
+  - '@yudievilla 🇺🇳 UN-07'
+  - '@yudievilla 🇬🇧 GB-01'
+  - '@yudievilla 🇺🇳 UN-08'
+  - '@yudievilla 🇺🇳 UN-09'
+  - '@yudievilla 🇺🇳 UN-10'
+  - '@yudievilla 🇺🇳 UN-11'
+  - '@yudievilla 🇺🇳 UN-12'
+  - '@yudievilla 🇺🇳 UN-13'
   - '@yudievilla 🇺🇸 US-05'
   - '@yudievilla 🇺🇸 US-06'
   - '@yudievilla 🇺🇸 US-07'
   - '@yudievilla 🇺🇸 US-08'
+  - '@yudievilla 🇺🇳 UN-14'
+  - '@yudievilla 🇺🇳 UN-15'
+  - '@yudievilla 🇺🇳 UN-16'
   - '@yudievilla 🇺🇸 US-09'
   - '@yudievilla 🇺🇸 US-10'
+  - '@yudievilla 🇺🇳 UN-17'
   - '@yudievilla 🇺🇸 US-11'
-  - '@yudievilla 🇳🇱 NL-01'
+  - '@yudievilla 🇺🇳 UN-18'
   - '@yudievilla 🇺🇸 US-12'
   - '@yudievilla 🇺🇸 US-13'
   - '@yudievilla 🇺🇸 US-14'
+  - '@yudievilla 🇺🇳 UN-19'
   - '@yudievilla 🇺🇸 US-15'
-  - '@yudievilla 🇨🇦 CA-01'
   - '@yudievilla 🇺🇸 US-16'
+  - '@yudievilla 🇺🇳 UN-20'
+  - '@yudievilla 🇨🇦 CA-01'
+  - '@yudievilla 🇺🇳 UN-21'
   - '@yudievilla 🇺🇸 US-17'
   - '@yudievilla 🇺🇸 US-18'
   - '@yudievilla 🇺🇸 US-19'
   - '@yudievilla 🇺🇸 US-20'
+  - '@yudievilla 🇨🇦 CA-02'
   - '@yudievilla 🇺🇸 US-21'
+  - '@yudievilla 🇺🇳 UN-22'
   - '@yudievilla 🇺🇸 US-22'
   - '@yudievilla 🇺🇸 US-23'
   - '@yudievilla 🇺🇸 US-24'
+  - '@yudievilla 🇺🇳 UN-23'
+  - '@yudievilla 🇨🇦 CA-03'
+  - '@yudievilla 🇨🇦 CA-04'
+  - '@yudievilla 🇨🇦 CA-05'
   - '@yudievilla 🇺🇸 US-25'
+  - '@yudievilla 🇺🇳 UN-24'
   - '@yudievilla 🇺🇸 US-26'
+  - '@yudievilla 🇨🇦 CA-06'
+  - '@yudievilla 🇺🇳 UN-25'
+  - '@yudievilla 🇺🇳 UN-26'
   - '@yudievilla 🇺🇸 US-27'
+  - '@yudievilla 🇺🇳 UN-27'
   - '@yudievilla 🇺🇸 US-28'
+  - '@yudievilla 🇺🇳 UN-28'
+  - '@yudievilla 🇺🇳 UN-29'
   - '@yudievilla 🇺🇸 US-29'
   - '@yudievilla 🇺🇸 US-30'
   - '@yudievilla 🇺🇸 US-31'
+  - '@yudievilla 🇺🇳 UN-30'
+  - '@yudievilla 🇺🇳 UN-31'
   - '@yudievilla 🇺🇸 US-32'
   - '@yudievilla 🇺🇸 US-33'
+  - '@yudievilla 🇺🇳 UN-32'
+  - '@yudievilla 🇺🇳 UN-33'
+  - '@yudievilla 🇳🇱 NL-01'
+  - '@yudievilla 🇯🇵 JP-01'
+  - '@yudievilla 🇨🇦 CA-07'
   - '@yudievilla 🇺🇸 US-34'
+  - '@yudievilla 🇲🇽 MX-01'
   - '@yudievilla 🇺🇸 US-35'
+  - '@yudievilla 🇺🇳 UN-34'
   - '@yudievilla 🇺🇸 US-36'
   - '@yudievilla 🇺🇸 US-37'
-  - '@yudievilla 🇨🇦 CA-02'
+  - '@yudievilla 🇺🇳 UN-35'
   - '@yudievilla 🇺🇸 US-38'
+  - '@yudievilla 🇫🇷 FR-01'
+  - '@yudievilla 🇷🇴 RO-01'
   - '@yudievilla 🇺🇸 US-39'
-  - '@yudievilla 🇨🇦 CA-03'
-  - '@yudievilla 🇨🇦 CA-04'
-  - '@yudievilla 🇺🇸 US-40'
-  - '@yudievilla 🇨🇦 CA-05'
-  - '@yudievilla 🇺🇸 US-41'
-  - '@yudievilla 🇨🇦 CA-06'
-  - '@yudievilla 🇺🇸 US-42'
-  - '@yudievilla 🇺🇸 US-43'
-  - '@yudievilla 🇨🇦 CA-07'
+  - '@yudievilla 🇺🇳 UN-36'
   - '@yudievilla 🇨🇦 CA-08'
+  - '@yudievilla 🇺🇳 UN-37'
+  - '@yudievilla 🇺🇳 UN-38'
+  - '@yudievilla 🇪🇸 ES-01'
+  - '@yudievilla 🇺🇸 US-40'
+  - '@yudievilla 🇦🇺 AU-01'
+  - '@yudievilla 🇺🇸 US-41'
+  - '@yudievilla 🇩🇪 DE-01'
+  - '@yudievilla 🇬🇧 GB-02'
+  - '@yudievilla 🇳🇱 NL-02'
+  - '@yudievilla 🇳🇱 NL-03'
+  - '@yudievilla 🇬🇧 GB-03'
+  - '@yudievilla 🇺🇳 UN-39'
+  - '@yudievilla 🇬🇧 GB-04'
+  - '@yudievilla 🇨🇴 CO-01'
+  - '@yudievilla 🇬🇧 GB-05'
+  - '@yudievilla 🇺🇳 UN-40'
+  - '@yudievilla 🇸🇬 SG-01'
+  - '@yudievilla 🇳🇱 NL-04'
+  - '@yudievilla 🇩🇪 DE-02'
+  - '@yudievilla 🇫🇮 FI-01'
+  - '@yudievilla 🇨🇭 CH-01'
+  - '@yudievilla 🇨🇭 CH-02'
+  - '@yudievilla 🇨🇭 CH-03'
+  - '@yudievilla 🇯🇵 JP-02'
+  - '@yudievilla 🇬🇧 GB-06'
+  - '@yudievilla 🇸🇸 SS-01'
+  - '@yudievilla 🇮🇹 IT-01'
+  - '@yudievilla 🇸🇪 SE-01'
+  - '@yudievilla 🇸🇸 SS-02'
+  - '@yudievilla 🇮🇹 IT-02'
+  - '@yudievilla 🇨🇴 CO-02'
+  - '@yudievilla 🇸🇬 SG-02'
+  - '@yudievilla 🇮🇳 IN-01'
+  - '@yudievilla 🇺🇦 UA-01'
+  - '@yudievilla 🇬🇧 GB-07'
+  - '@yudievilla 🇳🇿 NZ-01'
+  - '@yudievilla 🇬🇧 GB-08'
+  - '@yudievilla 🇮🇷 IR-01'
+  - '@yudievilla 🇬🇧 GB-09'
+  - '@yudievilla 🇺🇳 UN-41'
+  - '@yudievilla 🇬🇧 GB-10'
+  - '@yudievilla 🇨🇴 CO-03'
+  - '@yudievilla 🇮🇪 IE-01'
+  - '@yudievilla 🇩🇪 DE-03'
+  - '@yudievilla 🇸🇰 SK-01'
+  - '@yudievilla 🇩🇪 DE-04'
+  - '@yudievilla 🇩🇪 DE-05'
+  - '@yudievilla 🇩🇪 DE-06'
+  - '@yudievilla 🇩🇪 DE-07'
+  - '@yudievilla 🇺🇳 UN-42'
+  - '@yudievilla 🇪🇪 EE-01'
+  - '@yudievilla 🇩🇪 DE-08'
+  - '@yudievilla 🇺🇳 UN-43'
+  - '@yudievilla 🇮🇪 IE-02'
+  - '@yudievilla 🇩🇪 DE-09'
+  - '@yudievilla 🇫🇷 FR-02'
+  - '@yudievilla 🇪🇸 ES-02'
+  - '@yudievilla 🇺🇳 UN-44'
+  - '@yudievilla 🇬🇧 GB-11'
+  - '@yudievilla 🇩🇪 DE-10'
+  - '@yudievilla 🇩🇪 DE-11'
+  - '@yudievilla 🇩🇪 DE-12'
+  - '@yudievilla 🇳🇱 NL-05'
+  - '@yudievilla 🇩🇪 DE-13'
+  - '@yudievilla 🇺🇳 UN-45'
+  - '@yudievilla 🇩🇪 DE-14'
+  - '@yudievilla 🇪🇸 ES-03'
+  - '@yudievilla 🇫🇷 FR-03'
+  - '@yudievilla 🇳🇿 NZ-02'
+  - '@yudievilla 🇩🇪 DE-15'
+  - '@yudievilla 🇸🇪 SE-02'
+  - '@yudievilla 🇺🇳 UN-46'
+  - '@yudievilla 🇪🇸 ES-04'
+  - '@yudievilla 🇨🇭 CH-04'
+  - '@yudievilla 🇨🇭 CH-05'
+  - '@yudievilla 🇬🇧 GB-12'
+  - '@yudievilla 🇨🇭 CH-06'
+  - '@yudievilla 🇸🇬 SG-03'
+  - '@yudievilla 🇵🇹 PT-01'
+  - '@yudievilla 🇧🇪 BE-01'
+  - '@yudievilla 🇦🇪 AE-01'
+  - '@yudievilla 🇸🇪 SE-03'
+  - '@yudievilla 🇺🇳 UN-47'
+  - '@yudievilla 🇺🇳 UN-48'
+  - '@yudievilla 🇦🇹 AT-01'
+  - '@yudievilla 🇬🇧 GB-13'
+  - '@yudievilla 🇬🇧 GB-14'
+  - '@yudievilla 🇺🇳 UN-49'
+  - '@yudievilla 🇺🇳 UN-50'
+  - '@yudievilla 🇺🇳 UN-51'
+  - '@yudievilla 🇧🇷 BR-01'
+  - '@yudievilla 🇫🇷 FR-04'
+  - '@yudievilla 🇺🇳 UN-52'
+  - '@yudievilla 🇺🇳 UN-53'
+  - '@yudievilla 🇺🇳 UN-54'
+  - '@yudievilla 🇱🇻 LV-01'
+  - '@yudievilla 🇳🇬 NG-01'
+  - '@yudievilla 🇮🇹 IT-03'
+  - '@yudievilla 🇧🇬 BG-01'
+  - '@yudievilla 🇬🇧 GB-15'
+  - '@yudievilla 🇰🇷 KR-01'
+  - '@yudievilla 🇮🇶 IQ-01'
+  - '@yudievilla 🇺🇳 UN-55'
+  - '@yudievilla 🇺🇳 UN-56'
+  - '@yudievilla 🇩🇪 DE-16'
+  - '@yudievilla 🇺🇸 US-42'
+  - '@yudievilla 🇦🇺 AU-02'
+  - '@yudievilla 🇿🇦 ZA-01'
+  - '@yudievilla 🇩🇪 DE-17'
+  - '@yudievilla 🇸🇰 SK-02'
+  - '@yudievilla 🇺🇳 UN-57'
+  - '@yudievilla 🇺🇸 US-43'
+  - '@yudievilla 🇩🇪 DE-18'
+  - '@yudievilla 🇨🇭 CH-07'
+  - '@yudievilla 🇺🇳 UN-58'
+  - '@yudievilla 🇮🇳 IN-02'
   - '@yudievilla 🇺🇸 US-44'
   - '@yudievilla 🇺🇸 US-45'
   - '@yudievilla 🇺🇸 US-46'
-  - '@yudievilla 🇺🇸 US-47'
-  - '@yudievilla 🇺🇸 US-48'
-  - '@yudievilla 🇺🇸 US-49'
-  - '@yudievilla 🇺🇸 US-50'
-  - '@yudievilla 🇺🇸 US-51'
-  - '@yudievilla 🇺🇸 US-52'
-  - '@yudievilla 🇺🇸 US-53'
-  - '@yudievilla 🇺🇸 US-54'
-  - '@yudievilla 🇺🇸 US-55'
-  - '@yudievilla 🇺🇸 US-56'
-  - '@yudievilla 🇺🇸 US-57'
-  - '@yudievilla 🇺🇸 US-58'
-  - '@yudievilla 🇺🇸 US-59'
-  - '@yudievilla 🇺🇸 US-60'
-  - '@yudievilla 🇺🇸 US-61'
-  - '@yudievilla 🇺🇸 US-62'
-  - '@yudievilla 🇪🇸 ES-01'
-  - '@yudievilla 🇺🇸 US-63'
-  - '@yudievilla 🇺🇸 US-64'
-  - '@yudievilla 🇺🇸 US-65'
-  - '@yudievilla 🇺🇸 US-66'
-  - '@yudievilla 🇺🇸 US-67'
-  - '@yudievilla 🇺🇸 US-68'
-  - '@yudievilla 🇺🇸 US-69'
-  - '@yudievilla 🇲🇽 MX-01'
-  - '@yudievilla 🇺🇸 US-70'
-  - '@yudievilla 🇺🇸 US-71'
-  - '@yudievilla 🇬🇧 GB-01'
-  - '@yudievilla 🇺🇸 US-72'
-  - '@yudievilla 🇺🇸 US-73'
-  - '@yudievilla 🇺🇸 US-74'
-  - '@yudievilla 🇺🇸 US-75'
-  - '@yudievilla 🇺🇸 US-76'
-  - '@yudievilla 🇺🇸 US-77'
-  - '@yudievilla 🇩🇪 DE-01'
-  - '@yudievilla 🇳🇱 NL-02'
-  - '@yudievilla 🇩🇪 DE-02'
-  - '@yudievilla 🇩🇪 DE-03'
-  - '@yudievilla 🇫🇷 FR-01'
-  - '@yudievilla 🇱🇺 LU-01'
-  - '@yudievilla 🇨🇭 CH-01'
-  - '@yudievilla 🇨🇭 CH-02'
-  - '@yudievilla 🇺🇸 US-78'
-  - '@yudievilla 🇨🇭 CH-03'
-  - '@yudievilla 🇪🇸 ES-02'
-  - '@yudievilla 🇺🇸 US-79'
-  - '@yudievilla 🇸🇸 SS-01'
-  - '@yudievilla 🇮🇹 IT-01'
-  - '@yudievilla 🇺🇸 US-80'
-  - '@yudievilla 🇳🇱 NL-03'
-  - '@yudievilla 🇸🇸 SS-02'
-  - '@yudievilla 🇯🇵 JP-01'
-  - '@yudievilla 🇸🇪 SE-01'
-  - '@yudievilla 🇦🇹 AT-01'
-  - '@yudievilla 🇬🇧 GB-02'
-  - '@yudievilla 🇬🇧 GB-03'
-  - '@yudievilla 🇵🇱 PL-01'
-  - '@yudievilla 🇸🇪 SE-02'
-  - '@yudievilla 🇨🇭 CH-04'
-  - '@yudievilla 🇫🇷 FR-02'
-  - '@yudievilla 🇬🇧 GB-04'
-  - '@yudievilla 🇪🇸 ES-03'
-  - '@yudievilla 🇮🇪 IE-01'
-  - '@yudievilla 🇳🇱 NL-04'
-  - '@yudievilla 🇫🇷 FR-03'
-  - '@yudievilla 🇮🇪 IE-02'
-  - '@yudievilla 🇩🇪 DE-04'
-  - '@yudievilla 🇺🇸 US-81'
-  - '@yudievilla 🇬🇧 GB-05'
-  - '@yudievilla 🇷🇸 RS-01'
-  - '@yudievilla 🇩🇪 DE-05'
-  - '@yudievilla 🇩🇪 DE-06'
-  - '@yudievilla 🇫🇷 FR-04'
-  - '@yudievilla 🇳🇱 NL-05'
-  - '@yudievilla 🇬🇧 GB-06'
-  - '@yudievilla 🇩🇪 DE-07'
-  - '@yudievilla 🇩🇪 DE-08'
-  - '@yudievilla 🇫🇷 FR-05'
-  - '@yudievilla 🇩🇪 DE-09'
-  - '@yudievilla 🇬🇧 GB-07'
-  - '@yudievilla 🇩🇪 DE-10'
-  - '@yudievilla 🇧🇪 BE-01'
-  - '@yudievilla 🇫🇷 FR-06'
-  - '@yudievilla 🇧🇪 BE-02'
-  - '@yudievilla 🇮🇱 IL-01'
-  - '@yudievilla 🇫🇷 FR-07'
-  - '@yudievilla 🇩🇪 DE-11'
-  - '@yudievilla 🇺🇸 US-82'
-  - '@yudievilla 🇫🇷 FR-08'
-  - '@yudievilla 🇫🇷 FR-09'
-  - '@yudievilla 🇧🇪 BE-03'
-  - '@yudievilla 🇪🇸 ES-04'
-  - '@yudievilla 🇧🇪 BE-04'
-  - '@yudievilla 🇫🇷 FR-10'
-  - '@yudievilla 🇮🇹 IT-02'
-  - '@yudievilla 🇺🇦 UA-01'
-  - '@yudievilla 🇺🇸 US-83'
-  - '@yudievilla 🇫🇷 FR-11'
-  - '@yudievilla 🇬🇧 GB-08'
-  - '@yudievilla 🇨🇭 CH-05'
-  - '@yudievilla 🇮🇹 IT-03'
-  - '@yudievilla 🇨🇭 CH-06'
-  - '@yudievilla 🇫🇷 FR-12'
-  - '@yudievilla 🇮🇹 IT-04'
-  - '@yudievilla 🇳🇿 NZ-01'
-  - '@yudievilla 🇮🇹 IT-05'
-  - '@yudievilla 🇮🇹 IT-06'
-  - '@yudievilla 🇪🇸 ES-05'
-  - '@yudievilla 🇺🇸 US-84'
-  - '@yudievilla 🇸🇪 SE-03'
-  - '@yudievilla 🇩🇪 DE-12'
-  - '@yudievilla 🇸🇪 SE-04'
-  - '@yudievilla 🇸🇪 SE-05'
-  - '@yudievilla 🇩🇪 DE-13'
-  - '@yudievilla 🇯🇵 JP-02'
-  - '@yudievilla 🇦🇪 AE-01'
-  - '@yudievilla 🇯🇵 JP-03'
-  - '@yudievilla 🇺🇸 US-85'
-  - '@yudievilla 🇸🇬 SG-01'
-  - '@yudievilla 🇳🇴 NO-01'
-  - '@yudievilla 🇯🇵 JP-04'
-  - '@yudievilla 🇳🇴 NO-02'
-  - '@yudievilla 🇧🇷 BR-01'
-  - '@yudievilla 🇹🇷 TR-01'
-  - '@yudievilla 🇬🇧 GB-09'
   - '@yudievilla 🇳🇱 NL-06'
-  - '@yudievilla 🇫🇮 FI-01'
-  - '@yudievilla 🇯🇵 JP-05'
-  - '@yudievilla 🇸🇬 SG-02'
-  - '@yudievilla 🇰🇷 KR-01'
-  - '@yudievilla 🇩🇪 DE-14'
-  - '@yudievilla 🇦🇺 AU-01'
-  - '@yudievilla 🇭🇰 HK-01'
-  - '@yudievilla 🇷🇺 RU-01'
-  - '@yudievilla 🇿🇦 ZA-01'
-  - '@yudievilla 🇸🇬 SG-03'
-  - '@yudievilla 🇸🇬 SG-04'
-  - '@yudievilla 🇸🇬 SG-05'
-  - '@yudievilla 🇯🇵 JP-06'
-  - '@yudievilla 🇸🇬 SG-06'
-  - '@yudievilla 🇱🇰 LK-01'
-  - '@yudievilla 🇺🇸 US-86'
-  - '@yudievilla 🇺🇸 US-87'
-  - '@yudievilla 🇸🇬 SG-07'
-  - '@yudievilla 🇯🇵 JP-07'
-  - '@yudievilla 🇯🇵 JP-08'
-  - '@yudievilla 🇺🇸 US-88'
-  - '@yudievilla 🇸🇬 SG-08'
-  - '@yudievilla 🇺🇸 US-89'
-  - '@yudievilla 🇺🇸 US-90'
-  - '@yudievilla 🇩🇪 DE-15'
-  - '@yudievilla 🇸🇬 SG-09'
-  - '@yudievilla 🇧🇱 BL-01'
-  - '@yudievilla 🇺🇸 US-91'
-  - '@yudievilla 🇺🇸 US-92'
-  - '@yudievilla 🇺🇸 US-93'
-  - '@yudievilla 🇳🇱 NL-07'
-  - '@yudievilla 🇰🇷 KR-02'
-  - '@yudievilla 🇸🇬 SG-10'
 - name: ♻️ 自动选择
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -2661,219 +2575,214 @@ proxy-groups:
   tolerance: 50
   proxies:
   - '@yudievilla 🇺🇸 US-01'
+  - '@yudievilla 🇺🇳 UN-01'
+  - '@yudievilla 🇺🇳 UN-02'
+  - '@yudievilla 🇺🇳 UN-03'
   - '@yudievilla 🇺🇸 US-02'
+  - '@yudievilla 🇺🇳 UN-04'
+  - '@yudievilla 🇺🇳 UN-05'
   - '@yudievilla 🇺🇸 US-03'
   - '@yudievilla 🇺🇸 US-04'
+  - '@yudievilla 🇺🇳 UN-06'
+  - '@yudievilla 🇺🇳 UN-07'
+  - '@yudievilla 🇬🇧 GB-01'
+  - '@yudievilla 🇺🇳 UN-08'
+  - '@yudievilla 🇺🇳 UN-09'
+  - '@yudievilla 🇺🇳 UN-10'
+  - '@yudievilla 🇺🇳 UN-11'
+  - '@yudievilla 🇺🇳 UN-12'
+  - '@yudievilla 🇺🇳 UN-13'
   - '@yudievilla 🇺🇸 US-05'
   - '@yudievilla 🇺🇸 US-06'
   - '@yudievilla 🇺🇸 US-07'
   - '@yudievilla 🇺🇸 US-08'
+  - '@yudievilla 🇺🇳 UN-14'
+  - '@yudievilla 🇺🇳 UN-15'
+  - '@yudievilla 🇺🇳 UN-16'
   - '@yudievilla 🇺🇸 US-09'
   - '@yudievilla 🇺🇸 US-10'
+  - '@yudievilla 🇺🇳 UN-17'
   - '@yudievilla 🇺🇸 US-11'
-  - '@yudievilla 🇳🇱 NL-01'
+  - '@yudievilla 🇺🇳 UN-18'
   - '@yudievilla 🇺🇸 US-12'
   - '@yudievilla 🇺🇸 US-13'
   - '@yudievilla 🇺🇸 US-14'
+  - '@yudievilla 🇺🇳 UN-19'
   - '@yudievilla 🇺🇸 US-15'
-  - '@yudievilla 🇨🇦 CA-01'
   - '@yudievilla 🇺🇸 US-16'
+  - '@yudievilla 🇺🇳 UN-20'
+  - '@yudievilla 🇨🇦 CA-01'
+  - '@yudievilla 🇺🇳 UN-21'
   - '@yudievilla 🇺🇸 US-17'
   - '@yudievilla 🇺🇸 US-18'
   - '@yudievilla 🇺🇸 US-19'
   - '@yudievilla 🇺🇸 US-20'
+  - '@yudievilla 🇨🇦 CA-02'
   - '@yudievilla 🇺🇸 US-21'
+  - '@yudievilla 🇺🇳 UN-22'
   - '@yudievilla 🇺🇸 US-22'
   - '@yudievilla 🇺🇸 US-23'
   - '@yudievilla 🇺🇸 US-24'
+  - '@yudievilla 🇺🇳 UN-23'
+  - '@yudievilla 🇨🇦 CA-03'
+  - '@yudievilla 🇨🇦 CA-04'
+  - '@yudievilla 🇨🇦 CA-05'
   - '@yudievilla 🇺🇸 US-25'
+  - '@yudievilla 🇺🇳 UN-24'
   - '@yudievilla 🇺🇸 US-26'
+  - '@yudievilla 🇨🇦 CA-06'
+  - '@yudievilla 🇺🇳 UN-25'
+  - '@yudievilla 🇺🇳 UN-26'
   - '@yudievilla 🇺🇸 US-27'
+  - '@yudievilla 🇺🇳 UN-27'
   - '@yudievilla 🇺🇸 US-28'
+  - '@yudievilla 🇺🇳 UN-28'
+  - '@yudievilla 🇺🇳 UN-29'
   - '@yudievilla 🇺🇸 US-29'
   - '@yudievilla 🇺🇸 US-30'
   - '@yudievilla 🇺🇸 US-31'
+  - '@yudievilla 🇺🇳 UN-30'
+  - '@yudievilla 🇺🇳 UN-31'
   - '@yudievilla 🇺🇸 US-32'
   - '@yudievilla 🇺🇸 US-33'
+  - '@yudievilla 🇺🇳 UN-32'
+  - '@yudievilla 🇺🇳 UN-33'
+  - '@yudievilla 🇳🇱 NL-01'
+  - '@yudievilla 🇯🇵 JP-01'
+  - '@yudievilla 🇨🇦 CA-07'
   - '@yudievilla 🇺🇸 US-34'
+  - '@yudievilla 🇲🇽 MX-01'
   - '@yudievilla 🇺🇸 US-35'
+  - '@yudievilla 🇺🇳 UN-34'
   - '@yudievilla 🇺🇸 US-36'
   - '@yudievilla 🇺🇸 US-37'
-  - '@yudievilla 🇨🇦 CA-02'
+  - '@yudievilla 🇺🇳 UN-35'
   - '@yudievilla 🇺🇸 US-38'
+  - '@yudievilla 🇫🇷 FR-01'
+  - '@yudievilla 🇷🇴 RO-01'
   - '@yudievilla 🇺🇸 US-39'
-  - '@yudievilla 🇨🇦 CA-03'
-  - '@yudievilla 🇨🇦 CA-04'
-  - '@yudievilla 🇺🇸 US-40'
-  - '@yudievilla 🇨🇦 CA-05'
-  - '@yudievilla 🇺🇸 US-41'
-  - '@yudievilla 🇨🇦 CA-06'
-  - '@yudievilla 🇺🇸 US-42'
-  - '@yudievilla 🇺🇸 US-43'
-  - '@yudievilla 🇨🇦 CA-07'
+  - '@yudievilla 🇺🇳 UN-36'
   - '@yudievilla 🇨🇦 CA-08'
+  - '@yudievilla 🇺🇳 UN-37'
+  - '@yudievilla 🇺🇳 UN-38'
+  - '@yudievilla 🇪🇸 ES-01'
+  - '@yudievilla 🇺🇸 US-40'
+  - '@yudievilla 🇦🇺 AU-01'
+  - '@yudievilla 🇺🇸 US-41'
+  - '@yudievilla 🇩🇪 DE-01'
+  - '@yudievilla 🇬🇧 GB-02'
+  - '@yudievilla 🇳🇱 NL-02'
+  - '@yudievilla 🇳🇱 NL-03'
+  - '@yudievilla 🇬🇧 GB-03'
+  - '@yudievilla 🇺🇳 UN-39'
+  - '@yudievilla 🇬🇧 GB-04'
+  - '@yudievilla 🇨🇴 CO-01'
+  - '@yudievilla 🇬🇧 GB-05'
+  - '@yudievilla 🇺🇳 UN-40'
+  - '@yudievilla 🇸🇬 SG-01'
+  - '@yudievilla 🇳🇱 NL-04'
+  - '@yudievilla 🇩🇪 DE-02'
+  - '@yudievilla 🇫🇮 FI-01'
+  - '@yudievilla 🇨🇭 CH-01'
+  - '@yudievilla 🇨🇭 CH-02'
+  - '@yudievilla 🇨🇭 CH-03'
+  - '@yudievilla 🇯🇵 JP-02'
+  - '@yudievilla 🇬🇧 GB-06'
+  - '@yudievilla 🇸🇸 SS-01'
+  - '@yudievilla 🇮🇹 IT-01'
+  - '@yudievilla 🇸🇪 SE-01'
+  - '@yudievilla 🇸🇸 SS-02'
+  - '@yudievilla 🇮🇹 IT-02'
+  - '@yudievilla 🇨🇴 CO-02'
+  - '@yudievilla 🇸🇬 SG-02'
+  - '@yudievilla 🇮🇳 IN-01'
+  - '@yudievilla 🇺🇦 UA-01'
+  - '@yudievilla 🇬🇧 GB-07'
+  - '@yudievilla 🇳🇿 NZ-01'
+  - '@yudievilla 🇬🇧 GB-08'
+  - '@yudievilla 🇮🇷 IR-01'
+  - '@yudievilla 🇬🇧 GB-09'
+  - '@yudievilla 🇺🇳 UN-41'
+  - '@yudievilla 🇬🇧 GB-10'
+  - '@yudievilla 🇨🇴 CO-03'
+  - '@yudievilla 🇮🇪 IE-01'
+  - '@yudievilla 🇩🇪 DE-03'
+  - '@yudievilla 🇸🇰 SK-01'
+  - '@yudievilla 🇩🇪 DE-04'
+  - '@yudievilla 🇩🇪 DE-05'
+  - '@yudievilla 🇩🇪 DE-06'
+  - '@yudievilla 🇩🇪 DE-07'
+  - '@yudievilla 🇺🇳 UN-42'
+  - '@yudievilla 🇪🇪 EE-01'
+  - '@yudievilla 🇩🇪 DE-08'
+  - '@yudievilla 🇺🇳 UN-43'
+  - '@yudievilla 🇮🇪 IE-02'
+  - '@yudievilla 🇩🇪 DE-09'
+  - '@yudievilla 🇫🇷 FR-02'
+  - '@yudievilla 🇪🇸 ES-02'
+  - '@yudievilla 🇺🇳 UN-44'
+  - '@yudievilla 🇬🇧 GB-11'
+  - '@yudievilla 🇩🇪 DE-10'
+  - '@yudievilla 🇩🇪 DE-11'
+  - '@yudievilla 🇩🇪 DE-12'
+  - '@yudievilla 🇳🇱 NL-05'
+  - '@yudievilla 🇩🇪 DE-13'
+  - '@yudievilla 🇺🇳 UN-45'
+  - '@yudievilla 🇩🇪 DE-14'
+  - '@yudievilla 🇪🇸 ES-03'
+  - '@yudievilla 🇫🇷 FR-03'
+  - '@yudievilla 🇳🇿 NZ-02'
+  - '@yudievilla 🇩🇪 DE-15'
+  - '@yudievilla 🇸🇪 SE-02'
+  - '@yudievilla 🇺🇳 UN-46'
+  - '@yudievilla 🇪🇸 ES-04'
+  - '@yudievilla 🇨🇭 CH-04'
+  - '@yudievilla 🇨🇭 CH-05'
+  - '@yudievilla 🇬🇧 GB-12'
+  - '@yudievilla 🇨🇭 CH-06'
+  - '@yudievilla 🇸🇬 SG-03'
+  - '@yudievilla 🇵🇹 PT-01'
+  - '@yudievilla 🇧🇪 BE-01'
+  - '@yudievilla 🇦🇪 AE-01'
+  - '@yudievilla 🇸🇪 SE-03'
+  - '@yudievilla 🇺🇳 UN-47'
+  - '@yudievilla 🇺🇳 UN-48'
+  - '@yudievilla 🇦🇹 AT-01'
+  - '@yudievilla 🇬🇧 GB-13'
+  - '@yudievilla 🇬🇧 GB-14'
+  - '@yudievilla 🇺🇳 UN-49'
+  - '@yudievilla 🇺🇳 UN-50'
+  - '@yudievilla 🇺🇳 UN-51'
+  - '@yudievilla 🇧🇷 BR-01'
+  - '@yudievilla 🇫🇷 FR-04'
+  - '@yudievilla 🇺🇳 UN-52'
+  - '@yudievilla 🇺🇳 UN-53'
+  - '@yudievilla 🇺🇳 UN-54'
+  - '@yudievilla 🇱🇻 LV-01'
+  - '@yudievilla 🇳🇬 NG-01'
+  - '@yudievilla 🇮🇹 IT-03'
+  - '@yudievilla 🇧🇬 BG-01'
+  - '@yudievilla 🇬🇧 GB-15'
+  - '@yudievilla 🇰🇷 KR-01'
+  - '@yudievilla 🇮🇶 IQ-01'
+  - '@yudievilla 🇺🇳 UN-55'
+  - '@yudievilla 🇺🇳 UN-56'
+  - '@yudievilla 🇩🇪 DE-16'
+  - '@yudievilla 🇺🇸 US-42'
+  - '@yudievilla 🇦🇺 AU-02'
+  - '@yudievilla 🇿🇦 ZA-01'
+  - '@yudievilla 🇩🇪 DE-17'
+  - '@yudievilla 🇸🇰 SK-02'
+  - '@yudievilla 🇺🇳 UN-57'
+  - '@yudievilla 🇺🇸 US-43'
+  - '@yudievilla 🇩🇪 DE-18'
+  - '@yudievilla 🇨🇭 CH-07'
+  - '@yudievilla 🇺🇳 UN-58'
+  - '@yudievilla 🇮🇳 IN-02'
   - '@yudievilla 🇺🇸 US-44'
   - '@yudievilla 🇺🇸 US-45'
   - '@yudievilla 🇺🇸 US-46'
-  - '@yudievilla 🇺🇸 US-47'
-  - '@yudievilla 🇺🇸 US-48'
-  - '@yudievilla 🇺🇸 US-49'
-  - '@yudievilla 🇺🇸 US-50'
-  - '@yudievilla 🇺🇸 US-51'
-  - '@yudievilla 🇺🇸 US-52'
-  - '@yudievilla 🇺🇸 US-53'
-  - '@yudievilla 🇺🇸 US-54'
-  - '@yudievilla 🇺🇸 US-55'
-  - '@yudievilla 🇺🇸 US-56'
-  - '@yudievilla 🇺🇸 US-57'
-  - '@yudievilla 🇺🇸 US-58'
-  - '@yudievilla 🇺🇸 US-59'
-  - '@yudievilla 🇺🇸 US-60'
-  - '@yudievilla 🇺🇸 US-61'
-  - '@yudievilla 🇺🇸 US-62'
-  - '@yudievilla 🇪🇸 ES-01'
-  - '@yudievilla 🇺🇸 US-63'
-  - '@yudievilla 🇺🇸 US-64'
-  - '@yudievilla 🇺🇸 US-65'
-  - '@yudievilla 🇺🇸 US-66'
-  - '@yudievilla 🇺🇸 US-67'
-  - '@yudievilla 🇺🇸 US-68'
-  - '@yudievilla 🇺🇸 US-69'
-  - '@yudievilla 🇲🇽 MX-01'
-  - '@yudievilla 🇺🇸 US-70'
-  - '@yudievilla 🇺🇸 US-71'
-  - '@yudievilla 🇬🇧 GB-01'
-  - '@yudievilla 🇺🇸 US-72'
-  - '@yudievilla 🇺🇸 US-73'
-  - '@yudievilla 🇺🇸 US-74'
-  - '@yudievilla 🇺🇸 US-75'
-  - '@yudievilla 🇺🇸 US-76'
-  - '@yudievilla 🇺🇸 US-77'
-  - '@yudievilla 🇩🇪 DE-01'
-  - '@yudievilla 🇳🇱 NL-02'
-  - '@yudievilla 🇩🇪 DE-02'
-  - '@yudievilla 🇩🇪 DE-03'
-  - '@yudievilla 🇫🇷 FR-01'
-  - '@yudievilla 🇱🇺 LU-01'
-  - '@yudievilla 🇨🇭 CH-01'
-  - '@yudievilla 🇨🇭 CH-02'
-  - '@yudievilla 🇺🇸 US-78'
-  - '@yudievilla 🇨🇭 CH-03'
-  - '@yudievilla 🇪🇸 ES-02'
-  - '@yudievilla 🇺🇸 US-79'
-  - '@yudievilla 🇸🇸 SS-01'
-  - '@yudievilla 🇮🇹 IT-01'
-  - '@yudievilla 🇺🇸 US-80'
-  - '@yudievilla 🇳🇱 NL-03'
-  - '@yudievilla 🇸🇸 SS-02'
-  - '@yudievilla 🇯🇵 JP-01'
-  - '@yudievilla 🇸🇪 SE-01'
-  - '@yudievilla 🇦🇹 AT-01'
-  - '@yudievilla 🇬🇧 GB-02'
-  - '@yudievilla 🇬🇧 GB-03'
-  - '@yudievilla 🇵🇱 PL-01'
-  - '@yudievilla 🇸🇪 SE-02'
-  - '@yudievilla 🇨🇭 CH-04'
-  - '@yudievilla 🇫🇷 FR-02'
-  - '@yudievilla 🇬🇧 GB-04'
-  - '@yudievilla 🇪🇸 ES-03'
-  - '@yudievilla 🇮🇪 IE-01'
-  - '@yudievilla 🇳🇱 NL-04'
-  - '@yudievilla 🇫🇷 FR-03'
-  - '@yudievilla 🇮🇪 IE-02'
-  - '@yudievilla 🇩🇪 DE-04'
-  - '@yudievilla 🇺🇸 US-81'
-  - '@yudievilla 🇬🇧 GB-05'
-  - '@yudievilla 🇷🇸 RS-01'
-  - '@yudievilla 🇩🇪 DE-05'
-  - '@yudievilla 🇩🇪 DE-06'
-  - '@yudievilla 🇫🇷 FR-04'
-  - '@yudievilla 🇳🇱 NL-05'
-  - '@yudievilla 🇬🇧 GB-06'
-  - '@yudievilla 🇩🇪 DE-07'
-  - '@yudievilla 🇩🇪 DE-08'
-  - '@yudievilla 🇫🇷 FR-05'
-  - '@yudievilla 🇩🇪 DE-09'
-  - '@yudievilla 🇬🇧 GB-07'
-  - '@yudievilla 🇩🇪 DE-10'
-  - '@yudievilla 🇧🇪 BE-01'
-  - '@yudievilla 🇫🇷 FR-06'
-  - '@yudievilla 🇧🇪 BE-02'
-  - '@yudievilla 🇮🇱 IL-01'
-  - '@yudievilla 🇫🇷 FR-07'
-  - '@yudievilla 🇩🇪 DE-11'
-  - '@yudievilla 🇺🇸 US-82'
-  - '@yudievilla 🇫🇷 FR-08'
-  - '@yudievilla 🇫🇷 FR-09'
-  - '@yudievilla 🇧🇪 BE-03'
-  - '@yudievilla 🇪🇸 ES-04'
-  - '@yudievilla 🇧🇪 BE-04'
-  - '@yudievilla 🇫🇷 FR-10'
-  - '@yudievilla 🇮🇹 IT-02'
-  - '@yudievilla 🇺🇦 UA-01'
-  - '@yudievilla 🇺🇸 US-83'
-  - '@yudievilla 🇫🇷 FR-11'
-  - '@yudievilla 🇬🇧 GB-08'
-  - '@yudievilla 🇨🇭 CH-05'
-  - '@yudievilla 🇮🇹 IT-03'
-  - '@yudievilla 🇨🇭 CH-06'
-  - '@yudievilla 🇫🇷 FR-12'
-  - '@yudievilla 🇮🇹 IT-04'
-  - '@yudievilla 🇳🇿 NZ-01'
-  - '@yudievilla 🇮🇹 IT-05'
-  - '@yudievilla 🇮🇹 IT-06'
-  - '@yudievilla 🇪🇸 ES-05'
-  - '@yudievilla 🇺🇸 US-84'
-  - '@yudievilla 🇸🇪 SE-03'
-  - '@yudievilla 🇩🇪 DE-12'
-  - '@yudievilla 🇸🇪 SE-04'
-  - '@yudievilla 🇸🇪 SE-05'
-  - '@yudievilla 🇩🇪 DE-13'
-  - '@yudievilla 🇯🇵 JP-02'
-  - '@yudievilla 🇦🇪 AE-01'
-  - '@yudievilla 🇯🇵 JP-03'
-  - '@yudievilla 🇺🇸 US-85'
-  - '@yudievilla 🇸🇬 SG-01'
-  - '@yudievilla 🇳🇴 NO-01'
-  - '@yudievilla 🇯🇵 JP-04'
-  - '@yudievilla 🇳🇴 NO-02'
-  - '@yudievilla 🇧🇷 BR-01'
-  - '@yudievilla 🇹🇷 TR-01'
-  - '@yudievilla 🇬🇧 GB-09'
   - '@yudievilla 🇳🇱 NL-06'
-  - '@yudievilla 🇫🇮 FI-01'
-  - '@yudievilla 🇯🇵 JP-05'
-  - '@yudievilla 🇸🇬 SG-02'
-  - '@yudievilla 🇰🇷 KR-01'
-  - '@yudievilla 🇩🇪 DE-14'
-  - '@yudievilla 🇦🇺 AU-01'
-  - '@yudievilla 🇭🇰 HK-01'
-  - '@yudievilla 🇷🇺 RU-01'
-  - '@yudievilla 🇿🇦 ZA-01'
-  - '@yudievilla 🇸🇬 SG-03'
-  - '@yudievilla 🇸🇬 SG-04'
-  - '@yudievilla 🇸🇬 SG-05'
-  - '@yudievilla 🇯🇵 JP-06'
-  - '@yudievilla 🇸🇬 SG-06'
-  - '@yudievilla 🇱🇰 LK-01'
-  - '@yudievilla 🇺🇸 US-86'
-  - '@yudievilla 🇺🇸 US-87'
-  - '@yudievilla 🇸🇬 SG-07'
-  - '@yudievilla 🇯🇵 JP-07'
-  - '@yudievilla 🇯🇵 JP-08'
-  - '@yudievilla 🇺🇸 US-88'
-  - '@yudievilla 🇸🇬 SG-08'
-  - '@yudievilla 🇺🇸 US-89'
-  - '@yudievilla 🇺🇸 US-90'
-  - '@yudievilla 🇩🇪 DE-15'
-  - '@yudievilla 🇸🇬 SG-09'
-  - '@yudievilla 🇧🇱 BL-01'
-  - '@yudievilla 🇺🇸 US-91'
-  - '@yudievilla 🇺🇸 US-92'
-  - '@yudievilla 🇺🇸 US-93'
-  - '@yudievilla 🇳🇱 NL-07'
-  - '@yudievilla 🇰🇷 KR-02'
-  - '@yudievilla 🇸🇬 SG-10'
 rules:
 - DOMAIN-SUFFIX,local,DIRECT
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve

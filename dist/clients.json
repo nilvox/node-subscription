@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-26T16:42:08Z",
-  "published": 214,
+  "updated_at": "2026-12-26T18:05:20Z",
+  "published": 209,
   "clients": {
     "clash-meta": {
       "name": "Clash Meta / Mihomo / FlClash / Clash Verge Rev",
@@ -16,7 +16,7 @@
         "vless",
         "vmess"
       ],
-      "count": 214
+      "count": 209
     },
     "v2ray": {
       "name": "v2rayNG / v2rayN (Xray core)",
@@ -29,7 +29,7 @@
         "vless",
         "vmess"
       ],
-      "count": 211
+      "count": 201
     },
     "sing-box": {
       "name": "sing-box",
@@ -47,8 +47,8 @@
         "vless",
         "vmess"
       ],
-      "count": 213,
-      "skipped": 1
+      "count": 207,
+      "skipped": 2
     },
     "all-uri": {
       "name": "全协议 URI（NekoBox 等支持全部协议的客户端）",
@@ -64,7 +64,7 @@
         "vless",
         "vmess"
       ],
-      "count": 214
+      "count": 209
     }
   },
   "protocol_files": {
@@ -84,7 +84,7 @@
       "file": "protocols/vless.txt",
       "url": "https://nilvox.github.io/node-subscription/protocols/vless.txt",
       "protocol": "vless",
-      "count": 78
+      "count": 68
     },
     "trojan": {
       "file": "protocols/trojan.txt",
@@ -96,7 +96,7 @@
       "file": "protocols/hysteria2.txt",
       "url": "https://nilvox.github.io/node-subscription/protocols/hysteria2.txt",
       "protocol": "hysteria2",
-      "count": 3
+      "count": 8
     },
     "tuic": {
       "file": "protocols/tuic.txt",
