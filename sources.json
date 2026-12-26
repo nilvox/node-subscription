@@ -227,5 +227,779 @@
     "repo": "Brown8600/free-vpn-sub-bilingual",
     "url": "https://raw.githubusercontent.com/Brown8600/free-vpn-sub-bilingual/main/configs/all.short.txt",
     "max_nodes": 450
+  },
+  {
+    "name": "a-bot-git-my-clash-sub",
+    "repo": "A-BOT-GIT/my-clash-sub",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/A-BOT-GIT/my-clash-sub/main/dist/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "abol-ghasem-v2ray-sub",
+    "repo": "Abol-Ghasem/v2ray-sub",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/Abol-Ghasem/v2ray-sub/main/all.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "alirewa-v2ray-configs",
+    "repo": "Alirewa/V2ray-Configs",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/Alirewa/V2ray-Configs/main/sub2.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "andrejewild-happ-v2rayng-configs",
+    "repo": "Andrejewild/happ-v2rayng-configs",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/Andrejewild/happ-v2rayng-configs/main/sub.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "andrejewild-hiddify-singbox-configs-ru",
+    "repo": "Andrejewild/hiddify-singbox-configs-ru",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/Andrejewild/hiddify-singbox-configs-ru/main/sub.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "ariyanmlzm-github-v2ray-configs",
+    "repo": "AriyanMLZM/github-v2ray-configs",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted/80/Sub4.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "barabama-freenodes",
+    "repo": "Barabama/FreeNodes",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/clashmeta.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "berlinye555-vpn-node-crawler",
+    "repo": "Berlinye555/vpn-node-crawler",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/Berlinye555/vpn-node-crawler/main/output/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "caa-family-caa-v2ray",
+    "repo": "CAA-Family/CAA_V2ray",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/All-Configs",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "cb-x2-jun-verified-v2ray-lists",
+    "repo": "CB-X2-Jun/verified-v2ray-lists",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/CB-X2-Jun/verified-v2ray-lists/main/node.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "dukemehdi-freelist-v2ray-configs",
+    "repo": "DukeMehdi/FreeList-V2ray-Configs",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/DukeMehdi/FreeList-V2ray-Configs/main/Configs/All-DukeMehdi-Configs.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "elmoshy-aenet-subs",
+    "repo": "Elmoshy/aenet-subs",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/Elmoshy/aenet-subs/main/subs.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "freedom-guard-builder-freedom-finder",
+    "repo": "Freedom-Guard-Builder/Freedom-Finder",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/Freedom-Guard-Builder/Freedom-Finder/main/out/channels/v2rayAggregator.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "huibq-trojanlinks",
+    "repo": "Huibq/TrojanLinks",
+    "branch": "master",
+    "url": "https://raw.githubusercontent.com/Huibq/TrojanLinks/master/links/vmess",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "jessie-guan-node-pool",
+    "repo": "Jessie-guan/node-pool",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/Jessie-guan/node-pool/main/dist/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "leilaomi-automergepublicnodes-optimized",
+    "repo": "LeilaoMi/AutoMergePublicNodes-Optimized",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/global.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "lgkele-fast-nodes",
+    "repo": "Lgkele/fast-nodes",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/Lgkele/fast-nodes/main/sub/speed-clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "mohammadbahemmat-v2ray-collector",
+    "repo": "MohammadBahemmat/V2ray-Collector",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/MohammadBahemmat/V2ray-Collector/main/all_servers.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "mustafabaqer-vestranet-nodes",
+    "repo": "MustafaBaqer/VestraNet-Nodes",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/MustafaBaqer/VestraNet-Nodes/main/protocols/vless.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "problemthecode-sylphnet-public",
+    "repo": "ProblemTheCode/SylphNet-public",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/ProblemTheCode/SylphNet-public/main/sub/sub.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "solispirit-solvpn",
+    "repo": "SoliSpirit/SolVPN",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub4.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "uiran23-free-vpn-subscriptions",
+    "repo": "UIRAN23/free-vpn-subscriptions",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/UIRAN23/free-vpn-subscriptions/main/sub/mihomo-all.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "v2rayroot-v2rayconfig",
+    "repo": "V2RayRoot/V2RayConfig",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/V2RayRoot/V2RayConfig/main/Config/vless.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "vpn-subcription-links-clashx-v2ray-topfreeproxy",
+    "repo": "VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy/main/combine/clash.config.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "wlget-v2ray-configs-64",
+    "repo": "WLget/V2Ray_configs_64",
+    "branch": "master",
+    "url": "https://raw.githubusercontent.com/WLget/V2Ray_configs_64/master/ConfigSub_list.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "z-ikko-zikko-vpn-configs",
+    "repo": "Z-ikko/ZikkO-Vpn-configs",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/Z-ikko/ZikkO-Vpn-configs/main/sub/4.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "alfred0505y-free-vpn-subscriptions",
+    "repo": "alfred0505y/free-vpn-subscriptions",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/alfred0505y/free-vpn-subscriptions/main/ALL.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "arg9244-v2r-subs",
+    "repo": "arg9244/V2R-Subs",
+    "branch": "master",
+    "url": "https://raw.githubusercontent.com/arg9244/V2R-Subs/master/mihomo/protocol/vmess.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "asgharkapk-sub-config-extractor",
+    "repo": "asgharkapk/Sub-Config-Extractor",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/main/output_configs/clash/mahsa-sub_3.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "auuuu4-clash-sub-auto",
+    "repo": "auuuu4/clash-sub-auto",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/auuuu4/clash-sub-auto/main/s/y37ocm2gmz4m018gwkfbrraeaijr/sub.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "aviamastersgh-vpn-free-russia",
+    "repo": "aviamastersgh/vpn-free-russia",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "awesome-vpn-awesome-vpn",
+    "repo": "awesome-vpn/awesome-vpn",
+    "branch": "master",
+    "url": "https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "bushilian-bushilian",
+    "repo": "bushilian/bushilian",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/bushilian/bushilian/main/sub",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "cfen24713-debug-clash-merged-subscription",
+    "repo": "cfen24713-debug/clash-merged-subscription",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/cfen24713-debug/clash-merged-subscription/main/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "chengaopan-automergepublicnodes",
+    "repo": "chengaopan/AutoMergePublicNodes",
+    "branch": "master",
+    "url": "https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/list.meta.yml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "chhjb-free-sub",
+    "repo": "chhjb/free-sub",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/chhjb/free-sub/main/output/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "clashfreenodecom-clashfreenode-com",
+    "repo": "clashfreenodecom/clashfreenode.com",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/clashfreenodecom/clashfreenode.com/main/feed/clash-20260817.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "cxddgtb-dljdsjq",
+    "repo": "cxddgtb/dljdsjq",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/cxddgtb/dljdsjq/main/output/nodes.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "dearloyal-fn",
+    "repo": "dearloyal/FN",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/dearloyal/FN/main/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "drmikecrypto-pulseconfigs",
+    "repo": "drmikecrypto/PulseConfigs",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/drmikecrypto/PulseConfigs/main/verified/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "ermaozi01-free-clash-vpn",
+    "repo": "ermaozi01/free_clash_vpn",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/ermaozi01/free_clash_vpn/main/subscribe/clash.yml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "fanqiang123com-free-nodes",
+    "repo": "fanqiang123com/free-nodes",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/fanqiang123com/free-nodes/main/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "farshid78-free-v2ray-configs",
+    "repo": "farshid78/Free-v2ray-Configs",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/farshid78/Free-v2ray-Configs/main/light/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "freenodess-freenodess",
+    "repo": "freenodess/freenodess",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/freenodess/freenodess/main/nodes/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "grisha-seleznev-free-vless-keys-russia",
+    "repo": "grisha-seleznev/free-vless-keys-russia",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "gslege-cloudflareip",
+    "repo": "gslege/CloudflareIP",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/Vless.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "guhaoxin123-dsh-vpn",
+    "repo": "guhaoxin123/dsh-vpn",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/guhaoxin123/dsh-vpn/main/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "hamedcode-port-based-v2ray-configs",
+    "repo": "hamedcode/port-based-v2ray-configs",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/ss.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "hamedmoradi70701-dotcom-free-v2ray-configs",
+    "repo": "hamedmoradi70701-dotcom/Free-v2ray-Configs",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/hamedmoradi70701-dotcom/Free-v2ray-Configs/main/heavy/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "hbc1997-nodefusion",
+    "repo": "hbc1997/nodefusion",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/hbc1997/nodefusion/main/out/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "hello-world-1989-cn-news",
+    "repo": "hello-world-1989/cn-news",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/hello-world-1989/cn-news/main/clash-free.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "hulibuld-free-nodes-daily",
+    "repo": "hulibuld/free-nodes-daily",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/hulibuld/free-nodes-daily/main/output/full_clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "huqingci1234-clash-plus-subscription",
+    "repo": "huqingci1234/clash-plus-subscription",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/huqingci1234/clash-plus-subscription/main/output/config.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "igareck-vpn-configs-for-russia",
+    "repo": "igareck/vpn-configs-for-russia",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Clash/PROXIES_ONLY/BLACK_VLESS_RUS_clash_proxies.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "ishalumi-proxy-node-collector",
+    "repo": "ishalumi/proxy-node-collector",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/ishalumi/proxy-node-collector/main/output/nodes.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "javadz501-sub0",
+    "repo": "javadz501/SUB0",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/javadz501/SUB0/main/configs/proxy_configs.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "jiuzihe36-free-vpn-sub",
+    "repo": "jiuzihe36/free-vpn-sub",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/jiuzihe36/free-vpn-sub/main/sub/all.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "kanaltvyt-dev-freeforyoung",
+    "repo": "kanaltvyt-dev/FreeForYoung",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/kanaltvyt-dev/FreeForYoung/main/output/singapore-base64.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "kaneki649717-free-nodes-sub",
+    "repo": "kaneki649717/free-nodes-sub",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/kaneki649717/free-nodes-sub/main/sub.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "kasesm-free-config",
+    "repo": "kasesm/Free-Config",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/kasesm/Free-Config/main/vless_sub.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "kingmj668-clash-subscriptions",
+    "repo": "kingmj668/clash-subscriptions",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/kingmj668/clash-subscriptions/main/sub-3.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "kort0881-vpn-vless-configs-russia",
+    "repo": "kort0881/vpn-vless-configs-russia",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/output/vless.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "kzeng-free-proxy-airport",
+    "repo": "kzeng/free-proxy-airport",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/kzeng/free-proxy-airport/main/output/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "lfbibi-lfbibi-dl",
+    "repo": "lfbibi/LFBIBI-DL",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/lfbibi/LFBIBI-DL/main/sub",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "liu0615j-free-nodes-daily",
+    "repo": "liu0615j/free-nodes-daily",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/liu0615j/free-nodes-daily/main/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "liuweicool77-maker-free-node-hub",
+    "repo": "liuweicool77-maker/free-node-hub",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/liuweicool77-maker/free-node-hub/main/dist/free-proxies.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "lm705-vair",
+    "repo": "lm705/vair",
+    "branch": "dev",
+    "url": "https://raw.githubusercontent.com/lm705/vair/dev/all_alive.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "lorenzazy7kenyon-free-vpn-subscriptions",
+    "repo": "lorenzazy7kenyon/free-vpn-subscriptions",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/lorenzazy7kenyon/free-vpn-subscriptions/main/output/stable/clash-0001.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "ma-1003-pony-nodes",
+    "repo": "ma-1003/pony-nodes",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/ma-1003/pony-nodes/main/dist/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "marshall888666-free-clash-subscribe",
+    "repo": "marshall888666/free_clash_subscribe",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/marshall888666/free_clash_subscribe/main/subscribe/v2ray.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "masitankitavim-ux-free-node-aggregator",
+    "repo": "masitankitavim-ux/free-node-aggregator",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/masitankitavim-ux/free-node-aggregator/main/output/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "mcajun87-free-node-aggregator",
+    "repo": "mcajun87/free-node-aggregator",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/mcajun87/free-node-aggregator/main/sub/sub.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "meroseem-acaesub",
+    "repo": "meroseem/acaesub",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/meroseem/acaesub/main/output/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "mhmdxahmd-mafly",
+    "repo": "mhmdxahmd/mafly",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/mhmdxahmd/mafly/main/MAfly1/sub/kulao7-7.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "miravyndev-lobby-configs",
+    "repo": "miravyndev/lobby-configs",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/miravyndev/lobby-configs/main/sub/lobby.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "mirrorrepomagic-free-v2ray-public-list",
+    "repo": "mirrorrepomagic/free-v2ray-public-list",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/mirrorrepomagic/free-v2ray-public-list/main/vless_configs.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "morpheusadam-v2ray-config",
+    "repo": "morpheusadam/v2ray-config",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "myominn062-svg-mk-studio-vpn-service",
+    "repo": "myominn062-svg/mk-studio-vpn-service",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/myominn062-svg/mk-studio-vpn-service/main/vless_configs.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "nichecer-shadowrocket-node-share",
+    "repo": "nichecer/shadowrocket-node-share",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/nichecer/shadowrocket-node-share/main/sub.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "nodesfree-clashnode",
+    "repo": "nodesfree/clashnode",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/nodesfree/clashnode/main/subscribe/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "nodesfree-v2raynode",
+    "repo": "nodesfree/v2raynode",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/nodesfree/v2raynode/main/subscribe/v2ray.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "oversizexl-freesubscheck",
+    "repo": "oversizexl/FreeSubsCheck",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/oversizexl/FreeSubsCheck/main/mihomo.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "pornnewbee-free-vless-vpn",
+    "repo": "pornnewbee/free-vless-VPN",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/pornnewbee/free-vless-VPN/main/nodes/ech.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "share-daily-node",
+    "repo": "share-daily/node",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/share-daily/node/main/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "st0rer-proxy-sub",
+    "repo": "st0rer/proxy-sub",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/st0rer/proxy-sub/main/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "sunmiao4458-free-proxy-airport",
+    "repo": "sunmiao4458/free-proxy-airport",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/sunmiao4458/free-proxy-airport/main/output/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "ts-sf-fly",
+    "repo": "ts-sf/fly",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/ts-sf/fly/main/clash",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "twj0-subseek",
+    "repo": "twj0/subseek",
+    "branch": "master",
+    "url": "https://raw.githubusercontent.com/twj0/subseek/master/data/sub_github_base64.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "v2raydog-node-free-nodes",
+    "repo": "v2raydog-node/free-nodes",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/v2raydog-node/free-nodes/main/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "v2raynnodes-clashfree",
+    "repo": "v2raynnodes/clashfree",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/v2raynnodes/clashfree/main/nodes/blues.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "vincent20240707-free-v2ray-nodes",
+    "repo": "vincent20240707/free-v2ray-nodes",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/vincent20240707/free-v2ray-nodes/main/nodes.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "wangzihaonick-free-europe-nodes",
+    "repo": "wangzihaonick/free-europe-nodes",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/wangzihaonick/free-europe-nodes/main/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "xiaozeng2515-vpngate-jp-sub",
+    "repo": "xiaozeng2515/vpngate-jp-sub",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/xiaozeng2515/vpngate-jp-sub/main/sub.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "yugezhang27-bit-my-free-nodes",
+    "repo": "yugezhang27-bit/my-free-nodes",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/yugezhang27-bit/my-free-nodes/main/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "yy1588133-proxy-pool",
+    "repo": "yy1588133/proxy-pool",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/yy1588133/proxy-pool/main/clash.yaml",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "ermao-net-clash",
+    "site": "https://www.ermao.net/",
+    "url": "https://www.ermao.net/sub/clash/ermao.net",
+    "max_nodes": 250,
+    "kind": "website"
+  },
+  {
+    "name": "ermao-net-v2ray",
+    "site": "https://www.ermao.net/",
+    "url": "https://www.ermao.net/sub/v2ray/ermao.net",
+    "max_nodes": 250,
+    "kind": "website"
   }
 ]

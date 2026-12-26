@@ -30,9 +30,10 @@ SOURCES_FILE = ROOT / "sources.json"
 
 MAX_FETCH_BYTES = 16 * 1024 * 1024
 FETCH_TIMEOUT = 40
-MAX_PER_SOURCE = 450
-MAX_CANDIDATES = 4200
-MAX_OUTPUT = 1200
+MAX_PER_SOURCE = 250
+MAX_CANDIDATES = 6000
+MAX_OUTPUT = 1500
+FETCH_CONCURRENCY = 12
 BATCH_SIZE = 180
 TEST_CONCURRENCY = 80
 TEST_TIMEOUT_MS = 5000
@@ -140,7 +141,15 @@ def fetch_text(url: str, attempts: int = 4) -> str:
 
 def process_source(source: dict[str, Any]) -> dict[str, Any]:
     name = str(source.get("name") or source.get("url") or source.get("repo") or "source")
-    stat: dict[str, Any] = {"name": name, "parsed": 0, "nodes": [], "error": ""}
+    stat: dict[str, Any] = {
+        "name": name,
+        "parsed": 0,
+        "nodes": [],
+        "error": "",
+        "kind": source.get("kind") or ("github" if source.get("repo") else "url"),
+        "repo": source.get("repo", ""),
+        "site": source.get("site", ""),
+    }
     try:
         url = resolve_source_url(source)
         if not url:
@@ -336,7 +345,7 @@ def main() -> int:
     log(f"loading {len(sources)} sources...")
     stats: list[dict[str, Any]] = []
     nodes: list[dict[str, Any]] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=FETCH_CONCURRENCY) as pool:
         futures = [pool.submit(process_source, source) for source in sources]
         for future in concurrent.futures.as_completed(futures):
             stat = future.result()
@@ -474,12 +483,13 @@ def main() -> int:
 <style>body{{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;max-width:720px;margin:32px auto;padding:0 18px;line-height:1.65;color:#1d232b}}code,textarea{{font-family:ui-monospace,Menlo,monospace}}textarea{{width:100%;height:110px}}a{{word-break:break-all}}li{{margin:10px 0}}</style></head>
 <body><h1>节点订阅 · Clash / V2Ray</h1>
 <p>免费公共节点自动采集与可用性验证。每个节点发布前都通过 mihomo 真实发起 HTTPS 请求，失败节点直接丢弃。</p>
-<p>最近更新（UTC）：<code>{stats_payload['updated_at']}</code><br>本轮发布 <strong>{len(selected)}</strong> 个可用节点，V2Ray 链接 <strong>{len(uris)}</strong> 条，来自 <strong>{stats_payload['sources_ok']}</strong> 个可用数据源。</p>
+<p>最近更新（UTC）：<code>{stats_payload['updated_at']}</code><br>本轮发布 <strong>{len(selected)}</strong> 个可用节点，V2Ray 链接 <strong>{len(uris)}</strong> 条；共配置 <strong>{stats_payload['sources']}</strong> 个数据源，其中 <strong>{stats_payload['sources_ok']}</strong> 个可用。</p>
 <h2>订阅链接</h2><ul>
 <li>Clash / Mihomo：<a href="./clash.yaml">clash.yaml</a></li>
 <li>V2Ray / v2rayN / v2rayNG：<a href="./v2ray.txt">v2ray.txt</a></li>
 <li>纯 URI 列表：<a href="./uri.txt">uri.txt</a></li>
-<li>抓取统计：<a href="./stats.json">stats.json</a></li></ul>
+<li>抓取统计：<a href="./stats.json">stats.json</a></li>
+<li>数据源清单：<a href="https://github.com/nilvox/node-subscription/blob/main/sources.json">sources.json</a></li></ul>
 <h2>Clash 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/clash.yaml</textarea>
 <h2>V2Ray 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/v2ray.txt</textarea>
 <p>若 GitHub Pages 访问较慢，可使用 raw 链接：<code>https://raw.githubusercontent.com/nilvox/node-subscription/main/dist/clash.yaml</code> 与 <code>.../dist/v2ray.txt</code>。</p>
