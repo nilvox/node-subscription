@@ -556,21 +556,24 @@ def main() -> int:
                         for s in sorted(stats, key=lambda x: str(x.get("name")))
                     ],
                 }
-                snapshot_path = pack_snapshot(staging_dir, archive_dir, archive_index, when=run_at)
-                snapshots_today = len(list(archive_dir.glob("*.tar.gz")))
+                snapshot_paths = pack_snapshot(staging_dir, archive_dir, archive_index, when=run_at)
+                snapshots_today = len(list(archive_dir.glob("*.txt")))
                 archive_summary = {
                     "day_dir": str(archive_dir.relative_to(ROOT)),
                     "retention_days": RETENTION_DAYS,
+                    "format": "txt",
                     "snapshots_today": snapshots_today,
-                    "last_snapshot": str(snapshot_path.relative_to(ROOT)),
+                    "last_snapshot": str(snapshot_paths[-1].relative_to(ROOT)) if snapshot_paths else "",
+                    "snapshot_parts": len(snapshot_paths),
                     "files": sum(1 for s in stats if s.get("raw_file")),
                     "bytes": sum(int(s.get("raw_bytes") or 0) for s in stats),
                 }
                 log(
-                    f"hourly raw snapshot saved: {archive_summary['files']} files, "
-                    f"{archive_summary['bytes']} bytes -> {snapshot_path.relative_to(ROOT)}"
-                    f" (today snapshots: {snapshots_today})"
-                    + (f"; migrated {len(migrated)} legacy snapshot(s)" if migrated else "")
+                    f"hourly raw snapshot saved: {archive_summary['files']} source files, "
+                    f"{archive_summary['bytes']} raw bytes -> "
+                    + ", ".join(str(p.relative_to(ROOT)) for p in snapshot_paths)
+                    + f" (today txt files: {snapshots_today})"
+                    + (f"; migrated {len(migrated)} legacy snapshot(s) to txt" if migrated else "")
                     + (f"; pruned {len(removed_days)} old day dirs" if removed_days else "")
                 )
         finally:
@@ -953,7 +956,7 @@ def main() -> int:
         },
         "raw_archive": pool_meta.get("raw_archive") if validate_pool else archive_summary,
         "note": (
-            "Raw source responses are archived hourly in raw/YYYY-MM/DD/HHMMSS.tar.gz before parsing/dedupe/test "
+            "Raw source responses are archived hourly as plain text in raw/YYYY-MM/DD/HHMMSS.txt before parsing/dedupe/test "
             "and kept for 3 days. The complete deduplicated pool is saved in dist/all.yaml before "
             "validation. A small random sample is tested in GitHub Actions with mihomo; every "
             "published node passed a real HTTPS request before being renamed."
@@ -986,7 +989,7 @@ def main() -> int:
 <h2>sing-box 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/sing-box-subscription.json</textarea>
 <p>sing-box 完整配置（mixed 入站，本地 127.0.0.1:2080）：<code>https://nilvox.github.io/node-subscription/sing-box.json</code>；仅节点 outbounds JSON：<code>https://nilvox.github.io/node-subscription/sing-box-nodes.json</code>。当前可用节点 <strong>{len(singbox_nodes)}</strong> 个（跳过 {singbox_skipped} 个不支持的类型/传输）。</p>
 <p>若 GitHub Pages 访问较慢，可使用 raw 链接：<code>https://raw.githubusercontent.com/nilvox/node-subscription/main/dist/clash.yaml</code> 与 <code>.../dist/v2ray.txt</code>。</p>
-<p>GitHub Actions 每小时抓取全部数据源；每次运行的原始响应归档到 raw/YYYY-MM/DD/HHMMSS.tar.gz（内含全部原始源文件），保留最近 3 天；随后保存去重节点池、抽样验证、批量改名并更新订阅。</p>
+<p>GitHub Actions 每小时抓取全部数据源；每次运行的原始响应归档到 raw/YYYY-MM/DD/HHMMSS.txt（纯文本，内含该小时全部原始源文件），保留最近 3 天；随后保存去重节点池、抽样验证、批量改名并更新订阅。</p>
 </body></html>
 """
     (DIST / "index.html").write_text(html, encoding="utf-8")
