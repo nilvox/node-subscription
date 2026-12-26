@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-26T14:35:49Z",
-  "updated_local": "2026-12-26 22:35:49 +08:00",
+  "updated_at": "2026-12-26T14:49:12Z",
+  "updated_local": "2026-12-26 22:49:12 +08:00",
   "sources": 137,
   "sources_ok": 137,
-  "candidates": 10768,
-  "duplicates_removed": 12610,
-  "duplicate_groups": 3846,
+  "candidates": 10800,
+  "duplicates_removed": 12572,
+  "duplicate_groups": 3843,
   "pool_file": "all.yaml",
   "pool_note": "Complete deduplicated candidate pool saved before sampling/validation; not a tested subscription.",
   "source_status": [
@@ -506,14 +506,14 @@
     },
     {
       "name": "farshid78-free-v2ray-configs",
-      "parsed": 4424,
+      "parsed": 4442,
       "error": "",
       "kind": "github",
       "repo": "farshid78/Free-v2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/farshid78/Free-v2ray-Configs/main/light/clash.yaml",
       "raw_file": "farshid78-free-v2ray-configs.yaml",
-      "raw_bytes": 1671529
+      "raw_bytes": 1678579
     },
     {
       "name": "freedom-guard-builder-freedom-finder",
@@ -627,14 +627,14 @@
     },
     {
       "name": "hamedmoradi70701-dotcom-free-v2ray-configs",
-      "parsed": 12159,
+      "parsed": 12303,
       "error": "",
       "kind": "github",
       "repo": "hamedmoradi70701-dotcom/Free-v2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/hamedmoradi70701-dotcom/Free-v2ray-Configs/main/heavy/clash.yaml",
       "raw_file": "hamedmoradi70701-dotcom-free-v2ray-configs.yaml",
-      "raw_bytes": 4789011
+      "raw_bytes": 4857013
     },
     {
       "name": "hbc1997-nodefusion",
@@ -1001,25 +1001,25 @@
     },
     {
       "name": "mirrorrepomagic-free-v2ray-public-list",
-      "parsed": 13591,
+      "parsed": 13587,
       "error": "",
       "kind": "github",
       "repo": "mirrorrepomagic/free-v2ray-public-list",
       "site": "",
       "url": "https://raw.githubusercontent.com/mirrorrepomagic/free-v2ray-public-list/main/vless_configs.txt",
       "raw_file": "mirrorrepomagic-free-v2ray-public-list.txt",
-      "raw_bytes": 3467039
+      "raw_bytes": 3465123
     },
     {
       "name": "mohammadbahemmat-v2ray-collector",
-      "parsed": 937,
+      "parsed": 398,
       "error": "",
       "kind": "github",
       "repo": "MohammadBahemmat/V2ray-Collector",
       "site": "",
       "url": "https://raw.githubusercontent.com/MohammadBahemmat/V2ray-Collector/main/all_servers.txt",
       "raw_file": "mohammadbahemmat-v2ray-collector.txt",
-      "raw_bytes": 291466
+      "raw_bytes": 166335
     },
     {
       "name": "morpheusadam-v2ray-config",
@@ -1034,14 +1034,14 @@
     },
     {
       "name": "mustafabaqer-vestranet-nodes",
-      "parsed": 873,
+      "parsed": 1221,
       "error": "",
       "kind": "github",
       "repo": "MustafaBaqer/VestraNet-Nodes",
       "site": "",
       "url": "https://raw.githubusercontent.com/MustafaBaqer/VestraNet-Nodes/main/protocols/vless.txt",
       "raw_file": "mustafabaqer-vestranet-nodes.txt",
-      "raw_bytes": 205501
+      "raw_bytes": 298093
     },
     {
       "name": "myominn062-svg-mk-studio-vpn-service",
@@ -1177,47 +1177,47 @@
     },
     {
       "name": "radikal-all-b64",
-      "parsed": 7555,
+      "parsed": 7563,
       "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs_base64.txt",
       "raw_file": "radikal-all-b64.txt",
-      "raw_bytes": 2827904
+      "raw_bytes": 2831920
     },
     {
       "name": "radikal-all-clash",
-      "parsed": 7639,
+      "parsed": 7647,
       "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/clash.yaml",
       "raw_file": "radikal-all-clash.yaml",
-      "raw_bytes": 3334995
+      "raw_bytes": 3338005
     },
     {
       "name": "radikal-verified-b64",
-      "parsed": 3522,
+      "parsed": 3510,
       "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base64.txt",
       "raw_file": "radikal-verified-b64.txt",
-      "raw_bytes": 1184221
+      "raw_bytes": 1173193
     },
     {
       "name": "radikal-verified-clash",
-      "parsed": 3524,
+      "parsed": 3512,
       "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/clash.yaml",
       "raw_file": "radikal-verified-clash.yaml",
-      "raw_bytes": 1407537
+      "raw_bytes": 1397962
     },
     {
       "name": "ripaojiedian-clash",
@@ -1243,25 +1243,25 @@
     },
     {
       "name": "shaoyouvip-all",
-      "parsed": 5,
+      "parsed": 2,
       "error": "",
       "kind": "github",
       "repo": "shaoyouvip/free",
       "site": "",
       "url": "https://raw.githubusercontent.com/shaoyouvip/free/main/all.yaml",
       "raw_file": "shaoyouvip-all.yaml",
-      "raw_bytes": 2432
+      "raw_bytes": 715
     },
     {
       "name": "shaoyouvip-b64",
-      "parsed": 5,
+      "parsed": 2,
       "error": "",
       "kind": "github",
       "repo": "shaoyouvip/free",
       "site": "",
       "url": "https://raw.githubusercontent.com/shaoyouvip/free/main/base64.txt",
       "raw_file": "shaoyouvip-b64.txt",
-      "raw_bytes": 1416
+      "raw_bytes": 468
     },
     {
       "name": "share-daily-node",
@@ -1519,10 +1519,10 @@
   ],
   "raw_archive": {
     "day_dir": "raw/2026-12/26",
-    "retention_days": 60,
-    "snapshots_today": 2,
-    "last_snapshot": "raw/2026-12/26/223540.tar.gz",
+    "retention_days": 3,
+    "snapshots_today": 3,
+    "last_snapshot": "raw/2026-12/26/224904.tar.gz",
     "files": 137,
-    "bytes": 102977102
+    "bytes": 103001457
   }
 }
