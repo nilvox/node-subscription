@@ -1,0 +1,493 @@
+#!/usr/bin/env python3
+"""Fetch public free-node sources, validate every proxy with mihomo and publish subscriptions."""
+
+from __future__ import annotations
+
+import base64
+import concurrent.futures
+import datetime as dt
+import json
+import os
+import random
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+import zlib
+import ipaddress
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
+SOURCES_FILE = ROOT / "sources.json"
+
+MAX_FETCH_BYTES = 16 * 1024 * 1024
+FETCH_TIMEOUT = 40
+MAX_PER_SOURCE = 450
+MAX_CANDIDATES = 4200
+MAX_OUTPUT = 1200
+BATCH_SIZE = 180
+TEST_CONCURRENCY = 80
+TEST_TIMEOUT_MS = 5000
+TEST_URLS = [
+    "https://www.gstatic.com/generate_204",
+    "https://cp.cloudflare.com/generate_204",
+]
+RESERVED_NAMES = {
+    "DIRECT",
+    "REJECT",
+    "REJECT-DROP",
+    "PASS",
+    "COMPATIBLE",
+    "GLOBAL",
+    "🚀 节点选择",
+    "♻️ 自动选择",
+}
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from nodes import (  # noqa: E402
+    clean_name,
+    clash_proxy,
+    dedupe_key,
+    extract_nodes,
+    make_unique_name,
+    proxy_to_uri,
+)
+
+OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+USER_AGENT = (
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/126.0 Safari/537.36 node-subscription/1.0"
+)
+
+
+def log(message: str) -> None:
+    print(message, flush=True)
+
+
+def github_json(path: str) -> Any:
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "node-subscription/1.0",
+    }
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    request = urllib.request.Request("https://api.github.com" + path, headers=headers)
+    with OPENER.open(request, timeout=30) as response:
+        return json.loads(response.read(8 * 1024 * 1024))
+
+
+def resolve_source_url(source: dict[str, Any]) -> str:
+    """Resolve latest daily file for github_latest sources."""
+    url = source.get("url")
+    if url:
+        return str(url)
+    repo = source.get("repo")
+    pattern = source.get("pattern") or r".*"
+    branch = source.get("branch") or "main"
+    if not repo:
+        return ""
+    items = github_json(f"/repos/{repo}/contents?ref={urllib.parse.quote(branch)}")
+    if not isinstance(items, list):
+        return ""
+    names = [
+        str(item.get("name") or "")
+        for item in items
+        if isinstance(item, dict)
+        and item.get("type") == "file"
+        and re.fullmatch(pattern, str(item.get("name") or ""))
+    ]
+    if not names:
+        return ""
+    latest = sorted(names)[-1]
+    return f"https://raw.githubusercontent.com/{repo}/{branch}/{urllib.parse.quote(latest)}"
+
+
+def fetch_text(url: str, attempts: int = 2) -> str:
+    last_error: Exception | None = None
+    for attempt in range(attempts):
+        try:
+            request = urllib.request.Request(
+                url,
+                headers={
+                    "User-Agent": USER_AGENT,
+                    "Accept": "*/*",
+                    "Cache-Control": "no-cache",
+                },
+            )
+            with OPENER.open(request, timeout=FETCH_TIMEOUT) as response:
+                data = response.read(MAX_FETCH_BYTES + 1)
+            if len(data) > MAX_FETCH_BYTES:
+                raise ValueError(f"file exceeds {MAX_FETCH_BYTES} bytes")
+            return data.decode("utf-8", "replace")
+        except Exception as exc:  # noqa: BLE001
+            last_error = exc
+            if attempt + 1 < attempts:
+                time.sleep(1.5)
+    raise RuntimeError(str(last_error) if last_error else "fetch failed")
+
+
+def process_source(source: dict[str, Any]) -> dict[str, Any]:
+    name = str(source.get("name") or source.get("url") or source.get("repo") or "source")
+    stat: dict[str, Any] = {"name": name, "parsed": 0, "nodes": [], "error": ""}
+    try:
+        url = resolve_source_url(source)
+        if not url:
+            raise ValueError("no source url")
+        stat["url"] = url
+        text = fetch_text(url)
+        nodes = extract_nodes(text, name)
+        stat["parsed"] = len(nodes)
+        cap = int(source.get("max_nodes") or MAX_PER_SOURCE)
+        if len(nodes) > cap:
+            rnd = random.Random(20261226 + (zlib.crc32(name.encode("utf-8")) & 0xFFFF))
+            rnd.shuffle(nodes)
+            nodes = nodes[:cap]
+        stat["nodes"] = nodes
+    except Exception as exc:  # noqa: BLE001
+        stat["error"] = str(exc)[:240]
+    return stat
+
+
+def is_public_server(host: str) -> bool:
+    host = str(host or "").strip().strip("[]").lower()
+    if not host or host in {"localhost", "localhost.localdomain"}:
+        return False
+    if host.endswith((".local", ".lan", ".internal", ".localhost")):
+        return False
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        # Domain name: require at least one dot (IDN-free public-looking domain).
+        return "." in host and not host.endswith(".") and " " not in host
+    return not (
+        ip.is_private
+        or ip.is_loopback
+        or ip.is_link_local
+        or ip.is_multicast
+        or ip.is_reserved
+        or ip.is_unspecified
+    )
+
+
+def proxy_summary(nodes: list[dict[str, Any]]) -> str:
+    from collections import Counter
+
+    counts = Counter(str(n.get("type")) for n in nodes)
+    return ", ".join(f"{k}:{v}" for k, v in counts.most_common())
+
+
+class MihomoTester:
+    def __init__(self, binary: str):
+        self.binary = binary
+        self.tmp = Path(tempfile.mkdtemp(prefix="node-sub-"))
+        self.home = self.tmp / "home"
+        self.home.mkdir(parents=True, exist_ok=True)
+        self.proc: subprocess.Popen[bytes] | None = None
+        self.port = 19090
+        self.log_path = self.tmp / "mihomo.log"
+
+    def _api(self, path: str, timeout: float = 2.0) -> Any:
+        request = urllib.request.Request(f"http://127.0.0.1:{self.port}{path}")
+        with OPENER.open(request, timeout=timeout) as response:
+            body = response.read()
+        return json.loads(body) if body else None
+
+    def _start(self, proxies: list[dict[str, Any]], index: int) -> bool:
+        self.port = 19090 + (index % 200)
+        config = {
+            "log-level": "warning",
+            "external-controller": f"127.0.0.1:{self.port}",
+            "secret": "",
+            "proxies": [clash_proxy(p) for p in proxies],
+            "rules": ["MATCH,DIRECT"],
+        }
+        cfg = self.tmp / f"config-{index}.yaml"
+        import yaml
+
+        cfg.write_text(
+            yaml.safe_dump(config, allow_unicode=True, sort_keys=False, width=100000),
+            encoding="utf-8",
+        )
+        self.log_path = self.tmp / f"mihomo-{index}.log"
+        log_fh = open(self.log_path, "wb")
+        try:
+            self.proc = subprocess.Popen(
+                [self.binary, "-d", str(self.home), "-f", str(cfg)],
+                stdout=log_fh,
+                stderr=subprocess.STDOUT,
+            )
+        finally:
+            log_fh.close()
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            if self.proc.poll() is not None:
+                return False
+            try:
+                self._api("/version", timeout=1.0)
+                return True
+            except Exception:  # noqa: BLE001
+                time.sleep(0.15)
+        return False
+
+    def _stop(self) -> None:
+        proc = self.proc
+        self.proc = None
+        if not proc:
+            return
+        try:
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait(timeout=5)
+        except Exception:  # noqa: BLE001
+            pass
+
+    def log_tail(self, lines: int = 4) -> str:
+        try:
+            text = self.log_path.read_text(encoding="utf-8", errors="replace")
+            return " | ".join(text.strip().splitlines()[-lines:])[:320]
+        except Exception:  # noqa: BLE001
+            return ""
+
+    def test_one(self, proxy: dict[str, Any]) -> dict[str, Any] | None:
+        name = str(proxy.get("name") or "")
+        quoted = urllib.parse.quote(name, safe="")
+        best: int | None = None
+        for url in TEST_URLS:
+            query = urllib.parse.urlencode({"timeout": TEST_TIMEOUT_MS, "url": url})
+            try:
+                data = self._api(f"/proxies/{quoted}/delay?{query}", timeout=TEST_TIMEOUT_MS / 1000 + 2.5)
+                delay = int((data or {}).get("delay") or 0)
+                if delay > 0 and (best is None or delay < best):
+                    best = delay
+            except Exception:  # noqa: BLE001
+                continue
+        if best is None:
+            return None
+        return {"delay": best, "url": TEST_URLS[0]}
+
+    def _test_started(self, proxies: list[dict[str, Any]]) -> list[tuple[dict[str, Any], int]]:
+        results: list[tuple[dict[str, Any], int]] = []
+        with concurrent.futures.ThreadPoolExecutor(max_workers=TEST_CONCURRENCY) as pool:
+            futures = {pool.submit(self.test_one, p): p for p in proxies}
+            for future in concurrent.futures.as_completed(futures):
+                proxy = futures[future]
+                try:
+                    outcome = future.result()
+                except Exception:  # noqa: BLE001
+                    outcome = None
+                if outcome:
+                    results.append((proxy, int(outcome["delay"])))
+        return results
+
+    def validate_group(self, proxies: list[dict[str, Any]], index: int) -> list[tuple[dict[str, Any], int]]:
+        if not proxies:
+            return []
+        if not self._start(proxies, index):
+            tail = self.log_tail()
+            self._stop()
+            if len(proxies) == 1:
+                log(f"  drop invalid proxy {proxies[0].get('name')!r}: {tail}")
+                return []
+            midpoint = len(proxies) // 2
+            log(f"  config rejected for batch of {len(proxies)}; splitting ({tail})")
+            return self.validate_group(proxies[:midpoint], index + 1) + self.validate_group(
+                proxies[midpoint:], index + 1
+            )
+        try:
+            return self._test_started(proxies)
+        finally:
+            self._stop()
+
+    def smoke_test(self) -> bool:
+        if not self._start([], 0):
+            log("mihomo smoke test failed: " + self.log_tail())
+            self._stop()
+            return False
+        self._stop()
+        return True
+
+    def close(self) -> None:
+        self._stop()
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+
+def main() -> int:
+    mihomo = "/tmp/mihomo"
+    if "--mihomo" in sys.argv:
+        mihomo = sys.argv[sys.argv.index("--mihomo") + 1]
+    dry = "--dry-run" in sys.argv
+
+    sources = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))
+    log(f"loading {len(sources)} sources...")
+    stats: list[dict[str, Any]] = []
+    nodes: list[dict[str, Any]] = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+        futures = [pool.submit(process_source, source) for source in sources]
+        for future in concurrent.futures.as_completed(futures):
+            stat = future.result()
+            label = stat.get("name")
+            if stat.get("error"):
+                log(f"  [ERR] {label}: {stat['error']}")
+            else:
+                log(f"  [OK]  {label}: parsed {stat['parsed']} -> {stat['nodes'] and len(stat['nodes']) or 0} kept")
+            stats.append({k: v for k, v in stat.items() if k != "nodes"})
+            nodes.extend(stat.get("nodes") or [])
+
+    if dry:
+        log(f"parsed total {len(nodes)}; sample: {proxy_summary(nodes)}")
+        return 0
+
+    # Global dedupe.
+    deduped: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for node in nodes:
+        if not is_public_server(str(node.get("server") or "")):
+            continue
+        key = dedupe_key(node)
+        if key in seen:
+            continue
+        seen.add(key)
+        deduped.append(node)
+    log(f"unique candidates: {len(deduped)} ({proxy_summary(deduped)})")
+    if len(deduped) > MAX_CANDIDATES:
+        rnd = random.Random(20261226)
+        rnd.shuffle(deduped)
+        deduped = deduped[:MAX_CANDIDATES]
+        log(f"capped candidates to {len(deduped)}")
+
+    # Unique, safe display names (reserved Clash names are skipped).
+    used = set(RESERVED_NAMES)
+    for node in deduped:
+        node["name"] = make_unique_name(node.get("name"), used)
+
+    tester = MihomoTester(mihomo)
+    try:
+        if not tester.smoke_test():
+            log("FATAL: mihomo cannot start with an empty config")
+            return 2
+        valid: list[tuple[dict[str, Any], int]] = []
+        total = len(deduped)
+        for batch_index, start in enumerate(range(0, total, BATCH_SIZE)):
+            batch = deduped[start : start + BATCH_SIZE]
+            log(f"testing batch {batch_index + 1}/{(total + BATCH_SIZE - 1) // BATCH_SIZE} ({len(batch)} nodes)...")
+            result = tester.validate_group(batch, batch_index + 1)
+            valid.extend(result)
+            log(f"  valid in batch: {len(result)}")
+    finally:
+        tester.close()
+
+    if not valid:
+        log("FATAL: no valid nodes found; keeping previous output untouched")
+        return 3
+
+    valid.sort(key=lambda item: item[1])
+    selected = [proxy for proxy, _delay in valid[:MAX_OUTPUT]]
+    delays = {str(proxy["name"]): delay for proxy, delay in valid[:MAX_OUTPUT]}
+
+    names = [str(p["name"]) for p in selected]
+    group_select = "🚀 节点选择"
+    group_auto = "♻️ 自动选择"
+    clash_config: dict[str, Any] = {
+        "mixed-port": 7890,
+        "allow-lan": False,
+        "mode": "rule",
+        "log-level": "info",
+        "proxies": [clash_proxy(p) for p in selected],
+        "proxy-groups": [
+            {
+                "name": group_select,
+                "type": "select",
+                "proxies": [group_auto, "DIRECT", *names],
+            },
+            {
+                "name": group_auto,
+                "type": "url-test",
+                "url": TEST_URLS[0],
+                "interval": 300,
+                "tolerance": 50,
+                "proxies": names,
+            },
+        ],
+        "rules": [
+            "DOMAIN-SUFFIX,local,DIRECT",
+            "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve",
+            "IP-CIDR,10.0.0.0/8,DIRECT,no-resolve",
+            "IP-CIDR,172.16.0.0/12,DIRECT,no-resolve",
+            "IP-CIDR,192.168.0.0/16,DIRECT,no-resolve",
+            f"MATCH,{group_select}",
+        ],
+    }
+
+    import yaml
+
+    DIST.mkdir(parents=True, exist_ok=True)
+    (DIST / "clash.yaml").write_text(
+        yaml.safe_dump(clash_config, allow_unicode=True, sort_keys=False, width=100000),
+        encoding="utf-8",
+    )
+
+    uris: list[str] = []
+    for proxy in selected:
+        uri = proxy_to_uri(proxy)
+        if uri:
+            uris.append(uri)
+    (DIST / "uri.txt").write_text("\n".join(uris) + "\n", encoding="utf-8")
+    (DIST / "v2ray.txt").write_text(
+        base64.b64encode(("\n".join(uris) + "\n").encode("utf-8")).decode("ascii") + "\n",
+        encoding="utf-8",
+    )
+
+    now = dt.datetime.now(dt.timezone.utc)
+    stats_payload = {
+        "updated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "updated_local": (now + dt.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M:%S +08:00"),
+        "sources": len(sources),
+        "sources_ok": sum(1 for s in stats if not s.get("error")),
+        "candidates": len(deduped),
+        "validated": len(valid),
+        "published": len(selected),
+        "v2ray_uris": len(uris),
+        "protocols": {p: sum(1 for n in selected if n.get("type") == p) for p in sorted({str(n.get("type")) for n in selected})},
+        "source_status": sorted(stats, key=lambda s: str(s.get("name"))),
+        "note": "Every node passed a real HTTPS request through mihomo before publication.",
+    }
+    (DIST / "stats.json").write_text(json.dumps(stats_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    html = f"""<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>节点订阅 · Clash / V2Ray</title>
+<style>body{{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;max-width:720px;margin:32px auto;padding:0 18px;line-height:1.65;color:#1d232b}}code,textarea{{font-family:ui-monospace,Menlo,monospace}}textarea{{width:100%;height:110px}}a{{word-break:break-all}}li{{margin:10px 0}}</style></head>
+<body><h1>节点订阅 · Clash / V2Ray</h1>
+<p>免费公共节点自动采集与可用性验证。每个节点发布前都通过 mihomo 真实发起 HTTPS 请求，失败节点直接丢弃。</p>
+<p>最近更新（UTC）：<code>{stats_payload['updated_at']}</code><br>本轮发布 <strong>{len(selected)}</strong> 个可用节点，V2Ray 链接 <strong>{len(uris)}</strong> 条，来自 <strong>{stats_payload['sources_ok']}</strong> 个可用数据源。</p>
+<h2>订阅链接</h2><ul>
+<li>Clash / Mihomo：<a href="./clash.yaml">clash.yaml</a></li>
+<li>V2Ray / v2rayN / v2rayNG：<a href="./v2ray.txt">v2ray.txt</a></li>
+<li>纯 URI 列表：<a href="./uri.txt">uri.txt</a></li>
+<li>抓取统计：<a href="./stats.json">stats.json</a></li></ul>
+<h2>Clash 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/clash.yaml</textarea>
+<h2>V2Ray 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/v2ray.txt</textarea>
+<p>若 GitHub Pages 访问较慢，可使用 raw 链接：<code>https://raw.githubusercontent.com/nilvox/node-subscription/main/dist/clash.yaml</code> 与 <code>.../dist/v2ray.txt</code>。</p>
+<p>免费公共节点随时可能失效，本仓库每 2 小时自动重新抓取、验证并覆盖发布。</p>
+</body></html>
+"""
+    (DIST / "index.html").write_text(html, encoding="utf-8")
+
+    log(f"DONE: published {len(selected)}/{len(valid)} valid nodes ({proxy_summary(selected)}), {len(uris)} v2ray URIs")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
