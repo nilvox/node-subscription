@@ -111,7 +111,7 @@ def resolve_source_url(source: dict[str, Any]) -> str:
     return f"https://raw.githubusercontent.com/{repo}/{branch}/{urllib.parse.quote(latest)}"
 
 
-def fetch_text(url: str, attempts: int = 2) -> str:
+def fetch_text(url: str, attempts: int = 4) -> str:
     last_error: Exception | None = None
     for attempt in range(attempts):
         try:
@@ -131,7 +131,10 @@ def fetch_text(url: str, attempts: int = 2) -> str:
         except Exception as exc:  # noqa: BLE001
             last_error = exc
             if attempt + 1 < attempts:
-                time.sleep(1.5)
+                delay = 2.0 + attempt * 3.0
+                if isinstance(exc, urllib.error.HTTPError) and exc.code in (403, 429, 500, 502, 503, 504):
+                    delay = 4.0 + attempt * 4.0
+                time.sleep(delay)
     raise RuntimeError(str(last_error) if last_error else "fetch failed")
 
 
@@ -333,7 +336,7 @@ def main() -> int:
     log(f"loading {len(sources)} sources...")
     stats: list[dict[str, Any]] = []
     nodes: list[dict[str, Any]] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         futures = [pool.submit(process_source, source) for source in sources]
         for future in concurrent.futures.as_completed(futures):
             stat = future.result()

@@ -1,44 +1,231 @@
 [
-  {"name": "pawdroid-free-servers", "repo": "Pawdroid/Free-servers", "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub"},
-  {"name": "v2rayfree-sub", "repo": "free-nodes/v2rayfree", "url": "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub"},
-  {"name": "clashfree-daily", "repo": "free-nodes/clashfree", "branch": "main", "pattern": "clash[0-9]+\\.yml", "github_latest": true, "max_nodes": 350},
-  {"name": "snakem982-clash", "repo": "snakem982/proxypool", "url": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml"},
-  {"name": "snakem982-v2ray", "repo": "snakem982/proxypool", "url": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/v2ray-2.txt"},
-  {"name": "shaoyouvip-all", "repo": "shaoyouvip/free", "url": "https://raw.githubusercontent.com/shaoyouvip/free/main/all.yaml"},
-  {"name": "shaoyouvip-b64", "repo": "shaoyouvip/free", "url": "https://raw.githubusercontent.com/shaoyouvip/free/main/base64.txt"},
-  {"name": "au1rxx-clash", "repo": "Au1rxx/free-vpn-subscriptions", "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml", "max_nodes": 350},
-  {"name": "au1rxx-v2ray", "repo": "Au1rxx/free-vpn-subscriptions", "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt", "max_nodes": 350},
-  {"name": "radikal-all-clash", "repo": "0xRadikal/Free-v2ray-Configs", "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/clash.yaml", "max_nodes": 300},
-  {"name": "radikal-all-b64", "repo": "0xRadikal/Free-v2ray-Configs", "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs_base64.txt", "max_nodes": 300},
-  {"name": "radikal-verified-clash", "repo": "0xRadikal/Free-v2ray-Configs", "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/clash.yaml", "max_nodes": 300},
-  {"name": "radikal-verified-b64", "repo": "0xRadikal/Free-v2ray-Configs", "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base64.txt", "max_nodes": 300},
-  {"name": "zhuhaiuk-clash", "repo": "zhuhaiuk/free-nodes", "url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml"},
-  {"name": "zhuhaiuk-extra", "repo": "zhuhaiuk/free-nodes", "url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/extra_clash_config.yaml"},
-  {"name": "dailyfree-clash", "repo": "cbusifabcap/daily_free_vpn", "url": "https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/Clash.yml", "max_nodes": 400},
-  {"name": "dailyfree-v2ray", "repo": "cbusifabcap/daily_free_vpn", "url": "https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/V2Ray.yml", "max_nodes": 400},
-  {"name": "haiwanai-v2ray", "repo": "haiwanai/free-nodes", "url": "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.txt"},
-  {"name": "haiwanai-clash", "repo": "haiwanai/free-nodes", "url": "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.yaml"},
-  {"name": "mianfeijiedian-subs", "repo": "danmaifu/mianfeijiedian", "url": "https://raw.githubusercontent.com/danmaifu/mianfeijiedian/main/sub/subs.txt"},
-  {"name": "freeharbor-clash", "repo": "Leechuihui/FreeHarbor", "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/clients/clash.yaml", "max_nodes": 400},
-  {"name": "freeharbor-b64", "repo": "Leechuihui/FreeHarbor", "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt", "max_nodes": 400},
-  {"name": "proxyrift-all", "repo": "rekt0ro/ProxyRift", "url": "https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/all.txt", "max_nodes": 400},
-  {"name": "nomorewalls-clash", "repo": "peasoft/NoMoreWalls", "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml", "max_nodes": 450},
-  {"name": "nomorewalls-txt", "repo": "peasoft/NoMoreWalls", "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt", "max_nodes": 450},
-  {"name": "anaer-clash", "repo": "anaer/Sub", "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml", "max_nodes": 400},
-  {"name": "anaer-proxies", "repo": "anaer/Sub", "url": "https://raw.githubusercontent.com/anaer/Sub/main/proxies.yaml", "max_nodes": 400},
-  {"name": "ermao-clash", "repo": "ermaozi/get_subscribe", "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/reachable/clash.yml", "max_nodes": 400},
-  {"name": "ermao-v2ray", "repo": "ermaozi/get_subscribe", "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/reachable/v2ray.txt", "max_nodes": 400},
-  {"name": "ripaojiedian-clash", "repo": "ripaojiedian/freenode", "url": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash", "max_nodes": 400},
-  {"name": "ripaojiedian-sub", "repo": "ripaojiedian/freenode", "url": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub"},
-  {"name": "aiboboxx-v2ray", "repo": "aiboboxx/v2rayfree", "url": "https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/sub"},
-  {"name": "metafetch-clash", "repo": "lanzm/MetaFetch", "url": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.meta.yml", "max_nodes": 450},
-  {"name": "metafetch-b64", "repo": "lanzm/MetaFetch", "url": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.b64", "max_nodes": 450},
-  {"name": "amir-stable", "repo": "AmirVoid12/Free-Configs", "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/stable.txt", "max_nodes": 400},
-  {"name": "amir-all-b64", "repo": "AmirVoid12/Free-Configs", "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/configs_base64.txt", "max_nodes": 400},
-  {"name": "longyang-clash", "repo": "longyang1233/free-nodes-sub", "url": "https://raw.githubusercontent.com/longyang1233/free-nodes-sub/main/clash.yaml"},
-  {"name": "qode-curated", "repo": "q31r/Qode-free-v2ray-proxy", "url": "https://raw.githubusercontent.com/q31r/Qode-free-v2ray-proxy/main/nodes_curated_Base64.txt", "max_nodes": 400},
-  {"name": "chenzihan-v2ray", "repo": "chenzhihan1751-cyber/node-sub-zixf", "url": "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/v2ray.txt", "max_nodes": 400},
-  {"name": "chenzihan-b64", "repo": "chenzhihan1751-cyber/node-sub-zixf", "url": "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/base64.txt", "max_nodes": 400},
-  {"name": "brown-short", "repo": "Brown8600/free-vpn-sub-bilingual", "url": "https://raw.githubusercontent.com/Brown8600/free-vpn-sub-bilingual/main/configs/all.short.txt", "max_nodes": 450},
-  {"name": "morpheus-verified", "repo": "morpheusadam/v2ray-config", "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/proxies/all.txt", "max_nodes": 400}
+  {
+    "name": "pawdroid-free-servers",
+    "repo": "Pawdroid/Free-servers",
+    "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub"
+  },
+  {
+    "name": "v2rayfree-sub",
+    "repo": "free-nodes/v2rayfree",
+    "url": "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub"
+  },
+  {
+    "name": "clashfree-daily",
+    "repo": "free-nodes/clashfree",
+    "branch": "main",
+    "pattern": "clash[0-9]+\\.yml",
+    "github_latest": true,
+    "max_nodes": 350
+  },
+  {
+    "name": "snakem982-clash",
+    "repo": "snakem982/proxypool",
+    "url": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml"
+  },
+  {
+    "name": "snakem982-v2ray",
+    "repo": "snakem982/proxypool",
+    "url": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/v2ray-2.txt"
+  },
+  {
+    "name": "shaoyouvip-all",
+    "repo": "shaoyouvip/free",
+    "url": "https://raw.githubusercontent.com/shaoyouvip/free/main/all.yaml"
+  },
+  {
+    "name": "shaoyouvip-b64",
+    "repo": "shaoyouvip/free",
+    "url": "https://raw.githubusercontent.com/shaoyouvip/free/main/base64.txt"
+  },
+  {
+    "name": "au1rxx-clash",
+    "repo": "Au1rxx/free-vpn-subscriptions",
+    "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml",
+    "max_nodes": 350
+  },
+  {
+    "name": "au1rxx-v2ray",
+    "repo": "Au1rxx/free-vpn-subscriptions",
+    "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt",
+    "max_nodes": 350
+  },
+  {
+    "name": "radikal-all-clash",
+    "repo": "0xRadikal/Free-v2ray-Configs",
+    "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/clash.yaml",
+    "max_nodes": 300
+  },
+  {
+    "name": "radikal-all-b64",
+    "repo": "0xRadikal/Free-v2ray-Configs",
+    "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs_base64.txt",
+    "max_nodes": 300
+  },
+  {
+    "name": "radikal-verified-clash",
+    "repo": "0xRadikal/Free-v2ray-Configs",
+    "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/clash.yaml",
+    "max_nodes": 300
+  },
+  {
+    "name": "radikal-verified-b64",
+    "repo": "0xRadikal/Free-v2ray-Configs",
+    "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base64.txt",
+    "max_nodes": 300
+  },
+  {
+    "name": "zhuhaiuk-clash",
+    "repo": "zhuhaiuk/free-nodes",
+    "url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml"
+  },
+  {
+    "name": "zhuhaiuk-extra",
+    "repo": "zhuhaiuk/free-nodes",
+    "url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/extra_clash_config.yaml"
+  },
+  {
+    "name": "dailyfree-clash",
+    "repo": "cbusifabcap/daily_free_vpn",
+    "url": "https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/Clash.yml",
+    "max_nodes": 400
+  },
+  {
+    "name": "dailyfree-v2ray",
+    "repo": "cbusifabcap/daily_free_vpn",
+    "url": "https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/V2Ray.yml",
+    "max_nodes": 400
+  },
+  {
+    "name": "haiwanai-v2ray",
+    "repo": "haiwanai/free-nodes",
+    "url": "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.txt"
+  },
+  {
+    "name": "haiwanai-clash",
+    "repo": "haiwanai/free-nodes",
+    "url": "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.yaml"
+  },
+  {
+    "name": "mianfeijiedian-subs",
+    "repo": "danmaifu/mianfeijiedian",
+    "url": "https://raw.githubusercontent.com/danmaifu/mianfeijiedian/main/sub/subs.txt"
+  },
+  {
+    "name": "freeharbor-clash",
+    "repo": "Leechuihui/FreeHarbor",
+    "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/clients/clash.yaml",
+    "max_nodes": 400
+  },
+  {
+    "name": "freeharbor-b64",
+    "repo": "Leechuihui/FreeHarbor",
+    "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt",
+    "max_nodes": 400
+  },
+  {
+    "name": "proxyrift-all",
+    "repo": "rekt0ro/ProxyRift",
+    "url": "https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/all.txt",
+    "max_nodes": 400
+  },
+  {
+    "name": "nomorewalls-clash",
+    "repo": "peasoft/NoMoreWalls",
+    "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml",
+    "max_nodes": 450
+  },
+  {
+    "name": "nomorewalls-txt",
+    "repo": "peasoft/NoMoreWalls",
+    "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt",
+    "max_nodes": 450
+  },
+  {
+    "name": "anaer-clash",
+    "repo": "anaer/Sub",
+    "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml",
+    "max_nodes": 400
+  },
+  {
+    "name": "anaer-proxies",
+    "repo": "anaer/Sub",
+    "url": "https://raw.githubusercontent.com/anaer/Sub/main/proxies.yaml",
+    "max_nodes": 400
+  },
+  {
+    "name": "ermao-clash",
+    "repo": "ermaozi/get_subscribe",
+    "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/reachable/clash.yml",
+    "max_nodes": 400
+  },
+  {
+    "name": "ermao-v2ray",
+    "repo": "ermaozi/get_subscribe",
+    "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/reachable/v2ray.txt",
+    "max_nodes": 400
+  },
+  {
+    "name": "ripaojiedian-clash",
+    "repo": "ripaojiedian/freenode",
+    "url": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash",
+    "max_nodes": 400
+  },
+  {
+    "name": "ripaojiedian-sub",
+    "repo": "ripaojiedian/freenode",
+    "url": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub"
+  },
+  {
+    "name": "aiboboxx-v2ray",
+    "repo": "aiboboxx/v2rayfree",
+    "url": "https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/sub"
+  },
+  {
+    "name": "metafetch-clash",
+    "repo": "lanzm/MetaFetch",
+    "url": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.meta.yml",
+    "max_nodes": 450
+  },
+  {
+    "name": "metafetch-b64",
+    "repo": "lanzm/MetaFetch",
+    "url": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.b64",
+    "max_nodes": 450
+  },
+  {
+    "name": "amir-stable",
+    "repo": "AmirVoid12/Free-Configs",
+    "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/stable.txt",
+    "max_nodes": 400
+  },
+  {
+    "name": "amir-all-b64",
+    "repo": "AmirVoid12/Free-Configs",
+    "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/configs_base64.txt",
+    "max_nodes": 400
+  },
+  {
+    "name": "qode-curated",
+    "repo": "q31r/Qode-free-v2ray-proxy",
+    "url": "https://raw.githubusercontent.com/q31r/Qode-free-v2ray-proxy/main/nodes_curated_Base64.txt",
+    "max_nodes": 400
+  },
+  {
+    "name": "chenzihan-v2ray",
+    "repo": "chenzhihan1751-cyber/node-sub-zixf",
+    "url": "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/v2ray.txt",
+    "max_nodes": 400
+  },
+  {
+    "name": "chenzihan-b64",
+    "repo": "chenzhihan1751-cyber/node-sub-zixf",
+    "url": "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/base64.txt",
+    "max_nodes": 400
+  },
+  {
+    "name": "brown-short",
+    "repo": "Brown8600/free-vpn-sub-bilingual",
+    "url": "https://raw.githubusercontent.com/Brown8600/free-vpn-sub-bilingual/main/configs/all.short.txt",
+    "max_nodes": 450
+  }
 ]
