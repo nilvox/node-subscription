@@ -85,7 +85,7 @@ from country import assign_display_names  # noqa: E402
 from archive import (  # noqa: E402
     RETENTION_DAYS,
     archive_day_dir,
-    migrate_legacy_day,
+    migrate_all_legacy_days,
     new_staging_dir,
     pack_snapshot,
     prune_archive,
@@ -536,8 +536,8 @@ def main() -> int:
 
             if archive_dir is not None:
                 archive_dir.mkdir(parents=True, exist_ok=True)
-                migrated = migrate_legacy_day(archive_dir)
                 removed_days = prune_archive()
+                migrated = migrate_all_legacy_days()
                 run_at = dt.datetime.now(dt.timezone(dt.timedelta(hours=8)))
                 archive_index = {
                     "date": f"{archive_dir.parent.name}-{archive_dir.name}",

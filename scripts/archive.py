@@ -173,6 +173,21 @@ def migrate_legacy_day(day_dir: Path) -> list[str]:
     return created
 
 
+def migrate_all_legacy_days() -> list[str]:
+    """Convert legacy *.tar.gz snapshots in every retained day folder to plain .txt."""
+    created: list[str] = []
+    if not RAW_DIR.exists():
+        return created
+    for month_dir in sorted(RAW_DIR.iterdir()):
+        if not month_dir.is_dir() or not re.fullmatch(r"\d{4}-\d{2}", month_dir.name):
+            continue
+        for day_dir in sorted(month_dir.iterdir()):
+            if not day_dir.is_dir() or not re.fullmatch(r"\d{2}", day_dir.name):
+                continue
+            created.extend(migrate_legacy_day(day_dir))
+    return created
+
+
 def prune_archive(today: dt.date | None = None) -> list[str]:
     """Remove day folders older than RETENTION_DAYS (three days)."""
     today = today or local_today()
