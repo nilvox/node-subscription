@@ -1,19 +1,22 @@
 {
-  "updated_at": "2026-12-26T12:40:38Z",
-  "updated_local": "2026-12-26 20:40:38 +08:00",
+  "updated_at": "2026-12-26T13:36:36Z",
+  "updated_local": "2026-12-26 21:36:36 +08:00",
   "sources": 137,
   "sources_ok": 137,
-  "candidates": 10811,
-  "duplicates_removed": 12586,
-  "duplicate_groups": 3875,
+  "candidates": 10864,
+  "duplicates_removed": 12544,
+  "duplicate_groups": 3831,
+  "pool_file": "all.yaml",
   "sample_size": 150,
-  "validated": 66,
-  "published": 66,
-  "v2ray_uris": 66,
+  "sample_seed": "20261226133624:150",
+  "validated": 75,
+  "published": 75,
+  "v2ray_uris": 75,
   "protocols": {
-    "ss": 19,
-    "vless": 23,
-    "vmess": 24
+    "hysteria2": 3,
+    "ss": 26,
+    "vless": 27,
+    "vmess": 19
   },
   "source_status": [
     {
@@ -171,7 +174,7 @@
     },
     {
       "name": "aviamastersgh-vpn-free-russia",
-      "parsed": 8529,
+      "parsed": 8401,
       "error": "",
       "kind": "github",
       "repo": "aviamastersgh/vpn-free-russia",
@@ -261,7 +264,7 @@
     },
     {
       "name": "chenzihan-b64",
-      "parsed": 1474,
+      "parsed": 1456,
       "error": "",
       "kind": "github",
       "repo": "chenzhihan1751-cyber/node-sub-zixf",
@@ -270,7 +273,7 @@
     },
     {
       "name": "chenzihan-v2ray",
-      "parsed": 1474,
+      "parsed": 1456,
       "error": "",
       "kind": "github",
       "repo": "chenzhihan1751-cyber/node-sub-zixf",
@@ -378,7 +381,7 @@
     },
     {
       "name": "ermao-net-clash",
-      "parsed": 311,
+      "parsed": 340,
       "error": "",
       "kind": "website",
       "repo": "",
@@ -387,7 +390,7 @@
     },
     {
       "name": "ermao-net-v2ray",
-      "parsed": 362,
+      "parsed": 416,
       "error": "",
       "kind": "website",
       "repo": "",
@@ -423,7 +426,7 @@
     },
     {
       "name": "farshid78-free-v2ray-configs",
-      "parsed": 4477,
+      "parsed": 4498,
       "error": "",
       "kind": "github",
       "repo": "farshid78/Free-v2ray-Configs",
@@ -441,7 +444,7 @@
     },
     {
       "name": "freeharbor-b64",
-      "parsed": 33,
+      "parsed": 39,
       "error": "",
       "kind": "github",
       "repo": "Leechuihui/FreeHarbor",
@@ -450,7 +453,7 @@
     },
     {
       "name": "freeharbor-clash",
-      "parsed": 33,
+      "parsed": 39,
       "error": "",
       "kind": "github",
       "repo": "Leechuihui/FreeHarbor",
@@ -522,7 +525,7 @@
     },
     {
       "name": "hamedmoradi70701-dotcom-free-v2ray-configs",
-      "parsed": 12143,
+      "parsed": 11818,
       "error": "",
       "kind": "github",
       "repo": "hamedmoradi70701-dotcom/Free-v2ray-Configs",
@@ -531,7 +534,7 @@
     },
     {
       "name": "hbc1997-nodefusion",
-      "parsed": 36,
+      "parsed": 38,
       "error": "",
       "kind": "github",
       "repo": "hbc1997/nodefusion",
@@ -711,7 +714,7 @@
     },
     {
       "name": "liuweicool77-maker-free-node-hub",
-      "parsed": 400,
+      "parsed": 405,
       "error": "",
       "kind": "github",
       "repo": "liuweicool77-maker/free-node-hub",
@@ -783,7 +786,7 @@
     },
     {
       "name": "metafetch-b64",
-      "parsed": 246,
+      "parsed": 247,
       "error": "",
       "kind": "github",
       "repo": "lanzm/MetaFetch",
@@ -792,7 +795,7 @@
     },
     {
       "name": "metafetch-clash",
-      "parsed": 251,
+      "parsed": 252,
       "error": "",
       "kind": "github",
       "repo": "lanzm/MetaFetch",
@@ -828,7 +831,7 @@
     },
     {
       "name": "mirrorrepomagic-free-v2ray-public-list",
-      "parsed": 13580,
+      "parsed": 13558,
       "error": "",
       "kind": "github",
       "repo": "mirrorrepomagic/free-v2ray-public-list",
@@ -837,7 +840,7 @@
     },
     {
       "name": "mohammadbahemmat-v2ray-collector",
-      "parsed": 723,
+      "parsed": 965,
       "error": "",
       "kind": "github",
       "repo": "MohammadBahemmat/V2ray-Collector",
@@ -855,7 +858,7 @@
     },
     {
       "name": "mustafabaqer-vestranet-nodes",
-      "parsed": 1108,
+      "parsed": 1127,
       "error": "",
       "kind": "github",
       "repo": "MustafaBaqer/VestraNet-Nodes",
@@ -954,7 +957,7 @@
     },
     {
       "name": "proxyrift-all",
-      "parsed": 1899,
+      "parsed": 1953,
       "error": "",
       "kind": "github",
       "repo": "rekt0ro/ProxyRift",
@@ -972,7 +975,7 @@
     },
     {
       "name": "radikal-all-b64",
-      "parsed": 7541,
+      "parsed": 7561,
       "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
@@ -981,7 +984,7 @@
     },
     {
       "name": "radikal-all-clash",
-      "parsed": 7625,
+      "parsed": 7645,
       "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
@@ -990,7 +993,7 @@
     },
     {
       "name": "radikal-verified-b64",
-      "parsed": 3617,
+      "parsed": 3593,
       "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
@@ -999,7 +1002,7 @@
     },
     {
       "name": "radikal-verified-clash",
-      "parsed": 3619,
+      "parsed": 3595,
       "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
@@ -1044,7 +1047,7 @@
     },
     {
       "name": "share-daily-node",
-      "parsed": 56,
+      "parsed": 54,
       "error": "",
       "kind": "github",
       "repo": "share-daily/node",
@@ -1116,7 +1119,7 @@
     },
     {
       "name": "uiran23-free-vpn-subscriptions",
-      "parsed": 116,
+      "parsed": 133,
       "error": "",
       "kind": "github",
       "repo": "UIRAN23/free-vpn-subscriptions",
@@ -1179,7 +1182,7 @@
     },
     {
       "name": "wangzihaonick-free-europe-nodes",
-      "parsed": 76,
+      "parsed": 64,
       "error": "",
       "kind": "github",
       "repo": "wangzihaonick/free-europe-nodes",
@@ -1188,7 +1191,7 @@
     },
     {
       "name": "wlget-v2ray-configs-64",
-      "parsed": 8,
+      "parsed": 1,
       "error": "",
       "kind": "github",
       "repo": "WLget/V2Ray_configs_64",
@@ -1215,7 +1218,7 @@
     },
     {
       "name": "yy1588133-proxy-pool",
-      "parsed": 533,
+      "parsed": 534,
       "error": "",
       "kind": "github",
       "repo": "yy1588133/proxy-pool",
@@ -1224,7 +1227,7 @@
     },
     {
       "name": "z-ikko-zikko-vpn-configs",
-      "parsed": 299,
+      "parsed": 300,
       "error": "",
       "kind": "github",
       "repo": "Z-ikko/ZikkO-Vpn-configs",
@@ -1233,7 +1236,7 @@
     },
     {
       "name": "zhuhaiuk-clash",
-      "parsed": 4,
+      "parsed": 3,
       "error": "",
       "kind": "github",
       "repo": "zhuhaiuk/free-nodes",
@@ -1242,7 +1245,7 @@
     },
     {
       "name": "zhuhaiuk-extra",
-      "parsed": 2,
+      "parsed": 1,
       "error": "",
       "kind": "github",
       "repo": "zhuhaiuk/free-nodes",
@@ -1250,5 +1253,9 @@
       "url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/extra_clash_config.yaml"
     }
   ],
-  "note": "Duplicate configs were removed globally. A random sample of the unique pool was tested per run; every published node passed a real HTTPS request through mihomo."
+  "pool_stats": {
+    "updated_at": "",
+    "updated_local": ""
+  },
+  "note": "Complete deduplicated pool saved in dist/all.yaml before validation. Only a small random sample is tested from the device network with mihomo; every published node passed a real HTTPS request before being renamed."
 }

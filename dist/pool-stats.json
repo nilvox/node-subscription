@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-26T13:12:58Z",
-  "updated_local": "2026-12-26 21:12:58 +08:00",
+  "updated_at": "2026-12-26T13:36:24Z",
+  "updated_local": "2026-12-26 21:36:24 +08:00",
   "sources": 137,
   "sources_ok": 137,
-  "candidates": 10854,
-  "duplicates_removed": 12529,
-  "duplicate_groups": 3871,
+  "candidates": 10864,
+  "duplicates_removed": 12544,
+  "duplicate_groups": 3831,
   "pool_file": "all.yaml",
   "pool_note": "Complete deduplicated candidate pool saved before sampling/validation; not a tested subscription.",
   "source_status": [
@@ -254,7 +254,7 @@
     },
     {
       "name": "chenzihan-b64",
-      "parsed": 1474,
+      "parsed": 1456,
       "error": "",
       "kind": "github",
       "repo": "chenzhihan1751-cyber/node-sub-zixf",
@@ -263,7 +263,7 @@
     },
     {
       "name": "chenzihan-v2ray",
-      "parsed": 1474,
+      "parsed": 1456,
       "error": "",
       "kind": "github",
       "repo": "chenzhihan1751-cyber/node-sub-zixf",
@@ -434,7 +434,7 @@
     },
     {
       "name": "freeharbor-b64",
-      "parsed": 33,
+      "parsed": 39,
       "error": "",
       "kind": "github",
       "repo": "Leechuihui/FreeHarbor",
@@ -443,7 +443,7 @@
     },
     {
       "name": "freeharbor-clash",
-      "parsed": 33,
+      "parsed": 39,
       "error": "",
       "kind": "github",
       "repo": "Leechuihui/FreeHarbor",
@@ -515,7 +515,7 @@
     },
     {
       "name": "hamedmoradi70701-dotcom-free-v2ray-configs",
-      "parsed": 12178,
+      "parsed": 11818,
       "error": "",
       "kind": "github",
       "repo": "hamedmoradi70701-dotcom/Free-v2ray-Configs",
@@ -821,7 +821,7 @@
     },
     {
       "name": "mirrorrepomagic-free-v2ray-public-list",
-      "parsed": 13538,
+      "parsed": 13558,
       "error": "",
       "kind": "github",
       "repo": "mirrorrepomagic/free-v2ray-public-list",
@@ -830,7 +830,7 @@
     },
     {
       "name": "mohammadbahemmat-v2ray-collector",
-      "parsed": 700,
+      "parsed": 965,
       "error": "",
       "kind": "github",
       "repo": "MohammadBahemmat/V2ray-Collector",
@@ -848,7 +848,7 @@
     },
     {
       "name": "mustafabaqer-vestranet-nodes",
-      "parsed": 1118,
+      "parsed": 1127,
       "error": "",
       "kind": "github",
       "repo": "MustafaBaqer/VestraNet-Nodes",
@@ -965,7 +965,7 @@
     },
     {
       "name": "radikal-all-b64",
-      "parsed": 7543,
+      "parsed": 7561,
       "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
@@ -974,7 +974,7 @@
     },
     {
       "name": "radikal-all-clash",
-      "parsed": 7627,
+      "parsed": 7645,
       "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
@@ -983,7 +983,7 @@
     },
     {
       "name": "radikal-verified-b64",
-      "parsed": 3579,
+      "parsed": 3593,
       "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
@@ -992,7 +992,7 @@
     },
     {
       "name": "radikal-verified-clash",
-      "parsed": 3582,
+      "parsed": 3595,
       "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
@@ -1172,7 +1172,7 @@
     },
     {
       "name": "wangzihaonick-free-europe-nodes",
-      "parsed": 50,
+      "parsed": 64,
       "error": "",
       "kind": "github",
       "repo": "wangzihaonick/free-europe-nodes",
@@ -1208,7 +1208,7 @@
     },
     {
       "name": "yy1588133-proxy-pool",
-      "parsed": 533,
+      "parsed": 534,
       "error": "",
       "kind": "github",
       "repo": "yy1588133/proxy-pool",
