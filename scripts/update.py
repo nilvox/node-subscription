@@ -359,6 +359,7 @@ def main() -> int:
     stats: list[dict[str, Any]] = []
     nodes: list[dict[str, Any]] = []
     pool_meta: dict[str, Any] = {}
+    archive_summary: dict[str, Any] = {}
     if validate_pool:
         pool_path = DIST / "all.yaml"
         if not pool_path.exists():
@@ -377,8 +378,12 @@ def main() -> int:
     else:
         log(f"loading {len(sources)} sources...")
         archive_dir = archive_day_dir() if not dry else None
+        archive_write = bool(archive_dir is not None and not (archive_dir / "_index.json").exists())
         with concurrent.futures.ThreadPoolExecutor(max_workers=FETCH_CONCURRENCY) as pool:
-            futures = [pool.submit(process_source, source, archive_dir) for source in sources]
+            futures = [
+                pool.submit(process_source, source, archive_dir if archive_write else None)
+                for source in sources
+            ]
             for future in concurrent.futures.as_completed(futures):
                 stat = future.result()
                 label = stat.get("name")
@@ -392,31 +397,55 @@ def main() -> int:
         if archive_dir is not None:
             archive_dir.mkdir(parents=True, exist_ok=True)
             removed_days = prune_archive()
-            archive_index = {
-                "date": f"{archive_dir.parent.name}-{archive_dir.name}",
-                "timezone": "UTC+8",
-                "retention_days": RETENTION_DAYS,
-                "removed_old_dirs": removed_days,
-                "sources": [
-                    {
-                        "name": s.get("name"),
-                        "url": s.get("url", ""),
-                        "raw_file": s.get("raw_file", ""),
-                        "raw_bytes": s.get("raw_bytes", 0),
-                        "parsed": s.get("parsed", 0),
-                        "error": s.get("error", ""),
-                    }
-                    for s in sorted(stats, key=lambda x: str(x.get("name")))
-                ],
-            }
-            (archive_dir / "_index.json").write_text(
-                json.dumps(archive_index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-            )
-            log(
-                f"raw archive saved: {sum(1 for s in stats if s.get('raw_file'))} files, "
-                f"{sum(int(s.get('raw_bytes') or 0) for s in stats)} bytes -> {archive_dir.relative_to(ROOT)}"
-                + (f"; pruned {len(removed_days)} old day dirs" if removed_days else "")
-            )
+            if archive_write:
+                archive_index = {
+                    "date": f"{archive_dir.parent.name}-{archive_dir.name}",
+                    "timezone": "UTC+8",
+                    "retention_days": RETENTION_DAYS,
+                    "removed_old_dirs": removed_days,
+                    "sources": [
+                        {
+                            "name": s.get("name"),
+                            "url": s.get("url", ""),
+                            "raw_file": s.get("raw_file", ""),
+                            "raw_bytes": s.get("raw_bytes", 0),
+                            "parsed": s.get("parsed", 0),
+                            "error": s.get("error", ""),
+                        }
+                        for s in sorted(stats, key=lambda x: str(x.get("name")))
+                    ],
+                }
+                (archive_dir / "_index.json").write_text(
+                    json.dumps(archive_index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+                )
+                archive_summary = {
+                    "day_dir": str(archive_dir.relative_to(ROOT)),
+                    "retention_days": RETENTION_DAYS,
+                    "files": sum(1 for s in stats if s.get("raw_file")),
+                    "bytes": sum(int(s.get("raw_bytes") or 0) for s in stats),
+                }
+                log(
+                    f"raw archive saved: {archive_summary['files']} files, "
+                    f"{archive_summary['bytes']} bytes -> {archive_dir.relative_to(ROOT)}"
+                    + (f"; pruned {len(removed_days)} old day dirs" if removed_days else "")
+                )
+            else:
+                try:
+                    existing_index = json.loads((archive_dir / "_index.json").read_text(encoding="utf-8"))
+                    existing_sources = existing_index.get("sources") or []
+                except Exception:
+                    existing_sources = []
+                archive_summary = {
+                    "day_dir": str(archive_dir.relative_to(ROOT)),
+                    "retention_days": RETENTION_DAYS,
+                    "files": sum(1 for x in existing_sources if x.get("raw_file")),
+                    "bytes": sum(int(x.get("raw_bytes") or 0) for x in existing_sources),
+                }
+                log(
+                    f"raw archive for today already exists; skipped rewriting "
+                    f"({archive_dir.relative_to(ROOT)})"
+                    + (f"; pruned {len(removed_days)} old day dirs" if removed_days else "")
+                )
 
         if dry:
             log(f"parsed total {len(nodes)}; sample: {proxy_summary(nodes)}")
@@ -464,12 +493,7 @@ def main() -> int:
             "pool_file": "all.yaml",
             "pool_note": "Complete deduplicated candidate pool saved before sampling/validation; not a tested subscription.",
             "source_status": sorted(stats, key=lambda s: str(s.get("name"))),
-            "raw_archive": {
-                "day_dir": str(archive_dir.relative_to(ROOT)) if archive_dir is not None else "",
-                "retention_days": RETENTION_DAYS,
-                "files": sum(1 for s in stats if s.get("raw_file")),
-                "bytes": sum(int(s.get("raw_bytes") or 0) for s in stats),
-            },
+            "raw_archive": archive_summary,
         }
         (DIST / "pool-stats.json").write_text(
             json.dumps(pool_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -623,16 +647,7 @@ def main() -> int:
             "updated_at": pool_meta.get("updated_at", ""),
             "updated_local": pool_meta.get("updated_local", ""),
         },
-        "raw_archive": (
-            pool_meta.get("raw_archive")
-            if validate_pool
-            else {
-                "day_dir": str(archive_dir.relative_to(ROOT)) if archive_dir is not None else "",
-                "retention_days": RETENTION_DAYS,
-                "files": sum(1 for s in stats if s.get("raw_file")),
-                "bytes": sum(int(s.get("raw_bytes") or 0) for s in stats),
-            }
-        ),
+        "raw_archive": pool_meta.get("raw_archive") if validate_pool else archive_summary,
         "note": (
             "Raw source responses are archived daily under raw/YYYY-MM/DD before parsing/dedupe/test "
             "and kept for 60 days. The complete deduplicated pool is saved in dist/all.yaml before "
