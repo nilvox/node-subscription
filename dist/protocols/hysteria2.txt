@@ -1,8 +1,5 @@
-hy2://b652305a-0c63-4527-8cb3-0ea582076124@51.81.87.73:2443?sni=rs6.freeguard.org#%40yudievilla%20%F0%9F%87%BA%F0%9F%87%B3%20UN-15
-hysteria2://capadm0121188a%3A7GwCxrA3X6hhmf5ivbcHqNUl@66.70.179.198:8445?sni=vpn.local&insecure=1&obfs=salamander&obfs-password=KCxd7iT2uwrrWvLM#%40yudievilla%20%F0%9F%87%A8%F0%9F%87%A6%20CA-01
-hysteria2://d4ca9415f0eac7897472e1e5b86d2e96@promo.betust.net:443?sni=promo.betust.net&insecure=1#%40yudievilla%20%F0%9F%87%B3%F0%9F%87%B1%20NL-01
-hysteria2://capadma26f24cf%3A3ZtQ1zDfeljXsFWQUWI0y5Bi@51.77.217.70:8446?sni=vpn.local&insecure=1&obfs=salamander&obfs-password=f60kKHxrdcf8Ic4W#%40yudievilla%20%F0%9F%87%AB%F0%9F%87%B7%20FR-01
-hysteria2://capadm912be8e6%3AoOFamDlufuLeHFOMNHg5qoj1@212.227.235.66:8447?sni=vpn.local&insecure=1&obfs=salamander&obfs-password=DPFFQi18XEIWDuvG#%40yudievilla%20%F0%9F%87%AA%F0%9F%87%B8%20ES-01
-hysteria2://b42d90fa667942aebc734d60@159.13.55.48:20000?sni=hy2-au2.whuiy.xyz&insecure=1&obfs=salamander&obfs-password=b42d90fa667942aebc734d60#%40yudievilla%20%F0%9F%87%A6%F0%9F%87%BA%20AU-01
-hysteria2://capadmf1d2526a%3AkLv257VD0xaNnv8Zni55g7dC@194.61.31.126:8446?sni=vpn.local&insecure=1&obfs=salamander&obfs-password=4Aq0dfygV4UbmCmN#%40yudievilla%20%F0%9F%87%AE%F0%9F%87%B3%20IN-01
-hysteria2://b652305a-0c63-4527-8cb3-0ea582076124@103.97.91.17:2443?sni=la.freeguard.org&insecure=1#%40yudievilla%20%F0%9F%87%B3%F0%9F%87%AC%20NG-01
+hysteria2://kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU@172.233.38.91:47751?insecure=1&sni=api.push.apple.com&obfs=salamander&obfs-password=wyoOcudctAvHXATWFq6_2dNYgOD3htWY#%40yudievilla%20%F0%9F%87%B3%F0%9F%87%B1%20NL-01
+hysteria2://b42d90fa667942aebc734d60@159.13.55.48:20000?sni=hy2-au2.whuiy.xyz&path=%2f&obfs=salamander&obfs-password=b42d90fa667942aebc734d60#%40yudievilla%20%F0%9F%87%A6%F0%9F%87%BA%20AU-01
+hysteria2://capadmf1d2526a%3AkLv257VD0xaNnv8Zni55g7dC@194.61.31.126:8445?sni=vpn.local&insecure=1&obfs=salamander&obfs-password=4Aq0dfygV4UbmCmN#%40yudievilla%20%F0%9F%87%AE%F0%9F%87%B3%20IN-01
+hysteria2://f87376e17da040ed04c9665ce8972930@138.2.73.238:50160?insecure=1&sni=138.2.73.238#%40yudievilla%20%F0%9F%87%B8%F0%9F%87%AC%20SG-02
+hysteria2://4e6e5846-ba8a-4282-8ba4-83f7512ea07a@31.56.184.37:37447?sni=sin.wolfrzb.com#%40yudievilla%20%F0%9F%87%BA%F0%9F%87%B3%20UN-61

@@ -1,39 +1,39 @@
 {
-  "updated_at": "2026-12-26T18:05:20Z",
-  "updated_local": "2026-12-27 02:05:20 +08:00",
+  "updated_at": "2026-12-26T18:13:33Z",
+  "updated_local": "2026-12-27 02:13:33 +08:00",
   "sources": 143,
   "sources_ok": 143,
   "sources_checked": 143,
   "sources_removed": 0,
-  "candidates": 10889,
-  "duplicates_removed": 13515,
-  "duplicate_groups": 4009,
+  "candidates": 10883,
+  "duplicates_removed": 13713,
+  "duplicate_groups": 4006,
   "pool_file": "all.yaml",
   "sample_size": 500,
-  "sample_seed": "20261226175959:500",
-  "validated": 209,
-  "published": 209,
-  "v2ray_uris": 201,
-  "all_uris": 209,
+  "sample_seed": "20261226180926:500",
+  "validated": 213,
+  "published": 212,
+  "v2ray_uris": 207,
+  "all_uris": 212,
   "clients_file": "clients.json",
   "client_counts": {
-    "clash-meta": 209,
-    "v2ray": 201,
-    "sing-box": 207,
-    "all-uri": 209
+    "clash-meta": 212,
+    "v2ray": 207,
+    "sing-box": 211,
+    "all-uri": 212
   },
   "protocol_files": {
     "ss": {
       "file": "protocols/shadowsocks.txt",
-      "count": 65
+      "count": 71
     },
     "vmess": {
       "file": "protocols/vmess.txt",
-      "count": 68
+      "count": 55
     },
     "vless": {
       "file": "protocols/vless.txt",
-      "count": 68
+      "count": 81
     },
     "trojan": {
       "file": "protocols/trojan.txt",
@@ -41,7 +41,7 @@
     },
     "hysteria2": {
       "file": "protocols/hysteria2.txt",
-      "count": 8
+      "count": 5
     },
     "tuic": {
       "file": "protocols/tuic.txt",
@@ -52,18 +52,18 @@
       "count": 0
     }
   },
-  "singbox_nodes": 207,
-  "singbox_skipped": 2,
+  "singbox_nodes": 211,
+  "singbox_skipped": 1,
   "singbox_files": {
     "config": "sing-box.json",
     "subscription": "sing-box-subscription.json",
     "nodes": "sing-box-nodes.json"
   },
   "protocols": {
-    "hysteria2": 8,
-    "ss": 65,
-    "vless": 68,
-    "vmess": 68
+    "hysteria2": 5,
+    "ss": 71,
+    "vless": 81,
+    "vmess": 55
   },
   "source_status": [
     {
@@ -804,15 +804,15 @@
     },
     {
       "name": "freeclashnode-site-clash",
-      "parsed": 0,
+      "parsed": 322,
       "error": "",
       "kind": "website_daily",
       "repo": "",
       "site": "https://www.freeclashnode.com/free-node/",
       "url": "https://node.freeclashnode.com/uploads/2026/12/0-20261227.yaml",
-      "content_sha256": "b04811aa65547400411f5c831ad963aaedd38428922d25b82038aaf31dfcf4df",
+      "content_sha256": "12670002660eaa92b3c7116d3239dad4b94f7764c0b424f76e2ea78551586bb9",
       "raw_file": "freeclashnode-site-clash.txt",
-      "raw_bytes": 3017,
+      "raw_bytes": 222930,
       "health": {
         "status": "active",
         "reasons": []
@@ -1028,15 +1028,15 @@
     },
     {
       "name": "hamedmoradi70701-dotcom-free-v2ray-configs",
-      "parsed": 12500,
+      "parsed": 12284,
       "error": "",
       "kind": "github",
       "repo": "hamedmoradi70701-dotcom/Free-v2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/hamedmoradi70701-dotcom/Free-v2ray-Configs/main/heavy/clash.yaml",
-      "content_sha256": "1982ec6b2422ea704f59a67e56fb9a5cf7e2d67f54da90d7559953f1f1a637e0",
+      "content_sha256": "4d1a8abede73e0be0b7dc644c0cf8630665f1320fc3894a6d05cc5017cd34755",
       "raw_file": "hamedmoradi70701-dotcom-free-v2ray-configs.txt",
-      "raw_bytes": 4942880,
+      "raw_bytes": 4838207,
       "health": {
         "status": "active",
         "reasons": []
@@ -1316,15 +1316,15 @@
     },
     {
       "name": "lfbibi-lfbibi-dl",
-      "parsed": 284,
+      "parsed": 298,
       "error": "",
       "kind": "github",
       "repo": "lfbibi/LFBIBI-DL",
       "site": "",
       "url": "https://raw.githubusercontent.com/lfbibi/LFBIBI-DL/main/sub",
-      "content_sha256": "47309dc2eb0f8fb167eaecc4c9f05b54da5e655e59c5a9badc0e82048baca9c6",
+      "content_sha256": "7b30b2cff9d08a316b61f28a0cfaaf08c43b68777e0be362273699658f8ef6a9",
       "raw_file": "lfbibi-lfbibi-dl.txt",
-      "raw_bytes": 96201,
+      "raw_bytes": 98521,
       "health": {
         "status": "active",
         "reasons": []
@@ -1492,15 +1492,15 @@
     },
     {
       "name": "metafetch-b64",
-      "parsed": 432,
+      "parsed": 403,
       "error": "",
       "kind": "github",
       "repo": "lanzm/MetaFetch",
       "site": "",
       "url": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.b64",
-      "content_sha256": "84dda435fbe80d9118eb57715142a2ce6bc70886452b73bdfbcd72a1f2ff73aa",
+      "content_sha256": "0f19c4b1ee3db55e89a630253a4899212859604b03f94d340a57f6f70c12c87f",
       "raw_file": "metafetch-b64.txt",
-      "raw_bytes": 120808,
+      "raw_bytes": 110888,
       "health": {
         "status": "active",
         "reasons": []
@@ -1508,15 +1508,15 @@
     },
     {
       "name": "metafetch-clash",
-      "parsed": 437,
+      "parsed": 408,
       "error": "",
       "kind": "github",
       "repo": "lanzm/MetaFetch",
       "site": "",
       "url": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.meta.yml",
-      "content_sha256": "07f873dc27a76b13877a36ea7566230315fdf4787b7ddc4962c7f606b8a5de00",
+      "content_sha256": "dcc7e80969c8b57f3169a5eaa99b70985fbd4a0ebb4c0c7e0d4cc2f015313264",
       "raw_file": "metafetch-clash.txt",
-      "raw_bytes": 144804,
+      "raw_bytes": 140189,
       "health": {
         "status": "active",
         "reasons": []
@@ -2363,11 +2363,11 @@
     "day_dir": "raw/2026-12/27",
     "retention_days": 3,
     "format": "txt",
-    "snapshots_today": 2,
-    "last_snapshot": "raw/2026-12/27/015955.txt",
+    "snapshots_today": 3,
+    "last_snapshot": "raw/2026-12/27/020922.txt",
     "snapshot_parts": 1,
     "files": 143,
-    "bytes": 101781489
+    "bytes": 101884514
   },
   "note": "Raw source responses are archived hourly as plain text in raw/YYYY-MM/DD/HHMMSS.txt before parsing/dedupe/test and kept for 3 days. The complete deduplicated pool is saved in dist/all.yaml before validation. A small random sample is tested in GitHub Actions with mihomo; every published node passed a real HTTPS request before being renamed."
 }
