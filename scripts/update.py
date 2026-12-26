@@ -65,7 +65,15 @@ from nodes import (  # noqa: E402
 )
 from dedupe import dedupe_nodes  # noqa: E402
 from country import assign_display_names  # noqa: E402
-from archive import RETENTION_DAYS, archive_day_dir, prune_archive, save_raw  # noqa: E402
+from archive import (  # noqa: E402
+    RETENTION_DAYS,
+    archive_day_dir,
+    migrate_legacy_day,
+    new_staging_dir,
+    pack_snapshot,
+    prune_archive,
+    save_raw,
+)
 
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 USER_AGENT = (
@@ -164,7 +172,7 @@ def process_source(source: dict[str, Any], archive_dir: Path | None = None) -> d
         if archive_dir is not None:
             try:
                 raw_path, raw_bytes = save_raw(archive_dir, name, text, url)
-                stat["raw_file"] = str(raw_path.relative_to(ROOT))
+                stat["raw_file"] = raw_path.name
                 stat["raw_bytes"] = raw_bytes
             except Exception as archive_exc:  # noqa: BLE001
                 stat["archive_error"] = str(archive_exc)[:160]
@@ -378,31 +386,30 @@ def main() -> int:
     else:
         log(f"loading {len(sources)} sources...")
         archive_dir = archive_day_dir() if not dry else None
-        archive_write = bool(archive_dir is not None and not (archive_dir / "_index.json").exists())
-        with concurrent.futures.ThreadPoolExecutor(max_workers=FETCH_CONCURRENCY) as pool:
-            futures = [
-                pool.submit(process_source, source, archive_dir if archive_write else None)
-                for source in sources
-            ]
-            for future in concurrent.futures.as_completed(futures):
-                stat = future.result()
-                label = stat.get("name")
-                if stat.get("error"):
-                    log(f"  [ERR] {label}: {stat['error']}")
-                else:
-                    log(f"  [OK]  {label}: parsed {stat['parsed']} -> {stat['nodes'] and len(stat['nodes']) or 0} kept")
-                stats.append({k: v for k, v in stat.items() if k != "nodes"})
-                nodes.extend(stat.get("nodes") or [])
+        staging_dir = new_staging_dir() if archive_dir is not None else None
+        try:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=FETCH_CONCURRENCY) as pool:
+                futures = [pool.submit(process_source, source, staging_dir) for source in sources]
+                for future in concurrent.futures.as_completed(futures):
+                    stat = future.result()
+                    label = stat.get("name")
+                    if stat.get("error"):
+                        log(f"  [ERR] {label}: {stat['error']}")
+                    else:
+                        log(f"  [OK]  {label}: parsed {stat['parsed']} -> {stat['nodes'] and len(stat['nodes']) or 0} kept")
+                    stats.append({k: v for k, v in stat.items() if k != "nodes"})
+                    nodes.extend(stat.get("nodes") or [])
 
-        if archive_dir is not None:
-            archive_dir.mkdir(parents=True, exist_ok=True)
-            removed_days = prune_archive()
-            if archive_write:
+            if archive_dir is not None:
+                archive_dir.mkdir(parents=True, exist_ok=True)
+                migrated = migrate_legacy_day(archive_dir)
+                removed_days = prune_archive()
+                run_at = dt.datetime.now(dt.timezone(dt.timedelta(hours=8)))
                 archive_index = {
                     "date": f"{archive_dir.parent.name}-{archive_dir.name}",
+                    "run_at": run_at.isoformat(timespec="seconds"),
                     "timezone": "UTC+8",
                     "retention_days": RETENTION_DAYS,
-                    "removed_old_dirs": removed_days,
                     "sources": [
                         {
                             "name": s.get("name"),
@@ -415,37 +422,26 @@ def main() -> int:
                         for s in sorted(stats, key=lambda x: str(x.get("name")))
                     ],
                 }
-                (archive_dir / "_index.json").write_text(
-                    json.dumps(archive_index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-                )
+                snapshot_path = pack_snapshot(staging_dir, archive_dir, archive_index, when=run_at)
+                snapshots_today = len(list(archive_dir.glob("*.tar.gz")))
                 archive_summary = {
                     "day_dir": str(archive_dir.relative_to(ROOT)),
                     "retention_days": RETENTION_DAYS,
+                    "snapshots_today": snapshots_today,
+                    "last_snapshot": str(snapshot_path.relative_to(ROOT)),
                     "files": sum(1 for s in stats if s.get("raw_file")),
                     "bytes": sum(int(s.get("raw_bytes") or 0) for s in stats),
                 }
                 log(
-                    f"raw archive saved: {archive_summary['files']} files, "
-                    f"{archive_summary['bytes']} bytes -> {archive_dir.relative_to(ROOT)}"
+                    f"hourly raw snapshot saved: {archive_summary['files']} files, "
+                    f"{archive_summary['bytes']} bytes -> {snapshot_path.relative_to(ROOT)}"
+                    f" (today snapshots: {snapshots_today})"
+                    + (f"; migrated {len(migrated)} legacy snapshot(s)" if migrated else "")
                     + (f"; pruned {len(removed_days)} old day dirs" if removed_days else "")
                 )
-            else:
-                try:
-                    existing_index = json.loads((archive_dir / "_index.json").read_text(encoding="utf-8"))
-                    existing_sources = existing_index.get("sources") or []
-                except Exception:
-                    existing_sources = []
-                archive_summary = {
-                    "day_dir": str(archive_dir.relative_to(ROOT)),
-                    "retention_days": RETENTION_DAYS,
-                    "files": sum(1 for x in existing_sources if x.get("raw_file")),
-                    "bytes": sum(int(x.get("raw_bytes") or 0) for x in existing_sources),
-                }
-                log(
-                    f"raw archive for today already exists; skipped rewriting "
-                    f"({archive_dir.relative_to(ROOT)})"
-                    + (f"; pruned {len(removed_days)} old day dirs" if removed_days else "")
-                )
+        finally:
+            if staging_dir is not None and staging_dir.exists():
+                shutil.rmtree(staging_dir, ignore_errors=True)
 
         if dry:
             log(f"parsed total {len(nodes)}; sample: {proxy_summary(nodes)}")
@@ -649,7 +645,7 @@ def main() -> int:
         },
         "raw_archive": pool_meta.get("raw_archive") if validate_pool else archive_summary,
         "note": (
-            "Raw source responses are archived daily under raw/YYYY-MM/DD before parsing/dedupe/test "
+            "Raw source responses are archived hourly in raw/YYYY-MM/DD/HHMMSS.tar.gz before parsing/dedupe/test "
             "and kept for 60 days. The complete deduplicated pool is saved in dist/all.yaml before "
             "validation. A small random sample is tested in GitHub Actions with mihomo; every "
             "published node passed a real HTTPS request before being renamed."
@@ -675,7 +671,7 @@ def main() -> int:
 <h2>Clash 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/clash.yaml</textarea>
 <h2>V2Ray 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/v2ray.txt</textarea>
 <p>若 GitHub Pages 访问较慢，可使用 raw 链接：<code>https://raw.githubusercontent.com/nilvox/node-subscription/main/dist/clash.yaml</code> 与 <code>.../dist/v2ray.txt</code>。</p>
-<p>GitHub Actions 每 2 小时抓取全部数据源，原始响应按日期归档到 raw/YYYY-MM/DD，并保留最近 60 天；随后保存去重节点池、抽样验证、批量改名并更新订阅。</p>
+<p>GitHub Actions 每小时抓取全部数据源；每次运行的原始响应归档到 raw/YYYY-MM/DD/HHMMSS.tar.gz（内含全部原始源文件），保留最近 60 天；随后保存去重节点池、抽样验证、批量改名并更新订阅。</p>
 </body></html>
 """
     (DIST / "index.html").write_text(html, encoding="utf-8")
