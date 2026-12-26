@@ -1,23 +1,24 @@
 {
-  "updated_at": "2026-12-26T14:29:52Z",
-  "updated_local": "2026-12-26 22:29:52 +08:00",
+  "updated_at": "2026-12-26T14:40:03Z",
+  "updated_local": "2026-12-26 22:40:03 +08:00",
   "sources": 137,
-  "sources_ok": 115,
-  "candidates": 9497,
-  "duplicates_removed": 10703,
-  "duplicate_groups": 3386,
+  "sources_ok": 137,
+  "candidates": 10768,
+  "duplicates_removed": 12610,
+  "duplicate_groups": 3846,
   "pool_file": "all.yaml",
   "sample_size": 500,
-  "sample_seed": "20261226142620:500",
-  "validated": 251,
-  "published": 250,
-  "v2ray_uris": 250,
+  "sample_seed": "20261226143549:500",
+  "validated": 250,
+  "published": 249,
+  "v2ray_uris": 249,
   "protocols": {
-    "hysteria2": 7,
-    "ss": 79,
-    "trojan": 1,
-    "vless": 80,
-    "vmess": 83
+    "anytls": 1,
+    "hysteria2": 2,
+    "ss": 74,
+    "trojan": 2,
+    "vless": 82,
+    "vmess": 88
   },
   "source_status": [
     {
@@ -27,25 +28,31 @@
       "kind": "github",
       "repo": "A-BOT-GIT/my-clash-sub",
       "site": "",
-      "url": "https://raw.githubusercontent.com/A-BOT-GIT/my-clash-sub/main/dist/clash.yaml"
+      "url": "https://raw.githubusercontent.com/A-BOT-GIT/my-clash-sub/main/dist/clash.yaml",
+      "raw_file": "a-bot-git-my-clash-sub.yaml",
+      "raw_bytes": 16131
     },
     {
       "name": "abol-ghasem-v2ray-sub",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 112,
+      "error": "",
       "kind": "github",
       "repo": "Abol-Ghasem/v2ray-sub",
       "site": "",
-      "url": "https://raw.githubusercontent.com/Abol-Ghasem/v2ray-sub/main/all.txt"
+      "url": "https://raw.githubusercontent.com/Abol-Ghasem/v2ray-sub/main/all.txt",
+      "raw_file": "abol-ghasem-v2ray-sub.txt",
+      "raw_bytes": 31367
     },
     {
       "name": "aiboboxx-v2ray",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 56,
+      "error": "",
       "kind": "github",
       "repo": "aiboboxx/v2rayfree",
       "site": "",
-      "url": "https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/sub"
+      "url": "https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/sub",
+      "raw_file": "aiboboxx-v2ray.txt",
+      "raw_bytes": 18348
     },
     {
       "name": "alfred0505y-free-vpn-subscriptions",
@@ -54,7 +61,9 @@
       "kind": "github",
       "repo": "alfred0505y/free-vpn-subscriptions",
       "site": "",
-      "url": "https://raw.githubusercontent.com/alfred0505y/free-vpn-subscriptions/main/ALL.txt"
+      "url": "https://raw.githubusercontent.com/alfred0505y/free-vpn-subscriptions/main/ALL.txt",
+      "raw_file": "alfred0505y-free-vpn-subscriptions.txt",
+      "raw_bytes": 891880
     },
     {
       "name": "alirewa-v2ray-configs",
@@ -63,7 +72,9 @@
       "kind": "github",
       "repo": "Alirewa/V2ray-Configs",
       "site": "",
-      "url": "https://raw.githubusercontent.com/Alirewa/V2ray-Configs/main/sub2.txt"
+      "url": "https://raw.githubusercontent.com/Alirewa/V2ray-Configs/main/sub2.txt",
+      "raw_file": "alirewa-v2ray-configs.txt",
+      "raw_bytes": 28180
     },
     {
       "name": "amir-all-b64",
@@ -72,7 +83,9 @@
       "kind": "github",
       "repo": "AmirVoid12/Free-Configs",
       "site": "",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/configs_base64.txt"
+      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/configs_base64.txt",
+      "raw_file": "amir-all-b64.txt",
+      "raw_bytes": 282996
     },
     {
       "name": "amir-stable",
@@ -81,7 +94,9 @@
       "kind": "github",
       "repo": "AmirVoid12/Free-Configs",
       "site": "",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/stable.txt"
+      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/stable.txt",
+      "raw_file": "amir-stable.txt",
+      "raw_bytes": 203707
     },
     {
       "name": "anaer-clash",
@@ -90,7 +105,9 @@
       "kind": "github",
       "repo": "anaer/Sub",
       "site": "",
-      "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+      "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml",
+      "raw_file": "anaer-clash.yaml",
+      "raw_bytes": 673313
     },
     {
       "name": "anaer-proxies",
@@ -99,7 +116,9 @@
       "kind": "github",
       "repo": "anaer/Sub",
       "site": "",
-      "url": "https://raw.githubusercontent.com/anaer/Sub/main/proxies.yaml"
+      "url": "https://raw.githubusercontent.com/anaer/Sub/main/proxies.yaml",
+      "raw_file": "anaer-proxies.yaml",
+      "raw_bytes": 6710
     },
     {
       "name": "andrejewild-happ-v2rayng-configs",
@@ -108,7 +127,9 @@
       "kind": "github",
       "repo": "Andrejewild/happ-v2rayng-configs",
       "site": "",
-      "url": "https://raw.githubusercontent.com/Andrejewild/happ-v2rayng-configs/main/sub.txt"
+      "url": "https://raw.githubusercontent.com/Andrejewild/happ-v2rayng-configs/main/sub.txt",
+      "raw_file": "andrejewild-happ-v2rayng-configs.txt",
+      "raw_bytes": 7311
     },
     {
       "name": "andrejewild-hiddify-singbox-configs-ru",
@@ -117,7 +138,9 @@
       "kind": "github",
       "repo": "Andrejewild/hiddify-singbox-configs-ru",
       "site": "",
-      "url": "https://raw.githubusercontent.com/Andrejewild/hiddify-singbox-configs-ru/main/sub.txt"
+      "url": "https://raw.githubusercontent.com/Andrejewild/hiddify-singbox-configs-ru/main/sub.txt",
+      "raw_file": "andrejewild-hiddify-singbox-configs-ru.txt",
+      "raw_bytes": 7311
     },
     {
       "name": "arg9244-v2r-subs",
@@ -126,16 +149,20 @@
       "kind": "github",
       "repo": "arg9244/V2R-Subs",
       "site": "",
-      "url": "https://raw.githubusercontent.com/arg9244/V2R-Subs/master/mihomo/protocol/vmess.yaml"
+      "url": "https://raw.githubusercontent.com/arg9244/V2R-Subs/master/mihomo/protocol/vmess.yaml",
+      "raw_file": "arg9244-v2r-subs.yaml",
+      "raw_bytes": 2956956
     },
     {
       "name": "ariyanmlzm-github-v2ray-configs",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 79,
+      "error": "",
       "kind": "github",
       "repo": "AriyanMLZM/github-v2ray-configs",
       "site": "",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted/80/Sub4.txt"
+      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted/80/Sub4.txt",
+      "raw_file": "ariyanmlzm-github-v2ray-configs.txt",
+      "raw_bytes": 19718
     },
     {
       "name": "asgharkapk-sub-config-extractor",
@@ -144,7 +171,9 @@
       "kind": "github",
       "repo": "asgharkapk/Sub-Config-Extractor",
       "site": "",
-      "url": "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/main/output_configs/clash/mahsa-sub_3.yaml"
+      "url": "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/main/output_configs/clash/mahsa-sub_3.yaml",
+      "raw_file": "asgharkapk-sub-config-extractor.yaml",
+      "raw_bytes": 6476
     },
     {
       "name": "au1rxx-clash",
@@ -153,7 +182,9 @@
       "kind": "github",
       "repo": "Au1rxx/free-vpn-subscriptions",
       "site": "",
-      "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml"
+      "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml",
+      "raw_file": "au1rxx-clash.yaml",
+      "raw_bytes": 730258
     },
     {
       "name": "au1rxx-v2ray",
@@ -162,7 +193,9 @@
       "kind": "github",
       "repo": "Au1rxx/free-vpn-subscriptions",
       "site": "",
-      "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt"
+      "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt",
+      "raw_file": "au1rxx-v2ray.txt",
+      "raw_bytes": 636852
     },
     {
       "name": "auuuu4-clash-sub-auto",
@@ -171,7 +204,9 @@
       "kind": "github",
       "repo": "auuuu4/clash-sub-auto",
       "site": "",
-      "url": "https://raw.githubusercontent.com/auuuu4/clash-sub-auto/main/s/y37ocm2gmz4m018gwkfbrraeaijr/sub.yaml"
+      "url": "https://raw.githubusercontent.com/auuuu4/clash-sub-auto/main/s/y37ocm2gmz4m018gwkfbrraeaijr/sub.yaml",
+      "raw_file": "auuuu4-clash-sub-auto.yaml",
+      "raw_bytes": 82346
     },
     {
       "name": "aviamastersgh-vpn-free-russia",
@@ -180,7 +215,9 @@
       "kind": "github",
       "repo": "aviamastersgh/vpn-free-russia",
       "site": "",
-      "url": "https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt"
+      "url": "https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt",
+      "raw_file": "aviamastersgh-vpn-free-russia.txt",
+      "raw_bytes": 2198969
     },
     {
       "name": "awesome-vpn-awesome-vpn",
@@ -189,7 +226,9 @@
       "kind": "github",
       "repo": "awesome-vpn/awesome-vpn",
       "site": "",
-      "url": "https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/clash.yaml"
+      "url": "https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/clash.yaml",
+      "raw_file": "awesome-vpn-awesome-vpn.yaml",
+      "raw_bytes": 19217
     },
     {
       "name": "barabama-freenodes",
@@ -198,7 +237,9 @@
       "kind": "github",
       "repo": "Barabama/FreeNodes",
       "site": "",
-      "url": "https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/clashmeta.yaml"
+      "url": "https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/clashmeta.yaml",
+      "raw_file": "barabama-freenodes.yaml",
+      "raw_bytes": 951369
     },
     {
       "name": "berlinye555-vpn-node-crawler",
@@ -207,7 +248,9 @@
       "kind": "github",
       "repo": "Berlinye555/vpn-node-crawler",
       "site": "",
-      "url": "https://raw.githubusercontent.com/Berlinye555/vpn-node-crawler/main/output/clash.yaml"
+      "url": "https://raw.githubusercontent.com/Berlinye555/vpn-node-crawler/main/output/clash.yaml",
+      "raw_file": "berlinye555-vpn-node-crawler.yaml",
+      "raw_bytes": 229032
     },
     {
       "name": "brown-short",
@@ -216,7 +259,9 @@
       "kind": "github",
       "repo": "Brown8600/free-vpn-sub-bilingual",
       "site": "",
-      "url": "https://raw.githubusercontent.com/Brown8600/free-vpn-sub-bilingual/main/configs/all.short.txt"
+      "url": "https://raw.githubusercontent.com/Brown8600/free-vpn-sub-bilingual/main/configs/all.short.txt",
+      "raw_file": "brown-short.txt",
+      "raw_bytes": 472189
     },
     {
       "name": "bushilian-bushilian",
@@ -225,7 +270,9 @@
       "kind": "github",
       "repo": "bushilian/bushilian",
       "site": "",
-      "url": "https://raw.githubusercontent.com/bushilian/bushilian/main/sub"
+      "url": "https://raw.githubusercontent.com/bushilian/bushilian/main/sub",
+      "raw_file": "bushilian-bushilian.txt",
+      "raw_bytes": 5409
     },
     {
       "name": "caa-family-caa-v2ray",
@@ -234,7 +281,9 @@
       "kind": "github",
       "repo": "CAA-Family/CAA_V2ray",
       "site": "",
-      "url": "https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/All-Configs"
+      "url": "https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/All-Configs",
+      "raw_file": "caa-family-caa-v2ray.txt",
+      "raw_bytes": 702956
     },
     {
       "name": "cb-x2-jun-verified-v2ray-lists",
@@ -243,7 +292,9 @@
       "kind": "github",
       "repo": "CB-X2-Jun/verified-v2ray-lists",
       "site": "",
-      "url": "https://raw.githubusercontent.com/CB-X2-Jun/verified-v2ray-lists/main/node.txt"
+      "url": "https://raw.githubusercontent.com/CB-X2-Jun/verified-v2ray-lists/main/node.txt",
+      "raw_file": "cb-x2-jun-verified-v2ray-lists.txt",
+      "raw_bytes": 54854
     },
     {
       "name": "cfen24713-debug-clash-merged-subscription",
@@ -252,7 +303,9 @@
       "kind": "github",
       "repo": "cfen24713-debug/clash-merged-subscription",
       "site": "",
-      "url": "https://raw.githubusercontent.com/cfen24713-debug/clash-merged-subscription/main/clash.yaml"
+      "url": "https://raw.githubusercontent.com/cfen24713-debug/clash-merged-subscription/main/clash.yaml",
+      "raw_file": "cfen24713-debug-clash-merged-subscription.yaml",
+      "raw_bytes": 1407889
     },
     {
       "name": "chengaopan-automergepublicnodes",
@@ -261,7 +314,9 @@
       "kind": "github",
       "repo": "chengaopan/AutoMergePublicNodes",
       "site": "",
-      "url": "https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/list.meta.yml"
+      "url": "https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/list.meta.yml",
+      "raw_file": "chengaopan-automergepublicnodes.yaml",
+      "raw_bytes": 516607
     },
     {
       "name": "chenzihan-b64",
@@ -270,7 +325,9 @@
       "kind": "github",
       "repo": "chenzhihan1751-cyber/node-sub-zixf",
       "site": "",
-      "url": "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/base64.txt"
+      "url": "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/base64.txt",
+      "raw_file": "chenzihan-b64.txt",
+      "raw_bytes": 406897
     },
     {
       "name": "chenzihan-v2ray",
@@ -279,7 +336,9 @@
       "kind": "github",
       "repo": "chenzhihan1751-cyber/node-sub-zixf",
       "site": "",
-      "url": "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/v2ray.txt"
+      "url": "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/v2ray.txt",
+      "raw_file": "chenzihan-v2ray.txt",
+      "raw_bytes": 305170
     },
     {
       "name": "chhjb-free-sub",
@@ -288,7 +347,9 @@
       "kind": "github",
       "repo": "chhjb/free-sub",
       "site": "",
-      "url": "https://raw.githubusercontent.com/chhjb/free-sub/main/output/clash.yaml"
+      "url": "https://raw.githubusercontent.com/chhjb/free-sub/main/output/clash.yaml",
+      "raw_file": "chhjb-free-sub.yaml",
+      "raw_bytes": 123961
     },
     {
       "name": "clashfree-daily",
@@ -297,7 +358,9 @@
       "kind": "github",
       "repo": "free-nodes/clashfree",
       "site": "",
-      "url": "https://raw.githubusercontent.com/free-nodes/clashfree/main/clash20261226.yml"
+      "url": "https://raw.githubusercontent.com/free-nodes/clashfree/main/clash20261226.yml",
+      "raw_file": "clashfree-daily.yaml",
+      "raw_bytes": 637553
     },
     {
       "name": "clashfreenodecom-clashfreenode-com",
@@ -306,7 +369,9 @@
       "kind": "github",
       "repo": "clashfreenodecom/clashfreenode.com",
       "site": "",
-      "url": "https://raw.githubusercontent.com/clashfreenodecom/clashfreenode.com/main/feed/clash-20260817.yaml"
+      "url": "https://raw.githubusercontent.com/clashfreenodecom/clashfreenode.com/main/feed/clash-20260817.yaml",
+      "raw_file": "clashfreenodecom-clashfreenode-com.yaml",
+      "raw_bytes": 3228620
     },
     {
       "name": "cxddgtb-dljdsjq",
@@ -315,7 +380,9 @@
       "kind": "github",
       "repo": "cxddgtb/dljdsjq",
       "site": "",
-      "url": "https://raw.githubusercontent.com/cxddgtb/dljdsjq/main/output/nodes.txt"
+      "url": "https://raw.githubusercontent.com/cxddgtb/dljdsjq/main/output/nodes.txt",
+      "raw_file": "cxddgtb-dljdsjq.txt",
+      "raw_bytes": 2187465
     },
     {
       "name": "dailyfree-clash",
@@ -324,7 +391,9 @@
       "kind": "github",
       "repo": "cbusifabcap/daily_free_vpn",
       "site": "",
-      "url": "https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/Clash.yml"
+      "url": "https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/Clash.yml",
+      "raw_file": "dailyfree-clash.yaml",
+      "raw_bytes": 771364
     },
     {
       "name": "dailyfree-v2ray",
@@ -333,7 +402,9 @@
       "kind": "github",
       "repo": "cbusifabcap/daily_free_vpn",
       "site": "",
-      "url": "https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/V2Ray.yml"
+      "url": "https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/V2Ray.yml",
+      "raw_file": "dailyfree-v2ray.yaml",
+      "raw_bytes": 1098168
     },
     {
       "name": "dearloyal-fn",
@@ -342,7 +413,9 @@
       "kind": "github",
       "repo": "dearloyal/FN",
       "site": "",
-      "url": "https://raw.githubusercontent.com/dearloyal/FN/main/clash.yaml"
+      "url": "https://raw.githubusercontent.com/dearloyal/FN/main/clash.yaml",
+      "raw_file": "dearloyal-fn.yaml",
+      "raw_bytes": 7409
     },
     {
       "name": "drmikecrypto-pulseconfigs",
@@ -351,7 +424,9 @@
       "kind": "github",
       "repo": "drmikecrypto/PulseConfigs",
       "site": "",
-      "url": "https://raw.githubusercontent.com/drmikecrypto/PulseConfigs/main/verified/clash.yaml"
+      "url": "https://raw.githubusercontent.com/drmikecrypto/PulseConfigs/main/verified/clash.yaml",
+      "raw_file": "drmikecrypto-pulseconfigs.yaml",
+      "raw_bytes": 82286
     },
     {
       "name": "dukemehdi-freelist-v2ray-configs",
@@ -360,7 +435,9 @@
       "kind": "github",
       "repo": "DukeMehdi/FreeList-V2ray-Configs",
       "site": "",
-      "url": "https://raw.githubusercontent.com/DukeMehdi/FreeList-V2ray-Configs/main/Configs/All-DukeMehdi-Configs.txt"
+      "url": "https://raw.githubusercontent.com/DukeMehdi/FreeList-V2ray-Configs/main/Configs/All-DukeMehdi-Configs.txt",
+      "raw_file": "dukemehdi-freelist-v2ray-configs.txt",
+      "raw_bytes": 4098443
     },
     {
       "name": "elmoshy-aenet-subs",
@@ -369,7 +446,9 @@
       "kind": "github",
       "repo": "Elmoshy/aenet-subs",
       "site": "",
-      "url": "https://raw.githubusercontent.com/Elmoshy/aenet-subs/main/subs.txt"
+      "url": "https://raw.githubusercontent.com/Elmoshy/aenet-subs/main/subs.txt",
+      "raw_file": "elmoshy-aenet-subs.txt",
+      "raw_bytes": 5857
     },
     {
       "name": "ermao-clash",
@@ -378,7 +457,9 @@
       "kind": "github",
       "repo": "ermaozi/get_subscribe",
       "site": "",
-      "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/reachable/clash.yml"
+      "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/reachable/clash.yml",
+      "raw_file": "ermao-clash.yaml",
+      "raw_bytes": 721499
     },
     {
       "name": "ermao-net-clash",
@@ -387,7 +468,9 @@
       "kind": "website",
       "repo": "",
       "site": "https://www.ermao.net/",
-      "url": "https://www.ermao.net/sub/clash/ermao.net"
+      "url": "https://www.ermao.net/sub/clash/ermao.net",
+      "raw_file": "ermao-net-clash.txt",
+      "raw_bytes": 766940
     },
     {
       "name": "ermao-net-v2ray",
@@ -396,7 +479,9 @@
       "kind": "website",
       "repo": "",
       "site": "https://www.ermao.net/",
-      "url": "https://www.ermao.net/sub/v2ray/ermao.net"
+      "url": "https://www.ermao.net/sub/v2ray/ermao.net",
+      "raw_file": "ermao-net-v2ray.txt",
+      "raw_bytes": 85900
     },
     {
       "name": "ermao-v2ray",
@@ -405,7 +490,9 @@
       "kind": "github",
       "repo": "ermaozi/get_subscribe",
       "site": "",
-      "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/reachable/v2ray.txt"
+      "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/reachable/v2ray.txt",
+      "raw_file": "ermao-v2ray.txt",
+      "raw_bytes": 72849
     },
     {
       "name": "ermaozi01-free-clash-vpn",
@@ -414,7 +501,9 @@
       "kind": "github",
       "repo": "ermaozi01/free_clash_vpn",
       "site": "",
-      "url": "https://raw.githubusercontent.com/ermaozi01/free_clash_vpn/main/subscribe/clash.yml"
+      "url": "https://raw.githubusercontent.com/ermaozi01/free_clash_vpn/main/subscribe/clash.yml",
+      "raw_file": "ermaozi01-free-clash-vpn.yaml",
+      "raw_bytes": 21917
     },
     {
       "name": "fanqiang123com-free-nodes",
@@ -423,7 +512,9 @@
       "kind": "github",
       "repo": "fanqiang123com/free-nodes",
       "site": "",
-      "url": "https://raw.githubusercontent.com/fanqiang123com/free-nodes/main/clash.yaml"
+      "url": "https://raw.githubusercontent.com/fanqiang123com/free-nodes/main/clash.yaml",
+      "raw_file": "fanqiang123com-free-nodes.yaml",
+      "raw_bytes": 940227
     },
     {
       "name": "farshid78-free-v2ray-configs",
@@ -432,7 +523,9 @@
       "kind": "github",
       "repo": "farshid78/Free-v2ray-Configs",
       "site": "",
-      "url": "https://raw.githubusercontent.com/farshid78/Free-v2ray-Configs/main/light/clash.yaml"
+      "url": "https://raw.githubusercontent.com/farshid78/Free-v2ray-Configs/main/light/clash.yaml",
+      "raw_file": "farshid78-free-v2ray-configs.yaml",
+      "raw_bytes": 1671529
     },
     {
       "name": "freedom-guard-builder-freedom-finder",
@@ -441,7 +534,9 @@
       "kind": "github",
       "repo": "Freedom-Guard-Builder/Freedom-Finder",
       "site": "",
-      "url": "https://raw.githubusercontent.com/Freedom-Guard-Builder/Freedom-Finder/main/out/channels/v2rayAggregator.txt"
+      "url": "https://raw.githubusercontent.com/Freedom-Guard-Builder/Freedom-Finder/main/out/channels/v2rayAggregator.txt",
+      "raw_file": "freedom-guard-builder-freedom-finder.txt",
+      "raw_bytes": 28939
     },
     {
       "name": "freeharbor-b64",
@@ -450,7 +545,9 @@
       "kind": "github",
       "repo": "Leechuihui/FreeHarbor",
       "site": "",
-      "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt"
+      "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt",
+      "raw_file": "freeharbor-b64.txt",
+      "raw_bytes": 17113
     },
     {
       "name": "freeharbor-clash",
@@ -459,16 +556,20 @@
       "kind": "github",
       "repo": "Leechuihui/FreeHarbor",
       "site": "",
-      "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/clients/clash.yaml"
+      "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/clients/clash.yaml",
+      "raw_file": "freeharbor-clash.yaml",
+      "raw_bytes": 14305
     },
     {
       "name": "freenodess-freenodess",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 1984,
+      "error": "",
       "kind": "github",
       "repo": "freenodess/freenodess",
       "site": "",
-      "url": "https://raw.githubusercontent.com/freenodess/freenodess/main/nodes/clash.yaml"
+      "url": "https://raw.githubusercontent.com/freenodess/freenodess/main/nodes/clash.yaml",
+      "raw_file": "freenodess-freenodess.yaml",
+      "raw_bytes": 713241
     },
     {
       "name": "grisha-seleznev-free-vless-keys-russia",
@@ -477,16 +578,20 @@
       "kind": "github",
       "repo": "grisha-seleznev/free-vless-keys-russia",
       "site": "",
-      "url": "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt"
+      "url": "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt",
+      "raw_file": "grisha-seleznev-free-vless-keys-russia.txt",
+      "raw_bytes": 116602
     },
     {
       "name": "gslege-cloudflareip",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 20,
+      "error": "",
       "kind": "github",
       "repo": "gslege/CloudflareIP",
       "site": "",
-      "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/Vless.txt"
+      "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/Vless.txt",
+      "raw_file": "gslege-cloudflareip.txt",
+      "raw_bytes": 4087
     },
     {
       "name": "guhaoxin123-dsh-vpn",
@@ -495,7 +600,9 @@
       "kind": "github",
       "repo": "guhaoxin123/dsh-vpn",
       "site": "",
-      "url": "https://raw.githubusercontent.com/guhaoxin123/dsh-vpn/main/clash.yaml"
+      "url": "https://raw.githubusercontent.com/guhaoxin123/dsh-vpn/main/clash.yaml",
+      "raw_file": "guhaoxin123-dsh-vpn.yaml",
+      "raw_bytes": 851563
     },
     {
       "name": "haiwanai-clash",
@@ -504,7 +611,9 @@
       "kind": "github",
       "repo": "haiwanai/free-nodes",
       "site": "",
-      "url": "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.yaml"
+      "url": "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.yaml",
+      "raw_file": "haiwanai-clash.yaml",
+      "raw_bytes": 26290
     },
     {
       "name": "haiwanai-v2ray",
@@ -513,16 +622,20 @@
       "kind": "github",
       "repo": "haiwanai/free-nodes",
       "site": "",
-      "url": "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.txt"
+      "url": "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.txt",
+      "raw_file": "haiwanai-v2ray.txt",
+      "raw_bytes": 26500
     },
     {
       "name": "hamedcode-port-based-v2ray-configs",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 5032,
+      "error": "",
       "kind": "github",
       "repo": "hamedcode/port-based-v2ray-configs",
       "site": "",
-      "url": "https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/ss.txt"
+      "url": "https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/ss.txt",
+      "raw_file": "hamedcode-port-based-v2ray-configs.txt",
+      "raw_bytes": 684101
     },
     {
       "name": "hamedmoradi70701-dotcom-free-v2ray-configs",
@@ -531,16 +644,20 @@
       "kind": "github",
       "repo": "hamedmoradi70701-dotcom/Free-v2ray-Configs",
       "site": "",
-      "url": "https://raw.githubusercontent.com/hamedmoradi70701-dotcom/Free-v2ray-Configs/main/heavy/clash.yaml"
+      "url": "https://raw.githubusercontent.com/hamedmoradi70701-dotcom/Free-v2ray-Configs/main/heavy/clash.yaml",
+      "raw_file": "hamedmoradi70701-dotcom-free-v2ray-configs.yaml",
+      "raw_bytes": 4789011
     },
     {
       "name": "hbc1997-nodefusion",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 38,
+      "error": "",
       "kind": "github",
       "repo": "hbc1997/nodefusion",
       "site": "",
-      "url": "https://raw.githubusercontent.com/hbc1997/nodefusion/main/out/clash.yaml"
+      "url": "https://raw.githubusercontent.com/hbc1997/nodefusion/main/out/clash.yaml",
+      "raw_file": "hbc1997-nodefusion.yaml",
+      "raw_bytes": 12372
     },
     {
       "name": "hello-world-1989-cn-news",
@@ -549,7 +666,9 @@
       "kind": "github",
       "repo": "hello-world-1989/cn-news",
       "site": "",
-      "url": "https://raw.githubusercontent.com/hello-world-1989/cn-news/main/clash-free.yaml"
+      "url": "https://raw.githubusercontent.com/hello-world-1989/cn-news/main/clash-free.yaml",
+      "raw_file": "hello-world-1989-cn-news.yaml",
+      "raw_bytes": 531452
     },
     {
       "name": "huibq-trojanlinks",
@@ -558,7 +677,9 @@
       "kind": "github",
       "repo": "Huibq/TrojanLinks",
       "site": "",
-      "url": "https://raw.githubusercontent.com/Huibq/TrojanLinks/master/links/vmess"
+      "url": "https://raw.githubusercontent.com/Huibq/TrojanLinks/master/links/vmess",
+      "raw_file": "huibq-trojanlinks.txt",
+      "raw_bytes": 19024
     },
     {
       "name": "hulibuld-free-nodes-daily",
@@ -567,7 +688,9 @@
       "kind": "github",
       "repo": "hulibuld/free-nodes-daily",
       "site": "",
-      "url": "https://raw.githubusercontent.com/hulibuld/free-nodes-daily/main/output/full_clash.yaml"
+      "url": "https://raw.githubusercontent.com/hulibuld/free-nodes-daily/main/output/full_clash.yaml",
+      "raw_file": "hulibuld-free-nodes-daily.yaml",
+      "raw_bytes": 91609
     },
     {
       "name": "huqingci1234-clash-plus-subscription",
@@ -576,7 +699,9 @@
       "kind": "github",
       "repo": "huqingci1234/clash-plus-subscription",
       "site": "",
-      "url": "https://raw.githubusercontent.com/huqingci1234/clash-plus-subscription/main/output/config.yaml"
+      "url": "https://raw.githubusercontent.com/huqingci1234/clash-plus-subscription/main/output/config.yaml",
+      "raw_file": "huqingci1234-clash-plus-subscription.yaml",
+      "raw_bytes": 138382
     },
     {
       "name": "igareck-vpn-configs-for-russia",
@@ -585,7 +710,9 @@
       "kind": "github",
       "repo": "igareck/vpn-configs-for-russia",
       "site": "",
-      "url": "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Clash/PROXIES_ONLY/BLACK_VLESS_RUS_clash_proxies.yaml"
+      "url": "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Clash/PROXIES_ONLY/BLACK_VLESS_RUS_clash_proxies.yaml",
+      "raw_file": "igareck-vpn-configs-for-russia.yaml",
+      "raw_bytes": 173694
     },
     {
       "name": "ishalumi-proxy-node-collector",
@@ -594,7 +721,9 @@
       "kind": "github",
       "repo": "ishalumi/proxy-node-collector",
       "site": "",
-      "url": "https://raw.githubusercontent.com/ishalumi/proxy-node-collector/main/output/nodes.txt"
+      "url": "https://raw.githubusercontent.com/ishalumi/proxy-node-collector/main/output/nodes.txt",
+      "raw_file": "ishalumi-proxy-node-collector.txt",
+      "raw_bytes": 972891
     },
     {
       "name": "javadz501-sub0",
@@ -603,25 +732,31 @@
       "kind": "github",
       "repo": "javadz501/SUB0",
       "site": "",
-      "url": "https://raw.githubusercontent.com/javadz501/SUB0/main/configs/proxy_configs.txt"
+      "url": "https://raw.githubusercontent.com/javadz501/SUB0/main/configs/proxy_configs.txt",
+      "raw_file": "javadz501-sub0.txt",
+      "raw_bytes": 19459
     },
     {
       "name": "jessie-guan-node-pool",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 31,
+      "error": "",
       "kind": "github",
       "repo": "Jessie-guan/node-pool",
       "site": "",
-      "url": "https://raw.githubusercontent.com/Jessie-guan/node-pool/main/dist/clash.yaml"
+      "url": "https://raw.githubusercontent.com/Jessie-guan/node-pool/main/dist/clash.yaml",
+      "raw_file": "jessie-guan-node-pool.yaml",
+      "raw_bytes": 12850
     },
     {
       "name": "jiuzihe36-free-vpn-sub",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 1900,
+      "error": "",
       "kind": "github",
       "repo": "jiuzihe36/free-vpn-sub",
       "site": "",
-      "url": "https://raw.githubusercontent.com/jiuzihe36/free-vpn-sub/main/sub/all.txt"
+      "url": "https://raw.githubusercontent.com/jiuzihe36/free-vpn-sub/main/sub/all.txt",
+      "raw_file": "jiuzihe36-free-vpn-sub.txt",
+      "raw_bytes": 586446
     },
     {
       "name": "kanaltvyt-dev-freeforyoung",
@@ -630,7 +765,9 @@
       "kind": "github",
       "repo": "kanaltvyt-dev/FreeForYoung",
       "site": "",
-      "url": "https://raw.githubusercontent.com/kanaltvyt-dev/FreeForYoung/main/output/singapore-base64.txt"
+      "url": "https://raw.githubusercontent.com/kanaltvyt-dev/FreeForYoung/main/output/singapore-base64.txt",
+      "raw_file": "kanaltvyt-dev-freeforyoung.txt",
+      "raw_bytes": 28409
     },
     {
       "name": "kaneki649717-free-nodes-sub",
@@ -639,7 +776,9 @@
       "kind": "github",
       "repo": "kaneki649717/free-nodes-sub",
       "site": "",
-      "url": "https://raw.githubusercontent.com/kaneki649717/free-nodes-sub/main/sub.yaml"
+      "url": "https://raw.githubusercontent.com/kaneki649717/free-nodes-sub/main/sub.yaml",
+      "raw_file": "kaneki649717-free-nodes-sub.yaml",
+      "raw_bytes": 29464
     },
     {
       "name": "kasesm-free-config",
@@ -648,7 +787,9 @@
       "kind": "github",
       "repo": "kasesm/Free-Config",
       "site": "",
-      "url": "https://raw.githubusercontent.com/kasesm/Free-Config/main/vless_sub.txt"
+      "url": "https://raw.githubusercontent.com/kasesm/Free-Config/main/vless_sub.txt",
+      "raw_file": "kasesm-free-config.txt",
+      "raw_bytes": 173596
     },
     {
       "name": "kingmj668-clash-subscriptions",
@@ -657,7 +798,9 @@
       "kind": "github",
       "repo": "kingmj668/clash-subscriptions",
       "site": "",
-      "url": "https://raw.githubusercontent.com/kingmj668/clash-subscriptions/main/sub-3.yaml"
+      "url": "https://raw.githubusercontent.com/kingmj668/clash-subscriptions/main/sub-3.yaml",
+      "raw_file": "kingmj668-clash-subscriptions.yaml",
+      "raw_bytes": 7737
     },
     {
       "name": "kort0881-vpn-vless-configs-russia",
@@ -666,7 +809,9 @@
       "kind": "github",
       "repo": "kort0881/vpn-vless-configs-russia",
       "site": "",
-      "url": "https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/output/vless.txt"
+      "url": "https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/output/vless.txt",
+      "raw_file": "kort0881-vpn-vless-configs-russia.txt",
+      "raw_bytes": 2061694
     },
     {
       "name": "kzeng-free-proxy-airport",
@@ -675,7 +820,9 @@
       "kind": "github",
       "repo": "kzeng/free-proxy-airport",
       "site": "",
-      "url": "https://raw.githubusercontent.com/kzeng/free-proxy-airport/main/output/clash.yaml"
+      "url": "https://raw.githubusercontent.com/kzeng/free-proxy-airport/main/output/clash.yaml",
+      "raw_file": "kzeng-free-proxy-airport.yaml",
+      "raw_bytes": 24404
     },
     {
       "name": "leilaomi-automergepublicnodes-optimized",
@@ -684,7 +831,9 @@
       "kind": "github",
       "repo": "LeilaoMi/AutoMergePublicNodes-Optimized",
       "site": "",
-      "url": "https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/global.yaml"
+      "url": "https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/global.yaml",
+      "raw_file": "leilaomi-automergepublicnodes-optimized.yaml",
+      "raw_bytes": 135407
     },
     {
       "name": "lfbibi-lfbibi-dl",
@@ -693,7 +842,9 @@
       "kind": "github",
       "repo": "lfbibi/LFBIBI-DL",
       "site": "",
-      "url": "https://raw.githubusercontent.com/lfbibi/LFBIBI-DL/main/sub"
+      "url": "https://raw.githubusercontent.com/lfbibi/LFBIBI-DL/main/sub",
+      "raw_file": "lfbibi-lfbibi-dl.txt",
+      "raw_bytes": 97953
     },
     {
       "name": "lgkele-fast-nodes",
@@ -702,7 +853,9 @@
       "kind": "github",
       "repo": "Lgkele/fast-nodes",
       "site": "",
-      "url": "https://raw.githubusercontent.com/Lgkele/fast-nodes/main/sub/speed-clash.yaml"
+      "url": "https://raw.githubusercontent.com/Lgkele/fast-nodes/main/sub/speed-clash.yaml",
+      "raw_file": "lgkele-fast-nodes.yaml",
+      "raw_bytes": 26059
     },
     {
       "name": "liu0615j-free-nodes-daily",
@@ -711,7 +864,9 @@
       "kind": "github",
       "repo": "liu0615j/free-nodes-daily",
       "site": "",
-      "url": "https://raw.githubusercontent.com/liu0615j/free-nodes-daily/main/clash.yaml"
+      "url": "https://raw.githubusercontent.com/liu0615j/free-nodes-daily/main/clash.yaml",
+      "raw_file": "liu0615j-free-nodes-daily.yaml",
+      "raw_bytes": 86499
     },
     {
       "name": "liuweicool77-maker-free-node-hub",
@@ -720,7 +875,9 @@
       "kind": "github",
       "repo": "liuweicool77-maker/free-node-hub",
       "site": "",
-      "url": "https://raw.githubusercontent.com/liuweicool77-maker/free-node-hub/main/dist/free-proxies.yaml"
+      "url": "https://raw.githubusercontent.com/liuweicool77-maker/free-node-hub/main/dist/free-proxies.yaml",
+      "raw_file": "liuweicool77-maker-free-node-hub.yaml",
+      "raw_bytes": 88017
     },
     {
       "name": "lm705-vair",
@@ -729,7 +886,9 @@
       "kind": "github",
       "repo": "lm705/vair",
       "site": "",
-      "url": "https://raw.githubusercontent.com/lm705/vair/dev/all_alive.txt"
+      "url": "https://raw.githubusercontent.com/lm705/vair/dev/all_alive.txt",
+      "raw_file": "lm705-vair.txt",
+      "raw_bytes": 32360
     },
     {
       "name": "lorenzazy7kenyon-free-vpn-subscriptions",
@@ -738,7 +897,9 @@
       "kind": "github",
       "repo": "lorenzazy7kenyon/free-vpn-subscriptions",
       "site": "",
-      "url": "https://raw.githubusercontent.com/lorenzazy7kenyon/free-vpn-subscriptions/main/output/stable/clash-0001.yaml"
+      "url": "https://raw.githubusercontent.com/lorenzazy7kenyon/free-vpn-subscriptions/main/output/stable/clash-0001.yaml",
+      "raw_file": "lorenzazy7kenyon-free-vpn-subscriptions.yaml",
+      "raw_bytes": 137571
     },
     {
       "name": "ma-1003-pony-nodes",
@@ -747,16 +908,20 @@
       "kind": "github",
       "repo": "ma-1003/pony-nodes",
       "site": "",
-      "url": "https://raw.githubusercontent.com/ma-1003/pony-nodes/main/dist/clash.yaml"
+      "url": "https://raw.githubusercontent.com/ma-1003/pony-nodes/main/dist/clash.yaml",
+      "raw_file": "ma-1003-pony-nodes.yaml",
+      "raw_bytes": 20799
     },
     {
       "name": "marshall888666-free-clash-subscribe",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 26,
+      "error": "",
       "kind": "github",
       "repo": "marshall888666/free_clash_subscribe",
       "site": "",
-      "url": "https://raw.githubusercontent.com/marshall888666/free_clash_subscribe/main/subscribe/v2ray.txt"
+      "url": "https://raw.githubusercontent.com/marshall888666/free_clash_subscribe/main/subscribe/v2ray.txt",
+      "raw_file": "marshall888666-free-clash-subscribe.txt",
+      "raw_bytes": 8060
     },
     {
       "name": "masitankitavim-ux-free-node-aggregator",
@@ -765,7 +930,9 @@
       "kind": "github",
       "repo": "masitankitavim-ux/free-node-aggregator",
       "site": "",
-      "url": "https://raw.githubusercontent.com/masitankitavim-ux/free-node-aggregator/main/output/clash.yaml"
+      "url": "https://raw.githubusercontent.com/masitankitavim-ux/free-node-aggregator/main/output/clash.yaml",
+      "raw_file": "masitankitavim-ux-free-node-aggregator.yaml",
+      "raw_bytes": 160275
     },
     {
       "name": "mcajun87-free-node-aggregator",
@@ -774,7 +941,9 @@
       "kind": "github",
       "repo": "mcajun87/free-node-aggregator",
       "site": "",
-      "url": "https://raw.githubusercontent.com/mcajun87/free-node-aggregator/main/sub/sub.txt"
+      "url": "https://raw.githubusercontent.com/mcajun87/free-node-aggregator/main/sub/sub.txt",
+      "raw_file": "mcajun87-free-node-aggregator.txt",
+      "raw_bytes": 12795212
     },
     {
       "name": "meroseem-acaesub",
@@ -783,7 +952,9 @@
       "kind": "github",
       "repo": "meroseem/acaesub",
       "site": "",
-      "url": "https://raw.githubusercontent.com/meroseem/acaesub/main/output/clash.yaml"
+      "url": "https://raw.githubusercontent.com/meroseem/acaesub/main/output/clash.yaml",
+      "raw_file": "meroseem-acaesub.yaml",
+      "raw_bytes": 576568
     },
     {
       "name": "metafetch-b64",
@@ -792,7 +963,9 @@
       "kind": "github",
       "repo": "lanzm/MetaFetch",
       "site": "",
-      "url": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.b64"
+      "url": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.b64",
+      "raw_file": "metafetch-b64.txt",
+      "raw_bytes": 90332
     },
     {
       "name": "metafetch-clash",
@@ -801,7 +974,9 @@
       "kind": "github",
       "repo": "lanzm/MetaFetch",
       "site": "",
-      "url": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.meta.yml"
+      "url": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.meta.yml",
+      "raw_file": "metafetch-clash.yaml",
+      "raw_bytes": 109051
     },
     {
       "name": "mhmdxahmd-mafly",
@@ -810,7 +985,9 @@
       "kind": "github",
       "repo": "mhmdxahmd/mafly",
       "site": "",
-      "url": "https://raw.githubusercontent.com/mhmdxahmd/mafly/main/MAfly1/sub/kulao7-7.txt"
+      "url": "https://raw.githubusercontent.com/mhmdxahmd/mafly/main/MAfly1/sub/kulao7-7.txt",
+      "raw_file": "mhmdxahmd-mafly.txt",
+      "raw_bytes": 72685
     },
     {
       "name": "mianfeijiedian-subs",
@@ -819,7 +996,9 @@
       "kind": "github",
       "repo": "danmaifu/mianfeijiedian",
       "site": "",
-      "url": "https://raw.githubusercontent.com/danmaifu/mianfeijiedian/main/sub/subs.txt"
+      "url": "https://raw.githubusercontent.com/danmaifu/mianfeijiedian/main/sub/subs.txt",
+      "raw_file": "mianfeijiedian-subs.txt",
+      "raw_bytes": 1513
     },
     {
       "name": "miravyndev-lobby-configs",
@@ -828,7 +1007,9 @@
       "kind": "github",
       "repo": "miravyndev/lobby-configs",
       "site": "",
-      "url": "https://raw.githubusercontent.com/miravyndev/lobby-configs/main/sub/lobby.txt"
+      "url": "https://raw.githubusercontent.com/miravyndev/lobby-configs/main/sub/lobby.txt",
+      "raw_file": "miravyndev-lobby-configs.txt",
+      "raw_bytes": 26369
     },
     {
       "name": "mirrorrepomagic-free-v2ray-public-list",
@@ -837,34 +1018,42 @@
       "kind": "github",
       "repo": "mirrorrepomagic/free-v2ray-public-list",
       "site": "",
-      "url": "https://raw.githubusercontent.com/mirrorrepomagic/free-v2ray-public-list/main/vless_configs.txt"
+      "url": "https://raw.githubusercontent.com/mirrorrepomagic/free-v2ray-public-list/main/vless_configs.txt",
+      "raw_file": "mirrorrepomagic-free-v2ray-public-list.txt",
+      "raw_bytes": 3467039
     },
     {
       "name": "mohammadbahemmat-v2ray-collector",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 937,
+      "error": "",
       "kind": "github",
       "repo": "MohammadBahemmat/V2ray-Collector",
       "site": "",
-      "url": "https://raw.githubusercontent.com/MohammadBahemmat/V2ray-Collector/main/all_servers.txt"
+      "url": "https://raw.githubusercontent.com/MohammadBahemmat/V2ray-Collector/main/all_servers.txt",
+      "raw_file": "mohammadbahemmat-v2ray-collector.txt",
+      "raw_bytes": 291466
     },
     {
       "name": "morpheusadam-v2ray-config",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 68156,
+      "error": "",
       "kind": "github",
       "repo": "morpheusadam/v2ray-config",
       "site": "",
-      "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt"
+      "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt",
+      "raw_file": "morpheusadam-v2ray-config.txt",
+      "raw_bytes": 16628251
     },
     {
       "name": "mustafabaqer-vestranet-nodes",
-      "parsed": 1257,
+      "parsed": 873,
       "error": "",
       "kind": "github",
       "repo": "MustafaBaqer/VestraNet-Nodes",
       "site": "",
-      "url": "https://raw.githubusercontent.com/MustafaBaqer/VestraNet-Nodes/main/protocols/vless.txt"
+      "url": "https://raw.githubusercontent.com/MustafaBaqer/VestraNet-Nodes/main/protocols/vless.txt",
+      "raw_file": "mustafabaqer-vestranet-nodes.txt",
+      "raw_bytes": 205501
     },
     {
       "name": "myominn062-svg-mk-studio-vpn-service",
@@ -873,16 +1062,20 @@
       "kind": "github",
       "repo": "myominn062-svg/mk-studio-vpn-service",
       "site": "",
-      "url": "https://raw.githubusercontent.com/myominn062-svg/mk-studio-vpn-service/main/vless_configs.txt"
+      "url": "https://raw.githubusercontent.com/myominn062-svg/mk-studio-vpn-service/main/vless_configs.txt",
+      "raw_file": "myominn062-svg-mk-studio-vpn-service.txt",
+      "raw_bytes": 2663229
     },
     {
       "name": "nichecer-shadowrocket-node-share",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 73,
+      "error": "",
       "kind": "github",
       "repo": "nichecer/shadowrocket-node-share",
       "site": "",
-      "url": "https://raw.githubusercontent.com/nichecer/shadowrocket-node-share/main/sub.txt"
+      "url": "https://raw.githubusercontent.com/nichecer/shadowrocket-node-share/main/sub.txt",
+      "raw_file": "nichecer-shadowrocket-node-share.txt",
+      "raw_bytes": 27685
     },
     {
       "name": "nodesfree-clashnode",
@@ -891,16 +1084,20 @@
       "kind": "github",
       "repo": "nodesfree/clashnode",
       "site": "",
-      "url": "https://raw.githubusercontent.com/nodesfree/clashnode/main/subscribe/clash.yaml"
+      "url": "https://raw.githubusercontent.com/nodesfree/clashnode/main/subscribe/clash.yaml",
+      "raw_file": "nodesfree-clashnode.yaml",
+      "raw_bytes": 7731
     },
     {
       "name": "nodesfree-v2raynode",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 6,
+      "error": "",
       "kind": "github",
       "repo": "nodesfree/v2raynode",
       "site": "",
-      "url": "https://raw.githubusercontent.com/nodesfree/v2raynode/main/subscribe/v2ray.txt"
+      "url": "https://raw.githubusercontent.com/nodesfree/v2raynode/main/subscribe/v2ray.txt",
+      "raw_file": "nodesfree-v2raynode.txt",
+      "raw_bytes": 1327
     },
     {
       "name": "nomorewalls-clash",
@@ -909,7 +1106,9 @@
       "kind": "github",
       "repo": "peasoft/NoMoreWalls",
       "site": "",
-      "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml"
+      "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml",
+      "raw_file": "nomorewalls-clash.yaml",
+      "raw_bytes": 448470
     },
     {
       "name": "nomorewalls-txt",
@@ -918,7 +1117,9 @@
       "kind": "github",
       "repo": "peasoft/NoMoreWalls",
       "site": "",
-      "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt"
+      "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt",
+      "raw_file": "nomorewalls-txt.txt",
+      "raw_bytes": 99732
     },
     {
       "name": "oversizexl-freesubscheck",
@@ -927,7 +1128,9 @@
       "kind": "github",
       "repo": "oversizexl/FreeSubsCheck",
       "site": "",
-      "url": "https://raw.githubusercontent.com/oversizexl/FreeSubsCheck/main/mihomo.yaml"
+      "url": "https://raw.githubusercontent.com/oversizexl/FreeSubsCheck/main/mihomo.yaml",
+      "raw_file": "oversizexl-freesubscheck.yaml",
+      "raw_bytes": 48602
     },
     {
       "name": "pawdroid-free-servers",
@@ -936,7 +1139,9 @@
       "kind": "github",
       "repo": "Pawdroid/Free-servers",
       "site": "",
-      "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub"
+      "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
+      "raw_file": "pawdroid-free-servers.txt",
+      "raw_bytes": 8556
     },
     {
       "name": "pornnewbee-free-vless-vpn",
@@ -945,7 +1150,9 @@
       "kind": "github",
       "repo": "pornnewbee/free-vless-VPN",
       "site": "",
-      "url": "https://raw.githubusercontent.com/pornnewbee/free-vless-VPN/main/nodes/ech.txt"
+      "url": "https://raw.githubusercontent.com/pornnewbee/free-vless-VPN/main/nodes/ech.txt",
+      "raw_file": "pornnewbee-free-vless-vpn.txt",
+      "raw_bytes": 2084
     },
     {
       "name": "problemthecode-sylphnet-public",
@@ -954,7 +1161,9 @@
       "kind": "github",
       "repo": "ProblemTheCode/SylphNet-public",
       "site": "",
-      "url": "https://raw.githubusercontent.com/ProblemTheCode/SylphNet-public/main/sub/sub.txt"
+      "url": "https://raw.githubusercontent.com/ProblemTheCode/SylphNet-public/main/sub/sub.txt",
+      "raw_file": "problemthecode-sylphnet-public.txt",
+      "raw_bytes": 716144
     },
     {
       "name": "proxyrift-all",
@@ -963,7 +1172,9 @@
       "kind": "github",
       "repo": "rekt0ro/ProxyRift",
       "site": "",
-      "url": "https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/all.txt"
+      "url": "https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/all.txt",
+      "raw_file": "proxyrift-all.txt",
+      "raw_bytes": 513245
     },
     {
       "name": "qode-curated",
@@ -972,16 +1183,20 @@
       "kind": "github",
       "repo": "q31r/Qode-free-v2ray-proxy",
       "site": "",
-      "url": "https://raw.githubusercontent.com/q31r/Qode-free-v2ray-proxy/main/nodes_curated_Base64.txt"
+      "url": "https://raw.githubusercontent.com/q31r/Qode-free-v2ray-proxy/main/nodes_curated_Base64.txt",
+      "raw_file": "qode-curated.txt",
+      "raw_bytes": 186504
     },
     {
       "name": "radikal-all-b64",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 7555,
+      "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
       "site": "",
-      "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs_base64.txt"
+      "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs_base64.txt",
+      "raw_file": "radikal-all-b64.txt",
+      "raw_bytes": 2827904
     },
     {
       "name": "radikal-all-clash",
@@ -990,25 +1205,31 @@
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
       "site": "",
-      "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/clash.yaml"
+      "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/clash.yaml",
+      "raw_file": "radikal-all-clash.yaml",
+      "raw_bytes": 3334995
     },
     {
       "name": "radikal-verified-b64",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 3522,
+      "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
       "site": "",
-      "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base64.txt"
+      "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base64.txt",
+      "raw_file": "radikal-verified-b64.txt",
+      "raw_bytes": 1184221
     },
     {
       "name": "radikal-verified-clash",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 3524,
+      "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
       "site": "",
-      "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/clash.yaml"
+      "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/clash.yaml",
+      "raw_file": "radikal-verified-clash.yaml",
+      "raw_bytes": 1407537
     },
     {
       "name": "ripaojiedian-clash",
@@ -1017,7 +1238,9 @@
       "kind": "github",
       "repo": "ripaojiedian/freenode",
       "site": "",
-      "url": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash"
+      "url": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash",
+      "raw_file": "ripaojiedian-clash.txt",
+      "raw_bytes": 199405
     },
     {
       "name": "ripaojiedian-sub",
@@ -1026,7 +1249,9 @@
       "kind": "github",
       "repo": "ripaojiedian/freenode",
       "site": "",
-      "url": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub"
+      "url": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub",
+      "raw_file": "ripaojiedian-sub.txt",
+      "raw_bytes": 7984
     },
     {
       "name": "shaoyouvip-all",
@@ -1035,7 +1260,9 @@
       "kind": "github",
       "repo": "shaoyouvip/free",
       "site": "",
-      "url": "https://raw.githubusercontent.com/shaoyouvip/free/main/all.yaml"
+      "url": "https://raw.githubusercontent.com/shaoyouvip/free/main/all.yaml",
+      "raw_file": "shaoyouvip-all.yaml",
+      "raw_bytes": 2432
     },
     {
       "name": "shaoyouvip-b64",
@@ -1044,16 +1271,20 @@
       "kind": "github",
       "repo": "shaoyouvip/free",
       "site": "",
-      "url": "https://raw.githubusercontent.com/shaoyouvip/free/main/base64.txt"
+      "url": "https://raw.githubusercontent.com/shaoyouvip/free/main/base64.txt",
+      "raw_file": "shaoyouvip-b64.txt",
+      "raw_bytes": 1416
     },
     {
       "name": "share-daily-node",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 54,
+      "error": "",
       "kind": "github",
       "repo": "share-daily/node",
       "site": "",
-      "url": "https://raw.githubusercontent.com/share-daily/node/main/clash.yaml"
+      "url": "https://raw.githubusercontent.com/share-daily/node/main/clash.yaml",
+      "raw_file": "share-daily-node.yaml",
+      "raw_bytes": 132795
     },
     {
       "name": "snakem982-clash",
@@ -1062,16 +1293,20 @@
       "kind": "github",
       "repo": "snakem982/proxypool",
       "site": "",
-      "url": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml"
+      "url": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml",
+      "raw_file": "snakem982-clash.yaml",
+      "raw_bytes": 505801
     },
     {
       "name": "snakem982-v2ray",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 32,
+      "error": "",
       "kind": "github",
       "repo": "snakem982/proxypool",
       "site": "",
-      "url": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/v2ray-2.txt"
+      "url": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/v2ray-2.txt",
+      "raw_file": "snakem982-v2ray.txt",
+      "raw_bytes": 11700
     },
     {
       "name": "solispirit-solvpn",
@@ -1080,7 +1315,9 @@
       "kind": "github",
       "repo": "SoliSpirit/SolVPN",
       "site": "",
-      "url": "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub4.txt"
+      "url": "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub4.txt",
+      "raw_file": "solispirit-solvpn.txt",
+      "raw_bytes": 11481
     },
     {
       "name": "st0rer-proxy-sub",
@@ -1089,7 +1326,9 @@
       "kind": "github",
       "repo": "st0rer/proxy-sub",
       "site": "",
-      "url": "https://raw.githubusercontent.com/st0rer/proxy-sub/main/clash.yaml"
+      "url": "https://raw.githubusercontent.com/st0rer/proxy-sub/main/clash.yaml",
+      "raw_file": "st0rer-proxy-sub.yaml",
+      "raw_bytes": 14814
     },
     {
       "name": "sunmiao4458-free-proxy-airport",
@@ -1098,7 +1337,9 @@
       "kind": "github",
       "repo": "sunmiao4458/free-proxy-airport",
       "site": "",
-      "url": "https://raw.githubusercontent.com/sunmiao4458/free-proxy-airport/main/output/clash.yaml"
+      "url": "https://raw.githubusercontent.com/sunmiao4458/free-proxy-airport/main/output/clash.yaml",
+      "raw_file": "sunmiao4458-free-proxy-airport.yaml",
+      "raw_bytes": 19654
     },
     {
       "name": "ts-sf-fly",
@@ -1107,7 +1348,9 @@
       "kind": "github",
       "repo": "ts-sf/fly",
       "site": "",
-      "url": "https://raw.githubusercontent.com/ts-sf/fly/main/clash"
+      "url": "https://raw.githubusercontent.com/ts-sf/fly/main/clash",
+      "raw_file": "ts-sf-fly.txt",
+      "raw_bytes": 248143
     },
     {
       "name": "twj0-subseek",
@@ -1116,7 +1359,9 @@
       "kind": "github",
       "repo": "twj0/subseek",
       "site": "",
-      "url": "https://raw.githubusercontent.com/twj0/subseek/master/data/sub_github_base64.txt"
+      "url": "https://raw.githubusercontent.com/twj0/subseek/master/data/sub_github_base64.txt",
+      "raw_file": "twj0-subseek.txt",
+      "raw_bytes": 7840272
     },
     {
       "name": "uiran23-free-vpn-subscriptions",
@@ -1125,7 +1370,9 @@
       "kind": "github",
       "repo": "UIRAN23/free-vpn-subscriptions",
       "site": "",
-      "url": "https://raw.githubusercontent.com/UIRAN23/free-vpn-subscriptions/main/sub/mihomo-all.yaml"
+      "url": "https://raw.githubusercontent.com/UIRAN23/free-vpn-subscriptions/main/sub/mihomo-all.yaml",
+      "raw_file": "uiran23-free-vpn-subscriptions.yaml",
+      "raw_bytes": 72790
     },
     {
       "name": "v2raydog-node-free-nodes",
@@ -1134,7 +1381,9 @@
       "kind": "github",
       "repo": "v2raydog-node/free-nodes",
       "site": "",
-      "url": "https://raw.githubusercontent.com/v2raydog-node/free-nodes/main/clash.yaml"
+      "url": "https://raw.githubusercontent.com/v2raydog-node/free-nodes/main/clash.yaml",
+      "raw_file": "v2raydog-node-free-nodes.yaml",
+      "raw_bytes": 4104
     },
     {
       "name": "v2rayfree-sub",
@@ -1143,25 +1392,31 @@
       "kind": "github",
       "repo": "free-nodes/v2rayfree",
       "site": "",
-      "url": "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub"
+      "url": "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub",
+      "raw_file": "v2rayfree-sub.txt",
+      "raw_bytes": 18348
     },
     {
       "name": "v2raynnodes-clashfree",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 359,
+      "error": "",
       "kind": "github",
       "repo": "v2raynnodes/clashfree",
       "site": "",
-      "url": "https://raw.githubusercontent.com/v2raynnodes/clashfree/main/nodes/blues.yaml"
+      "url": "https://raw.githubusercontent.com/v2raynnodes/clashfree/main/nodes/blues.yaml",
+      "raw_file": "v2raynnodes-clashfree.yaml",
+      "raw_bytes": 268727
     },
     {
       "name": "v2rayroot-v2rayconfig",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 251,
+      "error": "",
       "kind": "github",
       "repo": "V2RayRoot/V2RayConfig",
       "site": "",
-      "url": "https://raw.githubusercontent.com/V2RayRoot/V2RayConfig/main/Config/vless.txt"
+      "url": "https://raw.githubusercontent.com/V2RayRoot/V2RayConfig/main/Config/vless.txt",
+      "raw_file": "v2rayroot-v2rayconfig.txt",
+      "raw_bytes": 71433
     },
     {
       "name": "vincent20240707-free-v2ray-nodes",
@@ -1170,7 +1425,9 @@
       "kind": "github",
       "repo": "vincent20240707/free-v2ray-nodes",
       "site": "",
-      "url": "https://raw.githubusercontent.com/vincent20240707/free-v2ray-nodes/main/nodes.txt"
+      "url": "https://raw.githubusercontent.com/vincent20240707/free-v2ray-nodes/main/nodes.txt",
+      "raw_file": "vincent20240707-free-v2ray-nodes.txt",
+      "raw_bytes": 13566
     },
     {
       "name": "vpn-subcription-links-clashx-v2ray-topfreeproxy",
@@ -1179,7 +1436,9 @@
       "kind": "github",
       "repo": "VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy",
       "site": "",
-      "url": "https://raw.githubusercontent.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy/main/combine/clash.config.yaml"
+      "url": "https://raw.githubusercontent.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy/main/combine/clash.config.yaml",
+      "raw_file": "vpn-subcription-links-clashx-v2ray-topfreeproxy.yaml",
+      "raw_bytes": 1763628
     },
     {
       "name": "wangzihaonick-free-europe-nodes",
@@ -1188,7 +1447,9 @@
       "kind": "github",
       "repo": "wangzihaonick/free-europe-nodes",
       "site": "",
-      "url": "https://raw.githubusercontent.com/wangzihaonick/free-europe-nodes/main/clash.yaml"
+      "url": "https://raw.githubusercontent.com/wangzihaonick/free-europe-nodes/main/clash.yaml",
+      "raw_file": "wangzihaonick-free-europe-nodes.yaml",
+      "raw_bytes": 82505
     },
     {
       "name": "wlget-v2ray-configs-64",
@@ -1197,7 +1458,9 @@
       "kind": "github",
       "repo": "WLget/V2Ray_configs_64",
       "site": "",
-      "url": "https://raw.githubusercontent.com/WLget/V2Ray_configs_64/master/ConfigSub_list.txt"
+      "url": "https://raw.githubusercontent.com/WLget/V2Ray_configs_64/master/ConfigSub_list.txt",
+      "raw_file": "wlget-v2ray-configs-64.txt",
+      "raw_bytes": 308
     },
     {
       "name": "xiaozeng2515-vpngate-jp-sub",
@@ -1206,7 +1469,9 @@
       "kind": "github",
       "repo": "xiaozeng2515/vpngate-jp-sub",
       "site": "",
-      "url": "https://raw.githubusercontent.com/xiaozeng2515/vpngate-jp-sub/main/sub.yaml"
+      "url": "https://raw.githubusercontent.com/xiaozeng2515/vpngate-jp-sub/main/sub.yaml",
+      "raw_file": "xiaozeng2515-vpngate-jp-sub.yaml",
+      "raw_bytes": 50972
     },
     {
       "name": "yugezhang27-bit-my-free-nodes",
@@ -1215,7 +1480,9 @@
       "kind": "github",
       "repo": "yugezhang27-bit/my-free-nodes",
       "site": "",
-      "url": "https://raw.githubusercontent.com/yugezhang27-bit/my-free-nodes/main/clash.yaml"
+      "url": "https://raw.githubusercontent.com/yugezhang27-bit/my-free-nodes/main/clash.yaml",
+      "raw_file": "yugezhang27-bit-my-free-nodes.yaml",
+      "raw_bytes": 108185
     },
     {
       "name": "yy1588133-proxy-pool",
@@ -1224,7 +1491,9 @@
       "kind": "github",
       "repo": "yy1588133/proxy-pool",
       "site": "",
-      "url": "https://raw.githubusercontent.com/yy1588133/proxy-pool/main/clash.yaml"
+      "url": "https://raw.githubusercontent.com/yy1588133/proxy-pool/main/clash.yaml",
+      "raw_file": "yy1588133-proxy-pool.yaml",
+      "raw_bytes": 359103
     },
     {
       "name": "z-ikko-zikko-vpn-configs",
@@ -1233,7 +1502,9 @@
       "kind": "github",
       "repo": "Z-ikko/ZikkO-Vpn-configs",
       "site": "",
-      "url": "https://raw.githubusercontent.com/Z-ikko/ZikkO-Vpn-configs/main/sub/4.txt"
+      "url": "https://raw.githubusercontent.com/Z-ikko/ZikkO-Vpn-configs/main/sub/4.txt",
+      "raw_file": "z-ikko-zikko-vpn-configs.txt",
+      "raw_bytes": 79355
     },
     {
       "name": "zhuhaiuk-clash",
@@ -1242,16 +1513,20 @@
       "kind": "github",
       "repo": "zhuhaiuk/free-nodes",
       "site": "",
-      "url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml"
+      "url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml",
+      "raw_file": "zhuhaiuk-clash.yaml",
+      "raw_bytes": 5146
     },
     {
       "name": "zhuhaiuk-extra",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 1,
+      "error": "",
       "kind": "github",
       "repo": "zhuhaiuk/free-nodes",
       "site": "",
-      "url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/extra_clash_config.yaml"
+      "url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/extra_clash_config.yaml",
+      "raw_file": "zhuhaiuk-extra.yaml",
+      "raw_bytes": 442
     }
   ],
   "pool_stats": {
@@ -1261,8 +1536,10 @@
   "raw_archive": {
     "day_dir": "raw/2026-12/26",
     "retention_days": 60,
+    "snapshots_today": 2,
+    "last_snapshot": "raw/2026-12/26/223540.tar.gz",
     "files": 137,
-    "bytes": 104000516
+    "bytes": 102977102
   },
-  "note": "Raw source responses are archived daily under raw/YYYY-MM/DD before parsing/dedupe/test and kept for 60 days. The complete deduplicated pool is saved in dist/all.yaml before validation. A small random sample is tested in GitHub Actions with mihomo; every published node passed a real HTTPS request before being renamed."
+  "note": "Raw source responses are archived hourly in raw/YYYY-MM/DD/HHMMSS.tar.gz before parsing/dedupe/test and kept for 60 days. The complete deduplicated pool is saved in dist/all.yaml before validation. A small random sample is tested in GitHub Actions with mihomo; every published node passed a real HTTPS request before being renamed."
 }
