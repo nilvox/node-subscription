@@ -604,7 +604,7 @@ def main() -> int:
 <h2>Clash 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/clash.yaml</textarea>
 <h2>V2Ray 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/v2ray.txt</textarea>
 <p>若 GitHub Pages 访问较慢，可使用 raw 链接：<code>https://raw.githubusercontent.com/nilvox/node-subscription/main/dist/clash.yaml</code> 与 <code>.../dist/v2ray.txt</code>。</p>
-<p>GitHub Actions 每 2 小时抓取全部数据源、去重并更新 dist/all.yaml；能连通节点用设备网络的本地 mihomo 抽样验证后发布。</p>
+<p>GitHub Actions 每 2 小时抓取全部数据源、去重、抽样验证并更新订阅；未通过验证的节点不会发布。</p>
 </body></html>
 """
     (DIST / "index.html").write_text(html, encoding="utf-8")
