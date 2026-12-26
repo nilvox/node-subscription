@@ -33,8 +33,8 @@ SOURCES_FILE = ROOT / "sources.json"
 MAX_FETCH_BYTES = 16 * 1024 * 1024
 FETCH_TIMEOUT = 25
 MAX_PER_SOURCE = 250
-SAMPLE_SIZE = int(os.environ.get("SAMPLE_SIZE", "150"))
-MAX_OUTPUT = 150
+SAMPLE_SIZE = int(os.environ.get("SAMPLE_SIZE", "500"))
+MAX_OUTPUT = 500
 FETCH_CONCURRENCY = 20
 BATCH_SIZE = 150
 TEST_CONCURRENCY = 80
@@ -65,6 +65,7 @@ from nodes import (  # noqa: E402
 )
 from dedupe import dedupe_nodes  # noqa: E402
 from country import assign_display_names  # noqa: E402
+from archive import RETENTION_DAYS, archive_day_dir, prune_archive, save_raw  # noqa: E402
 
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 USER_AGENT = (
@@ -143,7 +144,7 @@ def fetch_text(url: str, attempts: int = 2) -> str:
     raise RuntimeError(str(last_error) if last_error else "fetch failed")
 
 
-def process_source(source: dict[str, Any]) -> dict[str, Any]:
+def process_source(source: dict[str, Any], archive_dir: Path | None = None) -> dict[str, Any]:
     name = str(source.get("name") or source.get("url") or source.get("repo") or "source")
     stat: dict[str, Any] = {
         "name": name,
@@ -160,6 +161,13 @@ def process_source(source: dict[str, Any]) -> dict[str, Any]:
             raise ValueError("no source url")
         stat["url"] = url
         text = fetch_text(url)
+        if archive_dir is not None:
+            try:
+                raw_path, raw_bytes = save_raw(archive_dir, name, text, url)
+                stat["raw_file"] = str(raw_path.relative_to(ROOT))
+                stat["raw_bytes"] = raw_bytes
+            except Exception as archive_exc:  # noqa: BLE001
+                stat["archive_error"] = str(archive_exc)[:160]
         nodes = extract_nodes(text, name)
         stat["parsed"] = len(nodes)
         cap = int(source.get("max_nodes") or MAX_PER_SOURCE)
@@ -368,8 +376,9 @@ def main() -> int:
         log(f"loaded stored deduped pool: {len(nodes)} nodes from {pool_path}")
     else:
         log(f"loading {len(sources)} sources...")
+        archive_dir = archive_day_dir() if not dry else None
         with concurrent.futures.ThreadPoolExecutor(max_workers=FETCH_CONCURRENCY) as pool:
-            futures = [pool.submit(process_source, source) for source in sources]
+            futures = [pool.submit(process_source, source, archive_dir) for source in sources]
             for future in concurrent.futures.as_completed(futures):
                 stat = future.result()
                 label = stat.get("name")
@@ -379,6 +388,35 @@ def main() -> int:
                     log(f"  [OK]  {label}: parsed {stat['parsed']} -> {stat['nodes'] and len(stat['nodes']) or 0} kept")
                 stats.append({k: v for k, v in stat.items() if k != "nodes"})
                 nodes.extend(stat.get("nodes") or [])
+
+        if archive_dir is not None:
+            archive_dir.mkdir(parents=True, exist_ok=True)
+            removed_days = prune_archive()
+            archive_index = {
+                "date": f"{archive_dir.parent.name}-{archive_dir.name}",
+                "timezone": "UTC+8",
+                "retention_days": RETENTION_DAYS,
+                "removed_old_dirs": removed_days,
+                "sources": [
+                    {
+                        "name": s.get("name"),
+                        "url": s.get("url", ""),
+                        "raw_file": s.get("raw_file", ""),
+                        "raw_bytes": s.get("raw_bytes", 0),
+                        "parsed": s.get("parsed", 0),
+                        "error": s.get("error", ""),
+                    }
+                    for s in sorted(stats, key=lambda x: str(x.get("name")))
+                ],
+            }
+            (archive_dir / "_index.json").write_text(
+                json.dumps(archive_index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            )
+            log(
+                f"raw archive saved: {sum(1 for s in stats if s.get('raw_file'))} files, "
+                f"{sum(int(s.get('raw_bytes') or 0) for s in stats)} bytes -> {archive_dir.relative_to(ROOT)}"
+                + (f"; pruned {len(removed_days)} old day dirs" if removed_days else "")
+            )
 
         if dry:
             log(f"parsed total {len(nodes)}; sample: {proxy_summary(nodes)}")
@@ -426,6 +464,12 @@ def main() -> int:
             "pool_file": "all.yaml",
             "pool_note": "Complete deduplicated candidate pool saved before sampling/validation; not a tested subscription.",
             "source_status": sorted(stats, key=lambda s: str(s.get("name"))),
+            "raw_archive": {
+                "day_dir": str(archive_dir.relative_to(ROOT)) if archive_dir is not None else "",
+                "retention_days": RETENTION_DAYS,
+                "files": sum(1 for s in stats if s.get("raw_file")),
+                "bytes": sum(int(s.get("raw_bytes") or 0) for s in stats),
+            },
         }
         (DIST / "pool-stats.json").write_text(
             json.dumps(pool_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -579,10 +623,21 @@ def main() -> int:
             "updated_at": pool_meta.get("updated_at", ""),
             "updated_local": pool_meta.get("updated_local", ""),
         },
+        "raw_archive": (
+            pool_meta.get("raw_archive")
+            if validate_pool
+            else {
+                "day_dir": str(archive_dir.relative_to(ROOT)) if archive_dir is not None else "",
+                "retention_days": RETENTION_DAYS,
+                "files": sum(1 for s in stats if s.get("raw_file")),
+                "bytes": sum(int(s.get("raw_bytes") or 0) for s in stats),
+            }
+        ),
         "note": (
-            "Complete deduplicated pool saved in dist/all.yaml before validation. "
-            "Only a small random sample is tested from the device network with mihomo; "
-            "every published node passed a real HTTPS request before being renamed."
+            "Raw source responses are archived daily under raw/YYYY-MM/DD before parsing/dedupe/test "
+            "and kept for 60 days. The complete deduplicated pool is saved in dist/all.yaml before "
+            "validation. A small random sample is tested in GitHub Actions with mihomo; every "
+            "published node passed a real HTTPS request before being renamed."
         ),
     }
     (DIST / "stats.json").write_text(json.dumps(stats_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -600,11 +655,12 @@ def main() -> int:
 <li>纯 URI 列表：<a href="./uri.txt">uri.txt</a></li>
 <li>抓取统计：<a href="./stats.json">stats.json</a></li>
 <li>完整去重节点池（未验证）：<a href="./all.yaml">all.yaml</a>（<a href="./pool-stats.json">pool-stats.json</a>）</li>
+<li>原始数据归档（保留 60 天，未去重未测试）：<a href="https://github.com/nilvox/node-subscription/tree/main/raw">raw/</a></li>
 <li>数据源清单：<a href="https://github.com/nilvox/node-subscription/blob/main/sources.json">sources.json</a></li></ul>
 <h2>Clash 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/clash.yaml</textarea>
 <h2>V2Ray 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/v2ray.txt</textarea>
 <p>若 GitHub Pages 访问较慢，可使用 raw 链接：<code>https://raw.githubusercontent.com/nilvox/node-subscription/main/dist/clash.yaml</code> 与 <code>.../dist/v2ray.txt</code>。</p>
-<p>GitHub Actions 每 2 小时抓取全部数据源、去重、抽样验证并更新订阅；未通过验证的节点不会发布。</p>
+<p>GitHub Actions 每 2 小时抓取全部数据源，原始响应按日期归档到 raw/YYYY-MM/DD，并保留最近 60 天；随后保存去重节点池、抽样验证、批量改名并更新订阅。</p>
 </body></html>
 """
     (DIST / "index.html").write_text(html, encoding="utf-8")

@@ -19,14 +19,28 @@ GitHub Pages 访问较慢时，可直接使用仓库 raw 地址：
 
 ## 工作方式
 
-- **全自动流程**：GitHub Actions 每 2 小时在一次任务里完成全部步骤：抓取全部 137 个公开数据源 → 解析去重 → 把完整去重池保存到 `dist/all.yaml` → 从池中随机抽样 150 个做延迟/连通测试 → 测试通过的节点批量改名 → 发布 Clash / V2Ray 订阅。全部在 GitHub Actions 执行，不依赖本地网络。
+- **全自动流程**：GitHub Actions 每 2 小时在一次任务里完成全部步骤：抓取全部 137 个公开数据源 → 解析去重 → 把完整去重池保存到 `dist/all.yaml` → 从池中随机抽样 500 个做延迟/连通测试 → 测试通过的节点批量改名 → 发布 Clash / V2Ray 订阅。全部在 GitHub Actions 执行，不依赖本地网络。
 - **多数据源**：`sources.json` 中维护 137 个公开节点数据源，包括 GitHub 节点聚合仓库、每日自动更新仓库，以及 `ermao.net` 等公开网站订阅入口；单源最多取 250 个候选。
-- **先完整去重再取样**：聚合后先按连接配置全局去重（标签、来源、显示名不影响判断），保留首次出现的配置；`stats.json`、`pool-stats.json` 记录 `duplicates_removed` 与 `duplicate_groups`。之后只从去重池里随机抽 150 个候选验证（环境变量 `SAMPLE_SIZE` 可调）。
+- **先完整去重再取样**：聚合后先按连接配置全局去重（标签、来源、显示名不影响判断），保留首次出现的配置；`stats.json`、`pool-stats.json` 记录 `duplicates_removed` 与 `duplicate_groups`。之后只从去重池里随机抽 500 个候选验证（环境变量 `SAMPLE_SIZE` 可调）。
 - **连通性验证**：在 GitHub Actions runner 上用 mihomo 加载抽样节点，通过 mihomo API 让每个节点真实访问 `https://www.gstatic.com/generate_204` 与 `https://cp.cloudflare.com/generate_204`（超时 5 秒），任意一个成功才算通过。
 - **节点命名**：发布节点统一命名为 `@yudievilla 国旗 国家/地区简称-序号`，例如 `@yudievilla 🇺🇸 US-01`。国家优先从节点名里的旗帜、中文国家/城市名或 ISO 简称识别；没有提示的通过服务器 IP 批量定位，失败用 `UN` 兜底。
 - **只发布可用节点**：验证通过的节点才改名为 `@yudievilla ...` 并写入订阅；无可用节点时保留上一次已验证结果。
 - **输出格式**：Clash / Mihomo 完整配置（含自动测速策略组）、V2Ray base64 订阅、纯 URI 列表。
+- **原始文件归档**：每个数据源抓到的原始响应在解析、去重、测试之前原样保存到 `raw/YYYY-MM/DD/<source>.txt` 或 `.yaml`；目录按 UTC+8 日期创建，月份文件夹 `YYYY-MM` 下按 `01`–`31` 排序，每天一个文件夹，内含当天全部源文件和 `_index.json`。自动保留最近 **60 天**（约两个月），更早的日期文件夹自动清理。归档内容不做去重、不测试、不改名。
 - **支持协议**：Shadowsocks、VMess、VLESS（含 Reality）、Trojan、Hysteria2、TUIC、AnyTLS；转换为 Clash 时会跳过 Clash 不支持的传输方式。
+
+## 文件层级
+
+```text
+raw/                      # 原始响应，未去重未测试，保留 60 天
+  2026-12/
+    01/ ... 31/           # 每天一个文件夹，按日期排序
+      <source>.txt
+      _index.json
+dist/all.yaml             # 完整去重节点池（验证前）
+dist/clash.yaml           # 验证通过并改名后的 Clash 订阅
+dist/v2ray.txt            # 验证通过并改名后的 V2Ray 订阅
+```
 
 ## 去重工具
 
@@ -47,7 +61,7 @@ python3 scripts/dedupe.py clash.yaml --in-place --report /tmp/duplicates.json
 
 - **Clash Verge Rev / FlClash / Clash Meta for Android**：添加配置 → URL → 粘贴 Clash 订阅地址。
 - **v2rayN / v2rayNG / NekoBox**：订阅设置 → 添加订阅 → 粘贴 V2Ray 订阅地址。
-- 节点池、验证结果和订阅文件都由 GitHub Actions 每 2 小时自动刷新。
+- 原始归档、去重节点池、验证结果和订阅文件都由 GitHub Actions 每 2 小时自动刷新。
 
 ## 说明
 
