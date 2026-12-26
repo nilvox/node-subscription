@@ -1,0 +1,272 @@
+{
+  "updated_at": "2026-12-26T11:03:17Z",
+  "updated_local": "2026-12-26 19:03:17 +08:00",
+  "sources": 42,
+  "sources_ok": 36,
+  "candidates": 4200,
+  "validated": 2990,
+  "published": 1200,
+  "v2ray_uris": 1200,
+  "protocols": {
+    "anytls": 1,
+    "hysteria2": 3,
+    "ss": 391,
+    "vless": 302,
+    "vmess": 503
+  },
+  "source_status": [
+    {
+      "name": "aiboboxx-v2ray",
+      "parsed": 56,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/sub"
+    },
+    {
+      "name": "amir-all-b64",
+      "parsed": 550,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/configs_base64.txt"
+    },
+    {
+      "name": "amir-stable",
+      "parsed": 536,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/stable.txt"
+    },
+    {
+      "name": "anaer-clash",
+      "parsed": 0,
+      "error": "HTTP Error 503: Backend.max_conn reached",
+      "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+    },
+    {
+      "name": "anaer-proxies",
+      "parsed": 9,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/anaer/Sub/main/proxies.yaml"
+    },
+    {
+      "name": "au1rxx-clash",
+      "parsed": 1994,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml"
+    },
+    {
+      "name": "au1rxx-v2ray",
+      "parsed": 1994,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt"
+    },
+    {
+      "name": "brown-short",
+      "parsed": 2257,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/Brown8600/free-vpn-sub-bilingual/main/configs/all.short.txt"
+    },
+    {
+      "name": "chenzihan-b64",
+      "parsed": 1474,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/base64.txt"
+    },
+    {
+      "name": "chenzihan-v2ray",
+      "parsed": 1474,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/v2ray.txt"
+    },
+    {
+      "name": "clashfree-daily",
+      "parsed": 1,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/free-nodes/clashfree/main/clash20261226.yml"
+    },
+    {
+      "name": "dailyfree-clash",
+      "parsed": 2948,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/Clash.yml"
+    },
+    {
+      "name": "dailyfree-v2ray",
+      "parsed": 3736,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/V2Ray.yml"
+    },
+    {
+      "name": "ermao-clash",
+      "parsed": 252,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/reachable/clash.yml"
+    },
+    {
+      "name": "ermao-v2ray",
+      "parsed": 0,
+      "error": "HTTP Error 503: Backend.max_conn reached",
+      "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/reachable/v2ray.txt"
+    },
+    {
+      "name": "freeharbor-b64",
+      "parsed": 0,
+      "error": "HTTP Error 503: Backend.max_conn reached",
+      "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt"
+    },
+    {
+      "name": "freeharbor-clash",
+      "parsed": 0,
+      "error": "HTTP Error 503: Backend.max_conn reached",
+      "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/clients/clash.yaml"
+    },
+    {
+      "name": "haiwanai-clash",
+      "parsed": 0,
+      "error": "HTTP Error 503: Backend.max_conn reached",
+      "url": "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.yaml"
+    },
+    {
+      "name": "haiwanai-v2ray",
+      "parsed": 118,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.txt"
+    },
+    {
+      "name": "longyang-clash",
+      "parsed": 0,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/longyang1233/free-nodes-sub/main/clash.yaml"
+    },
+    {
+      "name": "metafetch-b64",
+      "parsed": 399,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.b64"
+    },
+    {
+      "name": "metafetch-clash",
+      "parsed": 404,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.meta.yml"
+    },
+    {
+      "name": "mianfeijiedian-subs",
+      "parsed": 6,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/danmaifu/mianfeijiedian/main/sub/subs.txt"
+    },
+    {
+      "name": "morpheus-verified",
+      "parsed": 0,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/proxies/all.txt"
+    },
+    {
+      "name": "nomorewalls-clash",
+      "parsed": 222,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml"
+    },
+    {
+      "name": "nomorewalls-txt",
+      "parsed": 375,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt"
+    },
+    {
+      "name": "pawdroid-free-servers",
+      "parsed": 18,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub"
+    },
+    {
+      "name": "proxyrift-all",
+      "parsed": 1931,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/all.txt"
+    },
+    {
+      "name": "qode-curated",
+      "parsed": 508,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/q31r/Qode-free-v2ray-proxy/main/nodes_curated_Base64.txt"
+    },
+    {
+      "name": "radikal-all-b64",
+      "parsed": 7518,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs_base64.txt"
+    },
+    {
+      "name": "radikal-all-clash",
+      "parsed": 7602,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/clash.yaml"
+    },
+    {
+      "name": "radikal-verified-b64",
+      "parsed": 3619,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base64.txt"
+    },
+    {
+      "name": "radikal-verified-clash",
+      "parsed": 3621,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/clash.yaml"
+    },
+    {
+      "name": "ripaojiedian-clash",
+      "parsed": 26,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash"
+    },
+    {
+      "name": "ripaojiedian-sub",
+      "parsed": 22,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub"
+    },
+    {
+      "name": "shaoyouvip-all",
+      "parsed": 0,
+      "error": "HTTP Error 503: Backend.max_conn reached",
+      "url": "https://raw.githubusercontent.com/shaoyouvip/free/main/all.yaml"
+    },
+    {
+      "name": "shaoyouvip-b64",
+      "parsed": 5,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/shaoyouvip/free/main/base64.txt"
+    },
+    {
+      "name": "snakem982-clash",
+      "parsed": 41,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml"
+    },
+    {
+      "name": "snakem982-v2ray",
+      "parsed": 41,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/v2ray-2.txt"
+    },
+    {
+      "name": "v2rayfree-sub",
+      "parsed": 56,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub"
+    },
+    {
+      "name": "zhuhaiuk-clash",
+      "parsed": 4,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml"
+    },
+    {
+      "name": "zhuhaiuk-extra",
+      "parsed": 2,
+      "error": "",
+      "url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/extra_clash_config.yaml"
+    }
+  ],
+  "note": "Every node passed a real HTTPS request through mihomo before publication."
+}
