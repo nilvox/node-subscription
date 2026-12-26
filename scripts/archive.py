@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hourly raw source snapshots kept for two months (no dedupe, no testing)."""
+"""Hourly raw source snapshots kept for three days (no dedupe, no testing)."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "raw"
-RETENTION_DAYS = 60
+RETENTION_DAYS = 3
 TZ = dt.timezone(dt.timedelta(hours=8))
 
 
@@ -102,7 +102,7 @@ def migrate_legacy_day(day_dir: Path) -> list[str]:
 
 
 def prune_archive(today: dt.date | None = None) -> list[str]:
-    """Remove day folders older than RETENTION_DAYS (two months)."""
+    """Remove day folders older than RETENTION_DAYS (three days)."""
     today = today or local_today()
     cutoff = today - dt.timedelta(days=RETENTION_DAYS - 1)
     removed: list[str] = []

@@ -646,7 +646,7 @@ def main() -> int:
         "raw_archive": pool_meta.get("raw_archive") if validate_pool else archive_summary,
         "note": (
             "Raw source responses are archived hourly in raw/YYYY-MM/DD/HHMMSS.tar.gz before parsing/dedupe/test "
-            "and kept for 60 days. The complete deduplicated pool is saved in dist/all.yaml before "
+            "and kept for 3 days. The complete deduplicated pool is saved in dist/all.yaml before "
             "validation. A small random sample is tested in GitHub Actions with mihomo; every "
             "published node passed a real HTTPS request before being renamed."
         ),
@@ -666,12 +666,12 @@ def main() -> int:
 <li>纯 URI 列表：<a href="./uri.txt">uri.txt</a></li>
 <li>抓取统计：<a href="./stats.json">stats.json</a></li>
 <li>完整去重节点池（未验证）：<a href="./all.yaml">all.yaml</a>（<a href="./pool-stats.json">pool-stats.json</a>）</li>
-<li>原始数据归档（保留 60 天，未去重未测试）：<a href="https://github.com/nilvox/node-subscription/tree/main/raw">raw/</a></li>
+<li>原始数据归档（保留 3 天，未去重未测试）：<a href="https://github.com/nilvox/node-subscription/tree/main/raw">raw/</a></li>
 <li>数据源清单：<a href="https://github.com/nilvox/node-subscription/blob/main/sources.json">sources.json</a></li></ul>
 <h2>Clash 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/clash.yaml</textarea>
 <h2>V2Ray 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/v2ray.txt</textarea>
 <p>若 GitHub Pages 访问较慢，可使用 raw 链接：<code>https://raw.githubusercontent.com/nilvox/node-subscription/main/dist/clash.yaml</code> 与 <code>.../dist/v2ray.txt</code>。</p>
-<p>GitHub Actions 每小时抓取全部数据源；每次运行的原始响应归档到 raw/YYYY-MM/DD/HHMMSS.tar.gz（内含全部原始源文件），保留最近 60 天；随后保存去重节点池、抽样验证、批量改名并更新订阅。</p>
+<p>GitHub Actions 每小时抓取全部数据源；每次运行的原始响应归档到 raw/YYYY-MM/DD/HHMMSS.tar.gz（内含全部原始源文件），保留最近 3 天；随后保存去重节点池、抽样验证、批量改名并更新订阅。</p>
 </body></html>
 """
     (DIST / "index.html").write_text(html, encoding="utf-8")
