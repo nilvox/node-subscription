@@ -74,6 +74,7 @@ from archive import (  # noqa: E402
     prune_archive,
     save_raw,
 )
+from singbox import build_singbox_config  # noqa: E402
 
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 USER_AGENT = (
@@ -618,6 +619,26 @@ def main() -> int:
         encoding="utf-8",
     )
 
+    singbox_mixed, singbox_nodes, singbox_skipped = build_singbox_config(selected, inbound_type="mixed")
+    singbox_subscription, _, _ = build_singbox_config(selected, inbound_type="tun")
+    if singbox_mixed is not None:
+        (DIST / "sing-box.json").write_text(
+            json.dumps(singbox_mixed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        (DIST / "sing-box-nodes.json").write_text(
+            json.dumps(singbox_nodes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        if singbox_subscription is not None:
+            (DIST / "sing-box-subscription.json").write_text(
+                json.dumps(singbox_subscription, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            )
+        log(
+            f"sing-box outputs: {len(singbox_nodes)} node outbounds, "
+            f"skipped {singbox_skipped} unsupported nodes"
+        )
+    else:
+        log("WARN: no sing-box compatible nodes; keeping previous sing-box outputs untouched")
+
     now = dt.datetime.now(dt.timezone.utc)
     stats_payload = {
         "updated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -633,6 +654,13 @@ def main() -> int:
         "validated": len(valid),
         "published": len(selected),
         "v2ray_uris": len(uris),
+        "singbox_nodes": len(singbox_nodes),
+        "singbox_skipped": singbox_skipped,
+        "singbox_files": {
+            "config": "sing-box.json",
+            "subscription": "sing-box-subscription.json",
+            "nodes": "sing-box-nodes.json",
+        },
         "protocols": {p: sum(1 for n in selected if n.get("type") == p) for p in sorted({str(n.get("type")) for n in selected})},
         "source_status": (
             pool_meta.get("source_status")
@@ -663,6 +691,9 @@ def main() -> int:
 <h2>订阅链接</h2><ul>
 <li>Clash / Mihomo：<a href="./clash.yaml">clash.yaml</a></li>
 <li>V2Ray / v2rayN / v2rayNG：<a href="./v2ray.txt">v2ray.txt</a></li>
+<li>sing-box 完整配置：<a href="./sing-box.json">sing-box.json</a></li>
+<li>sing-box 订阅配置（TUN 入站）：<a href="./sing-box-subscription.json">sing-box-subscription.json</a></li>
+<li>sing-box 仅节点 JSON：<a href="./sing-box-nodes.json">sing-box-nodes.json</a></li>
 <li>纯 URI 列表：<a href="./uri.txt">uri.txt</a></li>
 <li>抓取统计：<a href="./stats.json">stats.json</a></li>
 <li>完整去重节点池（未验证）：<a href="./all.yaml">all.yaml</a>（<a href="./pool-stats.json">pool-stats.json</a>）</li>
@@ -670,6 +701,8 @@ def main() -> int:
 <li>数据源清单：<a href="https://github.com/nilvox/node-subscription/blob/main/sources.json">sources.json</a></li></ul>
 <h2>Clash 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/clash.yaml</textarea>
 <h2>V2Ray 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/v2ray.txt</textarea>
+<h2>sing-box 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/sing-box-subscription.json</textarea>
+<p>sing-box 完整配置（mixed 入站，本地 127.0.0.1:2080）：<code>https://nilvox.github.io/node-subscription/sing-box.json</code>；仅节点 outbounds JSON：<code>https://nilvox.github.io/node-subscription/sing-box-nodes.json</code>。当前可用节点 <strong>{len(singbox_nodes)}</strong> 个（跳过 {singbox_skipped} 个不支持的类型/传输）。</p>
 <p>若 GitHub Pages 访问较慢，可使用 raw 链接：<code>https://raw.githubusercontent.com/nilvox/node-subscription/main/dist/clash.yaml</code> 与 <code>.../dist/v2ray.txt</code>。</p>
 <p>GitHub Actions 每小时抓取全部数据源；每次运行的原始响应归档到 raw/YYYY-MM/DD/HHMMSS.tar.gz（内含全部原始源文件），保留最近 3 天；随后保存去重节点池、抽样验证、批量改名并更新订阅。</p>
 </body></html>
