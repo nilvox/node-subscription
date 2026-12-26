@@ -642,8 +642,96 @@ def extract_nodes(text: str, source: str = "") -> list[dict[str, Any]]:
     return []
 
 
+_META_KEYS = {
+    "sub_tag", "country", "delay", "x-toolall-mihomo", "source", "origin",
+    "link", "speed", "ping", "status", "tag", "tested", "test",
+}
+_CONNECTION_KEYS = {
+    "type", "server", "port", "cipher", "password", "uuid", "alterId", "flow",
+    "tls", "servername", "sni", "network", "ws-opts", "grpc-opts", "h2-opts",
+    "http-opts", "reality-opts", "plugin", "plugin-opts", "obfs",
+    "obfs-password", "auth", "auth-str", "up", "down", "encryption",
+    "protocol", "protocol-param", "disable-sni", "reduce-rtt",
+    "congestion-controller", "udp-relay-mode", "heartbeat-interval",
+    "fingerprint", "alpn", "ports", "hop-interval",
+    "idle-session-check-interval", "min-idle-session", "max-idle-session",
+    "max-early-data", "early-data-header-name", "mtu", "udp-over-tcp-version",
+}
+
+
+def _identity_value(value: Any) -> Any:
+    if isinstance(value, dict):
+        out: dict[str, Any] = {}
+        for key in sorted(value):
+            cleaned = _identity_value(value[key])
+            if cleaned not in (None, "", [], {}, False):
+                out[str(key)] = cleaned
+        return out
+    if isinstance(value, list):
+        return [_identity_value(item) for item in value if _identity_value(item) not in (None, "")]
+    if isinstance(value, str):
+        return value.strip()
+    return value
+
+
 def dedupe_key(proxy: dict[str, Any]) -> str:
-    cleaned = {k: v for k, v in proxy.items() if not str(k).startswith("_") and k != "name"}
+    """Return a connection-identity key, ignoring labels and client tuning flags.
+
+    Two entries that point at the same endpoint with the same credentials and
+    transport configuration are duplicates even if their display name, source
+    tag, xudp/packet-encoding flags or empty YAML defaults differ.
+    """
+    ptype = str(proxy.get("type") or "").strip().lower()
+    if ptype == "hy2":
+        ptype = "hysteria2"
+    if ptype not in SUPPORTED_TYPES:
+        cleaned = {
+            k: v for k, v in proxy.items()
+            if k != "name" and not str(k).startswith("_") and k not in _META_KEYS
+        }
+        return json.dumps(cleaned, ensure_ascii=False, sort_keys=True, default=str)
+
+    p: dict[str, Any] = {}
+    for key, value in proxy.items():
+        if key in _CONNECTION_KEYS and key not in {
+            "servername", "sni", "skip-cert-verify", "client-fingerprint",
+            "udp", "xudp", "packet-encoding", "ip-version", "ipv6", "tfo",
+            "mptcp", "smux", "interface-name", "routing-mark", "dialer-proxy",
+        }:
+            p[key] = value
+
+    p["type"] = ptype
+    p["server"] = _strip_brackets(str(proxy.get("server") or "")).strip().lower()
+    try:
+        p["port"] = int(proxy.get("port") or 0)
+    except Exception:
+        p["port"] = proxy.get("port")
+
+    sni = proxy.get("servername") or proxy.get("sni")
+    if proxy.get("tls"):
+        p["tls"] = True
+        if sni:
+            p["sni"] = str(sni).strip().lower()
+    else:
+        for key in ("tls", "alpn", "reality-opts", "fingerprint"):
+            p.pop(key, None)
+
+    if p.get("network") in (None, "", "tcp"):
+        p.pop("network", None)
+    if p.get("alterId") in (0, "0", None, ""):
+        p.pop("alterId", None)
+    if p.get("flow") in ("", None):
+        p.pop("flow", None)
+    if p.get("encryption") in ("", None, "none"):
+        p.pop("encryption", None)
+    if p.get("cipher") in ("", None) and ptype == "vmess":
+        p["cipher"] = "auto"
+    if p.get("cipher") == "auto" and ptype == "vmess":
+        p.pop("cipher", None)
+    if not p.get("security") and not p.get("alpn"):
+        p.pop("alpn", None)
+
+    cleaned = _identity_value(p)
     return json.dumps(cleaned, ensure_ascii=False, sort_keys=True, default=str)
 
 

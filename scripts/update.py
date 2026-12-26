@@ -31,8 +31,8 @@ SOURCES_FILE = ROOT / "sources.json"
 MAX_FETCH_BYTES = 16 * 1024 * 1024
 FETCH_TIMEOUT = 40
 MAX_PER_SOURCE = 250
-MAX_CANDIDATES = 6000
-MAX_OUTPUT = 1500
+SAMPLE_SIZE = int(os.environ.get("SAMPLE_SIZE", "1200"))
+MAX_OUTPUT = 1200
 FETCH_CONCURRENCY = 12
 BATCH_SIZE = 180
 TEST_CONCURRENCY = 80
@@ -54,13 +54,15 @@ RESERVED_NAMES = {
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nodes import (  # noqa: E402
-    clean_name,
     clash_proxy,
     dedupe_key,
     extract_nodes,
     make_unique_name,
+    parse_uri_line,
     proxy_to_uri,
 )
+from dedupe import dedupe_nodes  # noqa: E402
+from country import assign_display_names  # noqa: E402
 
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 USER_AGENT = (
@@ -361,27 +363,28 @@ def main() -> int:
         log(f"parsed total {len(nodes)}; sample: {proxy_summary(nodes)}")
         return 0
 
-    # Global dedupe.
-    deduped: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    for node in nodes:
-        if not is_public_server(str(node.get("server") or "")):
-            continue
-        key = dedupe_key(node)
-        if key in seen:
-            continue
-        seen.add(key)
-        deduped.append(node)
-    log(f"unique candidates: {len(deduped)} ({proxy_summary(deduped)})")
-    if len(deduped) > MAX_CANDIDATES:
-        rnd = random.Random(20261226)
-        rnd.shuffle(deduped)
-        deduped = deduped[:MAX_CANDIDATES]
-        log(f"capped candidates to {len(deduped)}")
+    # Global dedupe: first occurrence wins; exact duplicate proxy configs are removed.
+    public_nodes = [node for node in nodes if is_public_server(str(node.get("server") or ""))]
+    deduped, duplicate_groups = dedupe_nodes(public_nodes)
+    duplicates_removed = len(public_nodes) - len(deduped)
+    log(
+        f"unique candidates: {len(deduped)} "
+        f"(removed {duplicates_removed} duplicate configs in {len(duplicate_groups)} groups; "
+        f"{proxy_summary(deduped)})"
+    )
+
+    # Validate a random sample of the unique pool each run instead of every candidate.
+    if len(deduped) > SAMPLE_SIZE:
+        seed_text = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H") + f":{SAMPLE_SIZE}"
+        sampled = random.Random(seed_text).sample(deduped, SAMPLE_SIZE)
+        log(f"sampled {len(sampled)} of {len(deduped)} unique candidates for validation (seed {seed_text})")
+    else:
+        sampled = list(deduped)
+        log(f"validating all {len(sampled)} unique candidates (pool smaller than sample size {SAMPLE_SIZE})")
 
     # Unique, safe display names (reserved Clash names are skipped).
     used = set(RESERVED_NAMES)
-    for node in deduped:
+    for node in sampled:
         node["name"] = make_unique_name(node.get("name"), used)
 
     tester = MihomoTester(mihomo)
@@ -390,9 +393,9 @@ def main() -> int:
             log("FATAL: mihomo cannot start with an empty config")
             return 2
         valid: list[tuple[dict[str, Any], int]] = []
-        total = len(deduped)
+        total = len(sampled)
         for batch_index, start in enumerate(range(0, total, BATCH_SIZE)):
-            batch = deduped[start : start + BATCH_SIZE]
+            batch = sampled[start : start + BATCH_SIZE]
             log(f"testing batch {batch_index + 1}/{(total + BATCH_SIZE - 1) // BATCH_SIZE} ({len(batch)} nodes)...")
             result = tester.validate_group(batch, batch_index + 1)
             valid.extend(result)
@@ -405,8 +408,35 @@ def main() -> int:
         return 3
 
     valid.sort(key=lambda item: item[1])
-    selected = [proxy for proxy, _delay in valid[:MAX_OUTPUT]]
-    delays = {str(proxy["name"]): delay for proxy, delay in valid[:MAX_OUTPUT]}
+    # Final safety dedupe: keep one node per Clash connection identity and per
+    # exported V2Ray connection identity, preferring the lowest-latency node.
+    selected: list[dict[str, Any]] = []
+    seen_clash: set[str] = set()
+    seen_uri: set[str] = set()
+    skipped_duplicates = 0
+    for proxy, _delay in valid:
+        clash_id = dedupe_key(proxy)
+        if clash_id in seen_clash:
+            skipped_duplicates += 1
+            continue
+        uri = proxy_to_uri(proxy)
+        uri_id = ""
+        if uri:
+            parsed_uri = parse_uri_line(uri)
+            uri_id = dedupe_key(parsed_uri) if parsed_uri else "uri:" + uri.split("#", 1)[0]
+        if uri_id and uri_id in seen_uri:
+            skipped_duplicates += 1
+            continue
+        seen_clash.add(clash_id)
+        if uri_id:
+            seen_uri.add(uri_id)
+        selected.append(proxy)
+        if len(selected) >= MAX_OUTPUT:
+            break
+    if skipped_duplicates:
+        log(f"final dedupe skipped {skipped_duplicates} duplicate configs/URIs")
+    country_counts = assign_display_names(selected)
+    log(f"renamed {len(selected)} nodes with flags/country codes: {country_counts}")
 
     names = [str(p["name"]) for p in selected]
     group_select = "🚀 节点选择"
@@ -468,12 +498,18 @@ def main() -> int:
         "sources": len(sources),
         "sources_ok": sum(1 for s in stats if not s.get("error")),
         "candidates": len(deduped),
+        "duplicates_removed": duplicates_removed,
+        "duplicate_groups": len(duplicate_groups),
+        "sample_size": len(sampled),
         "validated": len(valid),
         "published": len(selected),
         "v2ray_uris": len(uris),
         "protocols": {p: sum(1 for n in selected if n.get("type") == p) for p in sorted({str(n.get("type")) for n in selected})},
         "source_status": sorted(stats, key=lambda s: str(s.get("name"))),
-        "note": "Every node passed a real HTTPS request through mihomo before publication.",
+        "note": (
+            "Duplicate configs were removed globally. A random sample of the unique pool "
+            "was tested per run; every published node passed a real HTTPS request through mihomo."
+        ),
     }
     (DIST / "stats.json").write_text(json.dumps(stats_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -483,7 +519,7 @@ def main() -> int:
 <style>body{{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;max-width:720px;margin:32px auto;padding:0 18px;line-height:1.65;color:#1d232b}}code,textarea{{font-family:ui-monospace,Menlo,monospace}}textarea{{width:100%;height:110px}}a{{word-break:break-all}}li{{margin:10px 0}}</style></head>
 <body><h1>节点订阅 · Clash / V2Ray</h1>
 <p>免费公共节点自动采集与可用性验证。每个节点发布前都通过 mihomo 真实发起 HTTPS 请求，失败节点直接丢弃。</p>
-<p>最近更新（UTC）：<code>{stats_payload['updated_at']}</code><br>本轮发布 <strong>{len(selected)}</strong> 个可用节点，V2Ray 链接 <strong>{len(uris)}</strong> 条；共配置 <strong>{stats_payload['sources']}</strong> 个数据源，其中 <strong>{stats_payload['sources_ok']}</strong> 个可用。</p>
+<p>最近更新（UTC）：<code>{stats_payload['updated_at']}</code><br>本轮发布 <strong>{len(selected)}</strong> 个可用节点，V2Ray 链接 <strong>{len(uris)}</strong> 条；共配置 <strong>{stats_payload['sources']}</strong> 个数据源，其中 <strong>{stats_payload['sources_ok']}</strong> 个可用。去重后候选 <strong>{stats_payload['candidates']}</strong> 个，移除重复配置 <strong>{stats_payload['duplicates_removed']}</strong> 个；本轮随机取样 <strong>{stats_payload['sample_size']}</strong> 个验证，通过 <strong>{stats_payload['validated']}</strong> 个。</p>
 <h2>订阅链接</h2><ul>
 <li>Clash / Mihomo：<a href="./clash.yaml">clash.yaml</a></li>
 <li>V2Ray / v2rayN / v2rayNG：<a href="./v2ray.txt">v2ray.txt</a></li>

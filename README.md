@@ -20,11 +20,28 @@ GitHub Pages 访问较慢时，可直接使用仓库 raw 地址：
 ## 工作方式
 
 - **自动更新**：GitHub Actions 每 2 小时运行一次，也支持手动触发。
-- **多数据源**：`sources.json` 中维护 137 个公开节点数据源，包括 GitHub 节点聚合仓库、每日自动更新仓库，以及 `ermao.net` 等公开网站订阅入口；自动去重，单源最多取 250 个候选，全局最多验证 6000 个、发布 1500 个节点，避免单个巨型源占满结果。
-- **真实可用性验证**：候选节点交由 mihomo 逐个测速，依次尝试 `https://www.gstatic.com/generate_204` 与 `https://cp.cloudflare.com/generate_204`，任意一个成功才保留。
+- **多数据源**：`sources.json` 中维护 137 个公开节点数据源，包括 GitHub 节点聚合仓库、每日自动更新仓库，以及 `ermao.net` 等公开网站订阅入口；单源最多取 250 个候选，全局去重后每轮随机取样 1200 个（可用环境变量 `SAMPLE_SIZE` 调整）交给 mihomo 验证，最多发布 1200 个可用节点，避免单个巨型源占满结果或验证耗时过长。
+- **取样验证**：随机取样的候选交由 mihomo 逐个测速，依次尝试 `https://www.gstatic.com/generate_204` 与 `https://cp.cloudflare.com/generate_204`，任意一个成功才发布；每轮取样种子按小时变化，持续轮换覆盖节点池。
+- **去重**：聚合后先按节点配置全局去重（名称不影响判断），保留首次出现的配置；`dist/stats.json` 记录 `duplicates_removed` 与 `duplicate_groups`。
+- **节点命名**：发布节点统一命名为 `@yudievilla 国旗 国家/地区简称-序号`，例如 `@yudievilla 🇺🇸 US-01`。国家优先从节点名里的旗帜、中文国家/城市名或 ISO 简称识别；没有提示的通过服务器 IP 批量定位，失败用 `UN` 兜底。
 - **只发布可用节点**：本轮无可用节点时不会覆盖上一次结果。
 - **输出格式**：Clash / Mihomo 完整配置（含自动测速策略组）、V2Ray base64 订阅、纯 URI 列表。
 - **支持协议**：Shadowsocks、VMess、VLESS（含 Reality）、Trojan、Hysteria2、TUIC、AnyTLS；转换为 Clash 时会跳过 Clash 不支持的传输方式。
+
+## 去重工具
+
+`scripts/dedupe.py` 可单独清理 Clash YAML 或 V2Ray/URI 订阅里的重复节点配置（保留首次出现的配置；处理完整 Clash 配置时还会同步清理 `proxy-groups` 中被删除节点的引用）：
+
+```bash
+# 清理 Clash 配置并输出重复分组报告
+python3 scripts/dedupe.py dist/clash.yaml -o /tmp/clash.dedup.yaml --report /tmp/duplicates.json
+
+# 清理 V2Ray/URI 订阅（自动识别为输出 base64 格式）
+python3 scripts/dedupe.py dist/v2ray.txt -o /tmp/v2ray.dedup.txt
+
+# 直接覆盖原文件
+python3 scripts/dedupe.py clash.yaml --in-place --report /tmp/duplicates.json
+```
 
 ## 客户端
 
