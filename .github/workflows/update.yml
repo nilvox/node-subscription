@@ -26,6 +26,8 @@ jobs:
     name: Fetch, validate and publish subscriptions
     runs-on: ubuntu-latest
     timeout-minutes: 55
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,8 +39,6 @@ jobs:
       - name: Download mihomo
         run: python3 scripts/fetch_mihomo.py /tmp/mihomo
       - name: Fetch sources, validate every node, build outputs
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/update.py --mihomo /tmp/mihomo
       - name: Commit refreshed subscriptions
         run: |
