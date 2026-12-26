@@ -1,0 +1,114 @@
+{
+  "updated_at": "2026-12-26T16:42:08Z",
+  "published": 214,
+  "clients": {
+    "clash-meta": {
+      "name": "Clash Meta / Mihomo / FlClash / Clash Verge Rev",
+      "file": "clash.yaml",
+      "url": "https://nilvox.github.io/node-subscription/clash.yaml",
+      "format": "Clash YAML",
+      "supported_protocols": [
+        "anytls",
+        "hysteria2",
+        "ss",
+        "trojan",
+        "tuic",
+        "vless",
+        "vmess"
+      ],
+      "count": 214
+    },
+    "v2ray": {
+      "name": "v2rayNG / v2rayN (Xray core)",
+      "file": "v2ray.txt",
+      "url": "https://nilvox.github.io/node-subscription/v2ray.txt",
+      "format": "base64 URI subscription",
+      "supported_protocols": [
+        "ss",
+        "trojan",
+        "vless",
+        "vmess"
+      ],
+      "count": 211
+    },
+    "sing-box": {
+      "name": "sing-box",
+      "file": "sing-box-subscription.json",
+      "config_file": "sing-box.json",
+      "nodes_file": "sing-box-nodes.json",
+      "url": "https://nilvox.github.io/node-subscription/sing-box-subscription.json",
+      "format": "sing-box JSON (TUN subscription) / mixed config / outbounds",
+      "supported_protocols": [
+        "anytls",
+        "hysteria2",
+        "ss",
+        "trojan",
+        "tuic",
+        "vless",
+        "vmess"
+      ],
+      "count": 213,
+      "skipped": 1
+    },
+    "all-uri": {
+      "name": "全协议 URI（NekoBox 等支持全部协议的客户端）",
+      "file": "uri.txt",
+      "url": "https://nilvox.github.io/node-subscription/uri.txt",
+      "format": "plain URI list",
+      "supported_protocols": [
+        "anytls",
+        "hysteria2",
+        "ss",
+        "trojan",
+        "tuic",
+        "vless",
+        "vmess"
+      ],
+      "count": 214
+    }
+  },
+  "protocol_files": {
+    "ss": {
+      "file": "protocols/shadowsocks.txt",
+      "url": "https://nilvox.github.io/node-subscription/protocols/shadowsocks.txt",
+      "protocol": "ss",
+      "count": 65
+    },
+    "vmess": {
+      "file": "protocols/vmess.txt",
+      "url": "https://nilvox.github.io/node-subscription/protocols/vmess.txt",
+      "protocol": "vmess",
+      "count": 68
+    },
+    "vless": {
+      "file": "protocols/vless.txt",
+      "url": "https://nilvox.github.io/node-subscription/protocols/vless.txt",
+      "protocol": "vless",
+      "count": 78
+    },
+    "trojan": {
+      "file": "protocols/trojan.txt",
+      "url": "https://nilvox.github.io/node-subscription/protocols/trojan.txt",
+      "protocol": "trojan",
+      "count": 0
+    },
+    "hysteria2": {
+      "file": "protocols/hysteria2.txt",
+      "url": "https://nilvox.github.io/node-subscription/protocols/hysteria2.txt",
+      "protocol": "hysteria2",
+      "count": 3
+    },
+    "tuic": {
+      "file": "protocols/tuic.txt",
+      "url": "https://nilvox.github.io/node-subscription/protocols/tuic.txt",
+      "protocol": "tuic",
+      "count": 0
+    },
+    "anytls": {
+      "file": "protocols/anytls.txt",
+      "url": "https://nilvox.github.io/node-subscription/protocols/anytls.txt",
+      "protocol": "anytls",
+      "count": 0
+    }
+  }
+}
