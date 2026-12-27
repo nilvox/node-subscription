@@ -92,6 +92,7 @@ from archive import (  # noqa: E402
     save_raw,
 )
 from singbox import build_singbox_config  # noqa: E402
+from unchecked import build_unchecked_outputs  # noqa: E402
 from source_health import assess_source, check_repo_activity, now_utc  # noqa: E402
 
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
