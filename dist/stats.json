@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-27T17:37:39Z",
-  "updated_local": "2026-12-28 01:37:39 +08:00",
+  "updated_at": "2026-12-27T18:35:30Z",
+  "updated_local": "2026-12-28 02:35:30 +08:00",
   "sources": 143,
-  "sources_ok": 120,
+  "sources_ok": 143,
   "sources_checked": 143,
   "sources_removed": 0,
-  "candidates": 9931,
-  "duplicates_removed": 10826,
-  "duplicate_groups": 3571,
+  "candidates": 11165,
+  "duplicates_removed": 14113,
+  "duplicate_groups": 4165,
   "pool_file": "all.yaml",
   "sample_size": 500,
-  "sample_seed": "20261227173300:500",
-  "validated": 226,
-  "published": 226,
-  "v2ray_uris": 220,
-  "all_uris": 226,
+  "sample_seed": "20261227183046:500",
+  "validated": 248,
+  "published": 246,
+  "v2ray_uris": 240,
+  "all_uris": 246,
   "clients_file": "clients.json",
   "client_counts": {
-    "clash-meta": 226,
-    "v2ray": 220,
-    "sing-box": 226,
-    "all-uri": 226
+    "clash-meta": 246,
+    "v2ray": 240,
+    "sing-box": 246,
+    "all-uri": 246
   },
   "protocol_files": {
     "ss": {
       "file": "protocols/shadowsocks.txt",
-      "count": 64
+      "count": 92
     },
     "vmess": {
       "file": "protocols/vmess.txt",
@@ -33,15 +33,15 @@
     },
     "vless": {
       "file": "protocols/vless.txt",
-      "count": 84
+      "count": 74
     },
     "trojan": {
       "file": "protocols/trojan.txt",
-      "count": 0
+      "count": 2
     },
     "hysteria2": {
       "file": "protocols/hysteria2.txt",
-      "count": 6
+      "count": 5
     },
     "tuic": {
       "file": "protocols/tuic.txt",
@@ -49,10 +49,10 @@
     },
     "anytls": {
       "file": "protocols/anytls.txt",
-      "count": 0
+      "count": 1
     }
   },
-  "singbox_nodes": 226,
+  "singbox_nodes": 246,
   "singbox_skipped": 0,
   "singbox_files": {
     "config": "sing-box.json",
@@ -60,9 +60,11 @@
     "nodes": "sing-box-nodes.json"
   },
   "protocols": {
-    "hysteria2": 6,
-    "ss": 64,
-    "vless": 84,
+    "anytls": 1,
+    "hysteria2": 5,
+    "ss": 92,
+    "trojan": 2,
+    "vless": 74,
     "vmess": 72
   },
   "source_status": [
@@ -116,15 +118,15 @@
     },
     {
       "name": "alfred0505y-free-vpn-subscriptions",
-      "parsed": 2029,
+      "parsed": 1677,
       "error": "",
       "kind": "github",
       "repo": "alfred0505y/free-vpn-subscriptions",
       "site": "",
       "url": "https://raw.githubusercontent.com/alfred0505y/free-vpn-subscriptions/main/ALL.txt",
-      "content_sha256": "3da64da65234273a55ac08d1b7851d57bdb4236feed0a1ba6b1903da8cce7d86",
+      "content_sha256": "295543a994079446243cdb76c92c8a9fd52cc2bb8b110c7eafe81b851ccfb38c",
       "raw_file": "alfred0505y-free-vpn-subscriptions.txt",
-      "raw_bytes": 504596,
+      "raw_bytes": 427023,
       "health": {
         "status": "active",
         "reasons": []
@@ -148,12 +150,15 @@
     },
     {
       "name": "amir-all-b64",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 441,
+      "error": "",
       "kind": "github",
       "repo": "AmirVoid12/Free-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/configs_base64.txt",
+      "content_sha256": "f0c34de9a1aea7a5d60ebb09c3ae3338055cec892f8e31f95fc970764712d39c",
+      "raw_file": "amir-all-b64.txt",
+      "raw_bytes": 239996,
       "health": {
         "status": "active",
         "reasons": []
@@ -193,12 +198,15 @@
     },
     {
       "name": "anaer-proxies",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 9,
+      "error": "",
       "kind": "github",
       "repo": "anaer/Sub",
       "site": "",
       "url": "https://raw.githubusercontent.com/anaer/Sub/main/proxies.yaml",
+      "content_sha256": "806cfa74afea7cacb290d534e2123442806dd5bf8c4d5603853d2cb718e263d8",
+      "raw_file": "anaer-proxies.txt",
+      "raw_bytes": 6710,
       "health": {
         "status": "active",
         "reasons": []
@@ -212,9 +220,9 @@
       "repo": "Andrejewild/happ-v2rayng-configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/Andrejewild/happ-v2rayng-configs/main/sub.txt",
-      "content_sha256": "0527fdb5b57b79e2bfaaac75aacdc1b04a98b471a7ffa48258169a1f35bb0566",
+      "content_sha256": "df8c6c28e0ffa5c77fd31785fb27fcb130c3779db28e9d008899879cb098f5bd",
       "raw_file": "andrejewild-happ-v2rayng-configs.txt",
-      "raw_bytes": 7445,
+      "raw_bytes": 7291,
       "health": {
         "status": "active",
         "reasons": []
@@ -228,9 +236,9 @@
       "repo": "Andrejewild/hiddify-singbox-configs-ru",
       "site": "",
       "url": "https://raw.githubusercontent.com/Andrejewild/hiddify-singbox-configs-ru/main/sub.txt",
-      "content_sha256": "0527fdb5b57b79e2bfaaac75aacdc1b04a98b471a7ffa48258169a1f35bb0566",
+      "content_sha256": "df8c6c28e0ffa5c77fd31785fb27fcb130c3779db28e9d008899879cb098f5bd",
       "raw_file": "andrejewild-hiddify-singbox-configs-ru.txt",
-      "raw_bytes": 7445,
+      "raw_bytes": 7291,
       "health": {
         "status": "active",
         "reasons": []
@@ -286,12 +294,15 @@
     },
     {
       "name": "au1rxx-clash",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 1995,
+      "error": "",
       "kind": "github",
       "repo": "Au1rxx/free-vpn-subscriptions",
       "site": "",
       "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml",
+      "content_sha256": "e1a2a14ead2682c7dd4e313437876dc466848c2f695ddd000317a2e7bf657080",
+      "raw_file": "au1rxx-clash.txt",
+      "raw_bytes": 733689,
       "health": {
         "status": "active",
         "reasons": []
@@ -299,15 +310,15 @@
     },
     {
       "name": "au1rxx-v2ray",
-      "parsed": 1996,
+      "parsed": 1995,
       "error": "",
       "kind": "github",
       "repo": "Au1rxx/free-vpn-subscriptions",
       "site": "",
       "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt",
-      "content_sha256": "5ca61204fa86a01235da9ab5621c67abe87b2ede222e3aaf3a2fa35c395fbbc9",
+      "content_sha256": "5b1d8c26d6ad8295ed922c6ec7bd628f5e8ac56b38a23fc58b9f42cdf9847af5",
       "raw_file": "au1rxx-v2ray.txt",
-      "raw_bytes": 619316,
+      "raw_bytes": 621224,
       "health": {
         "status": "active",
         "reasons": []
@@ -321,7 +332,7 @@
       "repo": "auuuu4/clash-sub-auto",
       "site": "",
       "url": "https://raw.githubusercontent.com/auuuu4/clash-sub-auto/main/s/y37ocm2gmz4m018gwkfbrraeaijr/sub.yaml",
-      "content_sha256": "1084ac91fb7bf95b7016a177809e19f8daa770cfa23126ec2e84dbec299af5a7",
+      "content_sha256": "07ee0dbc16bd2ec9f34c82024871787c2936626a0cda18995834f9314da86933",
       "raw_file": "auuuu4-clash-sub-auto.txt",
       "raw_bytes": 86212,
       "health": {
@@ -395,12 +406,15 @@
     },
     {
       "name": "brown-short",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 1791,
+      "error": "",
       "kind": "github",
       "repo": "Brown8600/free-vpn-sub-bilingual",
       "site": "",
       "url": "https://raw.githubusercontent.com/Brown8600/free-vpn-sub-bilingual/main/configs/all.short.txt",
+      "content_sha256": "4a61b0093d8ab7c172574dee68ffc12a7c3b7be3c22a99372cfa83f0eaa9b4b5",
+      "raw_file": "brown-short.txt",
+      "raw_bytes": 484175,
       "health": {
         "status": "active",
         "reasons": []
@@ -424,12 +438,15 @@
     },
     {
       "name": "caa-family-caa-v2ray",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 3031,
+      "error": "",
       "kind": "github",
       "repo": "CAA-Family/CAA_V2ray",
       "site": "",
       "url": "https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/All-Configs",
+      "content_sha256": "5e751d8c7d17145bc33e396ac4d9e1e1c2608f1cd2769d00563daef076114159",
+      "raw_file": "caa-family-caa-v2ray.txt",
+      "raw_bytes": 747340,
       "health": {
         "status": "active",
         "reasons": []
@@ -469,12 +486,15 @@
     },
     {
       "name": "chengaopan-automergepublicnodes",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 298,
+      "error": "",
       "kind": "github",
       "repo": "chengaopan/AutoMergePublicNodes",
       "site": "",
       "url": "https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/list.meta.yml",
+      "content_sha256": "54bf8aba8a83320ad589ada81939510d22e482fa1755cc7a51000e5d7cd23a32",
+      "raw_file": "chengaopan-automergepublicnodes.txt",
+      "raw_bytes": 507772,
       "health": {
         "status": "active",
         "reasons": []
@@ -594,12 +614,15 @@
     },
     {
       "name": "dailyfree-v2ray",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 3866,
+      "error": "",
       "kind": "github",
       "repo": "cbusifabcap/daily_free_vpn",
       "site": "",
       "url": "https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/V2Ray.yml",
+      "content_sha256": "7fb71962d32e1686c23b77d5f07156c0a0b533b910c4dc1280fc5338340d34c2",
+      "raw_file": "dailyfree-v2ray.txt",
+      "raw_bytes": 1196452,
       "health": {
         "status": "active",
         "reasons": []
@@ -655,15 +678,15 @@
     },
     {
       "name": "elmoshy-aenet-subs",
-      "parsed": 20,
+      "parsed": 21,
       "error": "",
       "kind": "github",
       "repo": "Elmoshy/aenet-subs",
       "site": "",
       "url": "https://raw.githubusercontent.com/Elmoshy/aenet-subs/main/subs.txt",
-      "content_sha256": "613ada58b7a539219735d1203b6bfc263df4717582a3a681e5364438c870644e",
+      "content_sha256": "d7dbcfa53420aedd0c4783849232bc6ff42e09dfaab98eb1fefc8a119c109f68",
       "raw_file": "elmoshy-aenet-subs.txt",
-      "raw_bytes": 5997,
+      "raw_bytes": 6113,
       "health": {
         "status": "active",
         "reasons": []
@@ -767,15 +790,15 @@
     },
     {
       "name": "farshid78-free-v2ray-configs",
-      "parsed": 4803,
+      "parsed": 4833,
       "error": "",
       "kind": "github",
       "repo": "farshid78/Free-v2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/farshid78/Free-v2ray-Configs/main/light/clash.yaml",
-      "content_sha256": "3146dcd64639d3a1e7a2b045e98f24d4b3ad83c09761c1076f7d5907f55bd7cf",
+      "content_sha256": "08911be8b3008dec0cd8320629f7dcd9a6cbd7cdc2cf0b5205b2c858a52f5718",
       "raw_file": "farshid78-free-v2ray-configs.txt",
-      "raw_bytes": 1794623,
+      "raw_bytes": 1807765,
       "health": {
         "status": "active",
         "reasons": []
@@ -783,11 +806,15 @@
     },
     {
       "name": "freeclashnode-site-clash",
-      "parsed": 0,
-      "error": "The read operation timed out",
+      "parsed": 326,
+      "error": "",
       "kind": "website_daily",
       "repo": "",
       "site": "https://www.freeclashnode.com/free-node/",
+      "url": "https://node.freeclashnode.com/uploads/2026/12/0-20261228.yaml",
+      "content_sha256": "61ba89e441919320c706c43d51d1341286b133a25c88b02971f59a002683766d",
+      "raw_file": "freeclashnode-site-clash.txt",
+      "raw_bytes": 225714,
       "health": {
         "status": "active",
         "reasons": []
@@ -795,11 +822,15 @@
     },
     {
       "name": "freeclashnode-site-v2ray",
-      "parsed": 0,
-      "error": "The read operation timed out",
+      "parsed": 148,
+      "error": "",
       "kind": "website_daily",
       "repo": "",
       "site": "https://www.freeclashnode.com/free-node/",
+      "url": "https://node.freeclashnode.com/uploads/2026/12/1-20261228.txt",
+      "content_sha256": "5f7757d88f9041e3c00d21e6b0a238c9c76ad09b7c9b43d674ea19659e6ce658",
+      "raw_file": "freeclashnode-site-v2ray.txt",
+      "raw_bytes": 72340,
       "health": {
         "status": "active",
         "reasons": []
@@ -823,12 +854,15 @@
     },
     {
       "name": "freeharbor-b64",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 39,
+      "error": "",
       "kind": "github",
       "repo": "Leechuihui/FreeHarbor",
       "site": "",
       "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt",
+      "content_sha256": "f1570e98565c213c73fc04d91139c30d5758b832885b7ead4c71a05e5c6e029d",
+      "raw_file": "freeharbor-b64.txt",
+      "raw_bytes": 17965,
       "health": {
         "status": "active",
         "reasons": []
@@ -836,15 +870,15 @@
     },
     {
       "name": "freeharbor-clash",
-      "parsed": 38,
+      "parsed": 39,
       "error": "",
       "kind": "github",
       "repo": "Leechuihui/FreeHarbor",
       "site": "",
       "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/clients/clash.yaml",
-      "content_sha256": "35981f75586e7bc8eb39692226dc94bd0150babe9bd61ab390ea1dd79efaf00a",
+      "content_sha256": "25189b6440a8c716639e4d1324fc247b9ede9ff71da612f8cde367eea7027aa0",
       "raw_file": "freeharbor-clash.txt",
-      "raw_bytes": 14119,
+      "raw_bytes": 14145,
       "health": {
         "status": "active",
         "reasons": []
@@ -852,15 +886,15 @@
     },
     {
       "name": "freenodess-freenodess",
-      "parsed": 1995,
+      "parsed": 1996,
       "error": "",
       "kind": "github",
       "repo": "freenodess/freenodess",
       "site": "",
       "url": "https://raw.githubusercontent.com/freenodess/freenodess/main/nodes/clash.yaml",
-      "content_sha256": "1adaa5d99f944bbf880d312f4c2c03a077d1f2f25e8742829a4af8202b508962",
+      "content_sha256": "2478a8263b503ec80f297537bd231ff40afca49df84c2829823d2499983d189a",
       "raw_file": "freenodess-freenodess.txt",
-      "raw_bytes": 718718,
+      "raw_bytes": 735220,
       "health": {
         "status": "active",
         "reasons": []
@@ -932,12 +966,15 @@
     },
     {
       "name": "guhaoxin123-dsh-vpn",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 2048,
+      "error": "",
       "kind": "github",
       "repo": "guhaoxin123/dsh-vpn",
       "site": "",
       "url": "https://raw.githubusercontent.com/guhaoxin123/dsh-vpn/main/clash.yaml",
+      "content_sha256": "756a1fa4bcdaa25e6d25b0f7c8fdfc240f53044ecce9cbfd44e4eaf655fd025b",
+      "raw_file": "guhaoxin123-dsh-vpn.txt",
+      "raw_bytes": 582059,
       "health": {
         "status": "active",
         "reasons": []
@@ -961,12 +998,15 @@
     },
     {
       "name": "haiwanai-v2ray",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 160,
+      "error": "",
       "kind": "github",
       "repo": "haiwanai/free-nodes",
       "site": "",
       "url": "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.txt",
+      "content_sha256": "9abad2e102d7b17b090aa8b61066cfea08242594e34e633681fa7983610d5b8d",
+      "raw_file": "haiwanai-v2ray.txt",
+      "raw_bytes": 35924,
       "health": {
         "status": "active",
         "reasons": []
@@ -974,15 +1014,15 @@
     },
     {
       "name": "hamedcode-port-based-v2ray-configs",
-      "parsed": 4528,
+      "parsed": 3251,
       "error": "",
       "kind": "github",
       "repo": "hamedcode/port-based-v2ray-configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/ss.txt",
-      "content_sha256": "a83442c99c94cf8fddd710559a2dd41b8e65af0fc7ebf10a54830c1ca48a784e",
+      "content_sha256": "448bafb45c28c20676d47022ffeac5f8493c73b75ec8275293c58aa606e9652d",
       "raw_file": "hamedcode-port-based-v2ray-configs.txt",
-      "raw_bytes": 614633,
+      "raw_bytes": 430959,
       "health": {
         "status": "active",
         "reasons": []
@@ -990,15 +1030,15 @@
     },
     {
       "name": "hamedmoradi70701-dotcom-free-v2ray-configs",
-      "parsed": 12293,
+      "parsed": 13194,
       "error": "",
       "kind": "github",
       "repo": "hamedmoradi70701-dotcom/Free-v2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/hamedmoradi70701-dotcom/Free-v2ray-Configs/main/heavy/clash.yaml",
-      "content_sha256": "ca485bf818f801ac575178f45cd87084181299b0dd84b89b89181b8c4428b694",
+      "content_sha256": "935440fd270627c2357cc99b31e7ec9543b44dfc45578253ac155106e5f4a820",
       "raw_file": "hamedmoradi70701-dotcom-free-v2ray-configs.txt",
-      "raw_bytes": 4839968,
+      "raw_bytes": 5391015,
       "health": {
         "status": "active",
         "reasons": []
@@ -1006,12 +1046,15 @@
     },
     {
       "name": "hbc1997-nodefusion",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 16,
+      "error": "",
       "kind": "github",
       "repo": "hbc1997/nodefusion",
       "site": "",
       "url": "https://raw.githubusercontent.com/hbc1997/nodefusion/main/out/clash.yaml",
+      "content_sha256": "16c9e3a547e39c704710a71f236d2ad271c7693dd54c6b46ac792bfb56202cc7",
+      "raw_file": "hbc1997-nodefusion.txt",
+      "raw_bytes": 5466,
       "health": {
         "status": "active",
         "reasons": []
@@ -1025,9 +1068,9 @@
       "repo": "hello-world-1989/cn-news",
       "site": "",
       "url": "https://raw.githubusercontent.com/hello-world-1989/cn-news/main/clash-free.yaml",
-      "content_sha256": "a21c3625af5170616ef5303c0bf5bd3566360364439197af1e6080aedf94a649",
+      "content_sha256": "58e5ac4028bb34bdb2850cc1685817f457cc7dad26fd2882181580f87818ca81",
       "raw_file": "hello-world-1989-cn-news.txt",
-      "raw_bytes": 531407,
+      "raw_bytes": 531416,
       "health": {
         "status": "active",
         "reasons": []
@@ -1083,15 +1126,15 @@
     },
     {
       "name": "igareck-vpn-configs-for-russia",
-      "parsed": 385,
+      "parsed": 375,
       "error": "",
       "kind": "github",
       "repo": "igareck/vpn-configs-for-russia",
       "site": "",
       "url": "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Clash/PROXIES_ONLY/BLACK_VLESS_RUS_clash_proxies.yaml",
-      "content_sha256": "981ae2fdbce0d555ec630da557248c28391deb8a7c689e8c7ccbe8594b175286",
+      "content_sha256": "76ab2361431567cb3d3def5dad50dd6241e8a50a77f4a8568cce927e9f603881",
       "raw_file": "igareck-vpn-configs-for-russia.txt",
-      "raw_bytes": 231363,
+      "raw_bytes": 226141,
       "health": {
         "status": "active",
         "reasons": []
@@ -1099,12 +1142,15 @@
     },
     {
       "name": "ishalumi-proxy-node-collector",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 4011,
+      "error": "",
       "kind": "github",
       "repo": "ishalumi/proxy-node-collector",
       "site": "",
       "url": "https://raw.githubusercontent.com/ishalumi/proxy-node-collector/main/output/nodes.txt",
+      "content_sha256": "0d95059e2df1aa50be1788719459ccd19a0086ed4d4523398931821a68c2460c",
+      "raw_file": "ishalumi-proxy-node-collector.txt",
+      "raw_bytes": 1014070,
       "health": {
         "status": "active",
         "reasons": []
@@ -1112,12 +1158,15 @@
     },
     {
       "name": "javadz501-sub0",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 116,
+      "error": "",
       "kind": "github",
       "repo": "javadz501/SUB0",
       "site": "",
       "url": "https://raw.githubusercontent.com/javadz501/SUB0/main/configs/proxy_configs.txt",
+      "content_sha256": "818296068f10317e1c003ebc6c6174474b923b18c348d4ae979864a13a462703",
+      "raw_file": "javadz501-sub0.txt",
+      "raw_bytes": 20825,
       "health": {
         "status": "active",
         "reasons": []
@@ -1269,15 +1318,15 @@
     },
     {
       "name": "lfbibi-lfbibi-dl",
-      "parsed": 293,
+      "parsed": 294,
       "error": "",
       "kind": "github",
       "repo": "lfbibi/LFBIBI-DL",
       "site": "",
       "url": "https://raw.githubusercontent.com/lfbibi/LFBIBI-DL/main/sub",
-      "content_sha256": "6cf010fba90198859ed073348bc42281b99c98ea166f19b8b4c87b471e64de3e",
+      "content_sha256": "342d3e1ca980bfac30a56a2a064dbcdc0ef86eaa2ff2a450a19cb88e0dd122a5",
       "raw_file": "lfbibi-lfbibi-dl.txt",
-      "raw_bytes": 101053,
+      "raw_bytes": 100701,
       "health": {
         "status": "active",
         "reasons": []
@@ -1365,12 +1414,15 @@
     },
     {
       "name": "ma-1003-pony-nodes",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 80,
+      "error": "",
       "kind": "github",
       "repo": "ma-1003/pony-nodes",
       "site": "",
       "url": "https://raw.githubusercontent.com/ma-1003/pony-nodes/main/dist/clash.yaml",
+      "content_sha256": "b958ce6b698911aaf474e64588782900a48ccf5d5cb1ca36ebef384709b3f9e3",
+      "raw_file": "ma-1003-pony-nodes.txt",
+      "raw_bytes": 23473,
       "health": {
         "status": "active",
         "reasons": []
@@ -1442,15 +1494,15 @@
     },
     {
       "name": "metafetch-b64",
-      "parsed": 2258,
+      "parsed": 2236,
       "error": "",
       "kind": "github",
       "repo": "lanzm/MetaFetch",
       "site": "",
       "url": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.b64",
-      "content_sha256": "504dbff1f470b028e3208b7b8b8168b7ab8f15c56bd92685bf1f2c6b02d433a8",
+      "content_sha256": "a9afb53923a5ad2ef1b407747d93023d89a54ac79dd6f6ea30b46cac75ec248f",
       "raw_file": "metafetch-b64.txt",
-      "raw_bytes": 625204,
+      "raw_bytes": 617932,
       "health": {
         "status": "active",
         "reasons": []
@@ -1458,15 +1510,15 @@
     },
     {
       "name": "metafetch-clash",
-      "parsed": 2263,
+      "parsed": 2241,
       "error": "",
       "kind": "github",
       "repo": "lanzm/MetaFetch",
       "site": "",
       "url": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.meta.yml",
-      "content_sha256": "c8254eb6c7e8cf7068a32fb65c65ed9afadd834212ce31bcc9a935dab1fef498",
+      "content_sha256": "701571e07997e8330f77c3cf06a16907e48497f2d40dbd2e56f41f9342f54581",
       "raw_file": "metafetch-clash.txt",
-      "raw_bytes": 578094,
+      "raw_bytes": 573754,
       "health": {
         "status": "active",
         "reasons": []
@@ -1522,15 +1574,15 @@
     },
     {
       "name": "mirrorrepomagic-free-v2ray-public-list",
-      "parsed": 14400,
+      "parsed": 14151,
       "error": "",
       "kind": "github",
       "repo": "mirrorrepomagic/free-v2ray-public-list",
       "site": "",
       "url": "https://raw.githubusercontent.com/mirrorrepomagic/free-v2ray-public-list/main/vless_configs.txt",
-      "content_sha256": "e9eb96829590eefc6f0fbf751b643f9eaf5ca6d0337db530181d4a738c1254db",
+      "content_sha256": "a2e2cb54254203c43ddafb9115c3b4f6cb448303964c0cba7307fc334f0a1ef8",
       "raw_file": "mirrorrepomagic-free-v2ray-public-list.txt",
-      "raw_bytes": 3748487,
+      "raw_bytes": 3680969,
       "health": {
         "status": "active",
         "reasons": []
@@ -1538,15 +1590,15 @@
     },
     {
       "name": "mohammadbahemmat-v2ray-collector",
-      "parsed": 1102,
+      "parsed": 854,
       "error": "",
       "kind": "github",
       "repo": "MohammadBahemmat/V2ray-Collector",
       "site": "",
       "url": "https://raw.githubusercontent.com/MohammadBahemmat/V2ray-Collector/main/all_servers.txt",
-      "content_sha256": "3e07136ca8a2389ec003d40bb628eab86623681d99fa3196bac72a5134090626",
+      "content_sha256": "60ef3ec0b5e10521a1d4f4af31254866cbf7acf4bc85e39582d3739d5e9def0c",
       "raw_file": "mohammadbahemmat-v2ray-collector.txt",
-      "raw_bytes": 400799,
+      "raw_bytes": 282542,
       "health": {
         "status": "active",
         "reasons": []
@@ -1570,15 +1622,15 @@
     },
     {
       "name": "mustafabaqer-vestranet-nodes",
-      "parsed": 728,
+      "parsed": 771,
       "error": "",
       "kind": "github",
       "repo": "MustafaBaqer/VestraNet-Nodes",
       "site": "",
       "url": "https://raw.githubusercontent.com/MustafaBaqer/VestraNet-Nodes/main/protocols/vless.txt",
-      "content_sha256": "33d201e945c39c83c510198733600aabfa5c0b2c3101853ab05c0c6d65dc70e6",
+      "content_sha256": "82892d6f181443692960f86b15f528bff04baf4927f777a40f24613b6f6c2dab",
       "raw_file": "mustafabaqer-vestranet-nodes.txt",
-      "raw_bytes": 183625,
+      "raw_bytes": 184891,
       "health": {
         "status": "active",
         "reasons": []
@@ -1602,12 +1654,15 @@
     },
     {
       "name": "nichecer-shadowrocket-node-share",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 82,
+      "error": "",
       "kind": "github",
       "repo": "nichecer/shadowrocket-node-share",
       "site": "",
       "url": "https://raw.githubusercontent.com/nichecer/shadowrocket-node-share/main/sub.txt",
+      "content_sha256": "ce54461602c5677a2878eba725f40b6ba613b106a4302e8976b984cfeb8e0235",
+      "raw_file": "nichecer-shadowrocket-node-share.txt",
+      "raw_bytes": 32253,
       "health": {
         "status": "active",
         "reasons": []
@@ -1701,9 +1756,9 @@
       "repo": "Pawdroid/Free-servers",
       "site": "",
       "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
-      "content_sha256": "4b1c14aa88eec2cfac7c6fee6da7e25452dce3be54e7eb287a217a2450a204e2",
+      "content_sha256": "f1fa3414f8e36b8898612336c84d5b75249284ef41e1fa862811ad9c8ad1d9dd",
       "raw_file": "pawdroid-free-servers.txt",
-      "raw_bytes": 9372,
+      "raw_bytes": 8716,
       "health": {
         "status": "active",
         "reasons": []
@@ -1711,12 +1766,15 @@
     },
     {
       "name": "pornnewbee-free-vless-vpn",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 7,
+      "error": "",
       "kind": "github",
       "repo": "pornnewbee/free-vless-VPN",
       "site": "",
       "url": "https://raw.githubusercontent.com/pornnewbee/free-vless-VPN/main/nodes/ech.txt",
+      "content_sha256": "6eccf1c405a3a63419360a005667a63c6fdecf878b2a75ac2406ad2de963e5b1",
+      "raw_file": "pornnewbee-free-vless-vpn.txt",
+      "raw_bytes": 2084,
       "health": {
         "status": "active",
         "reasons": []
@@ -1740,15 +1798,15 @@
     },
     {
       "name": "proxyrift-all",
-      "parsed": 1873,
+      "parsed": 1869,
       "error": "",
       "kind": "github",
       "repo": "rekt0ro/ProxyRift",
       "site": "",
       "url": "https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/all.txt",
-      "content_sha256": "bc566866af515043943386604259628cda1f32c03fcd894eafe1e5330a8e1311",
+      "content_sha256": "6a23e4cf669b5c7eaa234b02b3effd054c58b8e0987c6ae0500ec9e840781f50",
       "raw_file": "proxyrift-all.txt",
-      "raw_bytes": 546109,
+      "raw_bytes": 546645,
       "health": {
         "status": "active",
         "reasons": []
@@ -1756,12 +1814,15 @@
     },
     {
       "name": "qode-curated",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 509,
+      "error": "",
       "kind": "github",
       "repo": "q31r/Qode-free-v2ray-proxy",
       "site": "",
       "url": "https://raw.githubusercontent.com/q31r/Qode-free-v2ray-proxy/main/nodes_curated_Base64.txt",
+      "content_sha256": "e75a395cb3cc1a64ae6523a4c676ceaf163dee2f9c6a1fc94391fa3e5b411d73",
+      "raw_file": "qode-curated.txt",
+      "raw_bytes": 187096,
       "health": {
         "status": "active",
         "reasons": []
@@ -1769,15 +1830,15 @@
     },
     {
       "name": "radikal-all-b64",
-      "parsed": 8277,
+      "parsed": 8282,
       "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs_base64.txt",
-      "content_sha256": "26220432c183a25e3b2f3dcbf6103476480a96821e35d074f86129c9a80abf29",
+      "content_sha256": "89ac518479a25ad3a736e0a4482deab7ed023cb73f2cd145912c5492a00e915c",
       "raw_file": "radikal-all-b64.txt",
-      "raw_bytes": 3100844,
+      "raw_bytes": 3106560,
       "health": {
         "status": "active",
         "reasons": []
@@ -1785,15 +1846,15 @@
     },
     {
       "name": "radikal-all-clash",
-      "parsed": 8375,
+      "parsed": 8379,
       "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/clash.yaml",
-      "content_sha256": "e9b72a9415f041bc3b3581f669a9358da27dfa17b3f2da4381fd8758be713642",
+      "content_sha256": "f288dbfac244f0547526d1ddb87161af069e9fac5634f178c948a597971f9077",
       "raw_file": "radikal-all-clash.txt",
-      "raw_bytes": 3652747,
+      "raw_bytes": 3655475,
       "health": {
         "status": "active",
         "reasons": []
@@ -1801,15 +1862,15 @@
     },
     {
       "name": "radikal-verified-b64",
-      "parsed": 1710,
+      "parsed": 1612,
       "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base64.txt",
-      "content_sha256": "1bbdb333672148ee844f7094063f276d731e57546662aa3163e75af8a8e3a003",
+      "content_sha256": "99ffbee8af047fa8cbf664d552eca9a20ecf438ec53e7369059a048e9565cbb4",
       "raw_file": "radikal-verified-b64.txt",
-      "raw_bytes": 579261,
+      "raw_bytes": 551161,
       "health": {
         "status": "active",
         "reasons": []
@@ -1817,15 +1878,15 @@
     },
     {
       "name": "radikal-verified-clash",
-      "parsed": 1715,
+      "parsed": 1617,
       "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/clash.yaml",
-      "content_sha256": "a6f952f52653161ade899933cb3d2492a72eef2f717850759fe4da768b33c642",
+      "content_sha256": "fdc082caf5c4819c68c4959f63e06bbae7e32f254bca995278180ca2698aacb4",
       "raw_file": "radikal-verified-clash.txt",
-      "raw_bytes": 693523,
+      "raw_bytes": 655470,
       "health": {
         "status": "active",
         "reasons": []
@@ -1865,15 +1926,15 @@
     },
     {
       "name": "shaoyouvip-all",
-      "parsed": 1,
+      "parsed": 26,
       "error": "",
       "kind": "github",
       "repo": "shaoyouvip/free",
       "site": "",
       "url": "https://raw.githubusercontent.com/shaoyouvip/free/main/all.yaml",
-      "content_sha256": "d450865b67305e251d40812975495ffe60512b50282e689bb1d53d470fff8be8",
+      "content_sha256": "5625ce6ebe84e4b1d507f5e61868efe61882f41524c4cac3d9f261d07e355075",
       "raw_file": "shaoyouvip-all.txt",
-      "raw_bytes": 730,
+      "raw_bytes": 26810,
       "health": {
         "status": "active",
         "reasons": []
@@ -1881,15 +1942,15 @@
     },
     {
       "name": "shaoyouvip-b64",
-      "parsed": 1,
+      "parsed": 26,
       "error": "",
       "kind": "github",
       "repo": "shaoyouvip/free",
       "site": "",
       "url": "https://raw.githubusercontent.com/shaoyouvip/free/main/base64.txt",
-      "content_sha256": "a79c6631687ff1d3e49666e509248e9cb4c39bb6bd8dc8db33049b7984438e20",
+      "content_sha256": "decc5475de6c5a9b1566311e0ee7e4db7d543888d3b9be6ecc94bbdcdb9a702b",
       "raw_file": "shaoyouvip-b64.txt",
-      "raw_bytes": 404,
+      "raw_bytes": 16372,
       "health": {
         "status": "active",
         "reasons": []
@@ -1945,12 +2006,15 @@
     },
     {
       "name": "solispirit-solvpn",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 50,
+      "error": "",
       "kind": "github",
       "repo": "SoliSpirit/SolVPN",
       "site": "",
       "url": "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub4.txt",
+      "content_sha256": "df0d2215f89c2d1b4cd0383dfc663581ab7ad3143f80f56f9c827e375d0a4849",
+      "raw_file": "solispirit-solvpn.txt",
+      "raw_bytes": 10521,
       "health": {
         "status": "active",
         "reasons": []
@@ -1958,15 +2022,15 @@
     },
     {
       "name": "st0rer-proxy-sub",
-      "parsed": 42,
+      "parsed": 48,
       "error": "",
       "kind": "github",
       "repo": "st0rer/proxy-sub",
       "site": "",
       "url": "https://raw.githubusercontent.com/st0rer/proxy-sub/main/clash.yaml",
-      "content_sha256": "40ca3b09b98b91943626414dbaf21d3bb926977b7fdb26a5ba5c5508dffce71a",
+      "content_sha256": "82dc853a98166c130c13976a1efac3ef722320c2ca9da3af13d645b49b9bdbaf",
       "raw_file": "st0rer-proxy-sub.txt",
-      "raw_bytes": 16467,
+      "raw_bytes": 18603,
       "health": {
         "status": "active",
         "reasons": []
@@ -2006,12 +2070,15 @@
     },
     {
       "name": "twj0-subseek",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 16331,
+      "error": "",
       "kind": "github",
       "repo": "twj0/subseek",
       "site": "",
       "url": "https://raw.githubusercontent.com/twj0/subseek/master/data/sub_github_base64.txt",
+      "content_sha256": "a94e6909bd0cb7f625121d131ba74b5f84fd3eae9e40b913f905cf6058ea6e60",
+      "raw_file": "twj0-subseek.txt",
+      "raw_bytes": 7840272,
       "health": {
         "status": "active",
         "reasons": []
@@ -2035,12 +2102,15 @@
     },
     {
       "name": "v2raydog-node-free-nodes",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 17,
+      "error": "",
       "kind": "github",
       "repo": "v2raydog-node/free-nodes",
       "site": "",
       "url": "https://raw.githubusercontent.com/v2raydog-node/free-nodes/main/clash.yaml",
+      "content_sha256": "31fc8e33d24c23289077a62f189eb46d48d24e4d94fef5a9eb4962875d10bdd0",
+      "raw_file": "v2raydog-node-free-nodes.txt",
+      "raw_bytes": 5815,
       "health": {
         "status": "active",
         "reasons": []
@@ -2144,12 +2214,15 @@
     },
     {
       "name": "vpn-subcription-links-clashx-v2ray-topfreeproxy",
-      "parsed": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached",
+      "parsed": 2667,
+      "error": "",
       "kind": "github",
       "repo": "VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy",
       "site": "",
       "url": "https://raw.githubusercontent.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy/main/combine/clash.config.yaml",
+      "content_sha256": "a94e45a00636f3bf4e350c8eebf163486591d00bb659a4493f485554498ae4c0",
+      "raw_file": "vpn-subcription-links-clashx-v2ray-topfreeproxy.txt",
+      "raw_bytes": 1776168,
       "health": {
         "status": "active",
         "reasons": []
@@ -2195,9 +2268,9 @@
       "repo": "xiaozeng2515/vpngate-jp-sub",
       "site": "",
       "url": "https://raw.githubusercontent.com/xiaozeng2515/vpngate-jp-sub/main/sub.yaml",
-      "content_sha256": "0ec65f143b0d958d7d6a442beca7133342bd35e6a1431dfe8fc9c0bc88155f88",
+      "content_sha256": "e189ef4ad34d6de720f508b86c0e4e32d84816d56438f2fe174864cc05c60daf",
       "raw_file": "xiaozeng2515-vpngate-jp-sub.txt",
-      "raw_bytes": 50674,
+      "raw_bytes": 51340,
       "health": {
         "status": "active",
         "reasons": []
@@ -2292,11 +2365,11 @@
     "day_dir": "raw/2026-12/28",
     "retention_days": 3,
     "format": "txt",
-    "snapshots_today": 1,
-    "last_snapshot": "raw/2026-12/28/013251.txt",
+    "snapshots_today": 2,
+    "last_snapshot": "raw/2026-12/28/023038.txt",
     "snapshot_parts": 1,
-    "files": 120,
-    "bytes": 87729181
+    "files": 143,
+    "bytes": 103603881
   },
   "note": "Raw source responses are archived hourly as plain text in raw/YYYY-MM/DD/HHMMSS.txt before parsing/dedupe/test and kept for 3 days. The complete deduplicated pool is saved in dist/all.yaml before validation. A small random sample is tested in GitHub Actions with mihomo; every published node passed a real HTTPS request before being renamed."
 }
