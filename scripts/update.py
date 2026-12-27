@@ -663,9 +663,11 @@ def main() -> int:
         DIST.mkdir(parents=True, exist_ok=True)
         pool_used = set(RESERVED_NAMES)
         pool_proxies: list[dict[str, Any]] = []
+        pool_named: list[dict[str, Any]] = []
         for node in deduped:
             item = dict(node)
             item["name"] = make_unique_name(item.get("name"), pool_used)
+            pool_named.append(item)
             pool_proxies.append(clash_proxy(item))
         (DIST / "all.yaml").write_text(
             yaml.safe_dump({"proxies": pool_proxies}, allow_unicode=True, sort_keys=False, width=100000),
@@ -691,6 +693,14 @@ def main() -> int:
             json.dumps(pool_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
         log(f"saved complete deduped pool: {len(deduped)} unique nodes -> dist/all.yaml")
+        unchecked_manifest = build_unchecked_outputs(pool_named, DIST)
+        log(
+            "unchecked client outputs: "
+            + ", ".join(
+                f"{k}={v.get('count')} ({v.get('file')})"
+                for k, v in unchecked_manifest.get("clients", {}).items()
+            )
+        )
         if pool_only:
             log("DONE: pool-only mode; validation and published subscriptions left untouched")
             return 0
@@ -982,6 +992,7 @@ def main() -> int:
 <li>抓取统计：<a href="./stats.json">stats.json</a></li>
 <li>完整去重节点池（未验证）：<a href="./all.yaml">all.yaml</a>（<a href="./pool-stats.json">pool-stats.json</a>）</li>
 <li>原始数据归档（保留 3 天，未去重未测试）：<a href="https://github.com/nilvox/node-subscription/tree/main/raw">raw/</a></li>
+<li>去重后未测试的客户端订阅：<a href="./unchecked/clients.json">unchecked/clients.json</a>（Clash / V2Ray / sing-box / URI）</li>
 <li>数据源清单：<a href="https://github.com/nilvox/node-subscription/blob/main/sources.json">sources.json</a></li></ul>
 <h2>分协议 URI（只含该协议）</h2><ul>{''.join(f'<li>{p} 专用：<a href="./protocols/{PROTOCOL_FILES[p]}">{PROTOCOL_FILES[p]}</a>（{len(protocol_uris[p])} 个）</li>' for p in PROTOCOL_FILES)}</ul>
 <h2>Clash 订阅地址</h2><textarea readonly>https://nilvox.github.io/node-subscription/clash.yaml</textarea>

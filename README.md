@@ -31,6 +31,7 @@ GitHub Pages 访问较慢时，可直接使用仓库 raw 地址：
 - **连通性验证**：在 GitHub Actions runner 上用 mihomo 加载抽样节点，通过 mihomo API 让每个节点真实访问 `https://www.gstatic.com/generate_204` 与 `https://cp.cloudflare.com/generate_204`（超时 5 秒），任意一个成功才算通过。
 - **节点命名**：发布节点统一命名为 `@yudievilla 国旗 国家/地区简称-序号`，例如 `@yudievilla 🇺🇸 US-01`。国家优先从节点名里的旗帜、中文国家/城市名或 ISO 简称识别；没有提示的通过服务器 IP 批量定位，失败用 `UN` 兜底。
 - **只发布可用节点**：验证通过的节点才改名为 `@yudievilla ...` 并写入订阅；无可用节点时保留上一次已验证结果。
+- **去重但未验证的客户端文件**：在验证前另存一份 `dist/unchecked/`，包含全部去重后的候选节点（未测试、未剔除失败节点、未做国旗改名）：`unchecked/clash.yaml`、`unchecked/v2ray.txt`、`unchecked/sing-box-subscription.json`、`unchecked/sing-box.json`、`unchecked/sing-box-nodes.json`、`unchecked/uri.txt`，清单在 `unchecked/clients.json`；按协议拆分在 `unchecked/protocols/`。
 - **输出格式**：Clash / Mihomo 完整配置（含自动测速策略组）、V2Ray base64 订阅、sing-box 完整配置 / TUN 客户端订阅 / 仅节点 outbounds JSON、纯 URI 列表。
 - **原始文件归档**：每个数据源抓到的原始响应在解析、去重、测试之前原样保存。每次运行生成一个纯文本 `raw/YYYY-MM/DD/HHMMSS.txt` 快照，文件内按 `SOURCE` 分段包含本次抓到的全部原始源文件及来源地址；不是压缩包。目录按 UTC+8 日期创建：月份文件夹 `YYYY-MM`，月内日期文件夹 `01`–`31` 排序；每小时运行一次，一天 24 个时间戳文本快照，旧快照不会被覆盖。单个小时内容超过 GitHub 单文件上限时会自动拆成 `HHMMSS-part1.txt`、`HHMMSS-part2.txt`。自动保留最近 **3 天**，更早的日期文件夹自动清理。归档内容不做去重、不测试、不改名。
 - **按客户端协议过滤**：每个订阅文件只写入对应客户端能解析的协议；unsupported 协议和无法转换的传输方式不会混入该客户端的订阅。完整能力矩阵见 `dist/clients.json` 和下方客户端表。
