@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-27T18:30:46Z",
+  "updated_at": "2026-12-27T22:54:17Z",
   "tested": false,
   "note": "去重后的完整候选池，未做抽样验证、未剔除不可用节点、未做国旗改名；客户端请自行测速。",
-  "pool_count": 11165,
+  "pool_count": 11218,
   "uri_failed": 0,
   "clients": {
     "clash-meta": {
@@ -19,7 +19,7 @@
         "vless",
         "vmess"
       ],
-      "count": 11165
+      "count": 11218
     },
     "v2ray": {
       "name": "v2rayNG / v2rayN (Xray core)",
@@ -32,7 +32,7 @@
         "vless",
         "vmess"
       ],
-      "count": 10861
+      "count": 10912
     },
     "sing-box": {
       "name": "sing-box",
@@ -50,7 +50,7 @@
         "vless",
         "vmess"
       ],
-      "count": 11083,
+      "count": 11136,
       "skipped": 82
     },
     "all-uri": {
@@ -67,7 +67,7 @@
         "vless",
         "vmess"
       ],
-      "count": 11165
+      "count": 11218
     }
   },
   "protocol_files": {
@@ -75,25 +75,25 @@
       "file": "unchecked/protocols/shadowsocks.txt",
       "url": "https://nilvox.github.io/node-subscription/unchecked/protocols/shadowsocks.txt",
       "protocol": "ss",
-      "count": 2039
+      "count": 2041
     },
     "vmess": {
       "file": "unchecked/protocols/vmess.txt",
       "url": "https://nilvox.github.io/node-subscription/unchecked/protocols/vmess.txt",
       "protocol": "vmess",
-      "count": 2673
+      "count": 2637
     },
     "vless": {
       "file": "unchecked/protocols/vless.txt",
       "url": "https://nilvox.github.io/node-subscription/unchecked/protocols/vless.txt",
       "protocol": "vless",
-      "count": 5647
+      "count": 5759
     },
     "trojan": {
       "file": "unchecked/protocols/trojan.txt",
       "url": "https://nilvox.github.io/node-subscription/unchecked/protocols/trojan.txt",
       "protocol": "trojan",
-      "count": 502
+      "count": 475
     },
     "hysteria2": {
       "file": "unchecked/protocols/hysteria2.txt",
@@ -105,7 +105,7 @@
       "file": "unchecked/protocols/tuic.txt",
       "url": "https://nilvox.github.io/node-subscription/unchecked/protocols/tuic.txt",
       "protocol": "tuic",
-      "count": 19
+      "count": 21
     },
     "anytls": {
       "file": "unchecked/protocols/anytls.txt",

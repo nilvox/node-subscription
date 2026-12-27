@@ -1,27 +1,27 @@
 {
-  "updated_at": "2026-12-27T18:30:42Z",
-  "updated_local": "2026-12-28 02:30:42 +08:00",
+  "updated_at": "2026-12-27T22:54:12Z",
+  "updated_local": "2026-12-28 06:54:12 +08:00",
   "sources": 143,
   "sources_ok": 143,
   "sources_checked": 143,
   "sources_removed": 0,
-  "candidates": 11165,
-  "duplicates_removed": 14113,
-  "duplicate_groups": 4165,
+  "candidates": 11218,
+  "duplicates_removed": 13849,
+  "duplicate_groups": 4146,
   "pool_file": "all.yaml",
   "pool_note": "Complete deduplicated candidate pool saved before sampling/validation; not a tested subscription.",
   "source_status": [
     {
       "name": "a-bot-git-my-clash-sub",
-      "parsed": 36,
+      "parsed": 37,
       "error": "",
       "kind": "github",
       "repo": "A-BOT-GIT/my-clash-sub",
       "site": "",
       "url": "https://raw.githubusercontent.com/A-BOT-GIT/my-clash-sub/main/dist/clash.yaml",
-      "content_sha256": "9805ee74cf4d5226014b6a359f667af2cf6e60c7cc58849cd18f9367fe26d738",
+      "content_sha256": "8a030f0b9a58b40309044691ad14ecd803c6af392169608640091b5fbef77d6b",
       "raw_file": "a-bot-git-my-clash-sub.txt",
-      "raw_bytes": 16552,
+      "raw_bytes": 16445,
       "health": {
         "status": "active",
         "reasons": []
@@ -61,15 +61,15 @@
     },
     {
       "name": "alfred0505y-free-vpn-subscriptions",
-      "parsed": 1677,
+      "parsed": 1894,
       "error": "",
       "kind": "github",
       "repo": "alfred0505y/free-vpn-subscriptions",
       "site": "",
       "url": "https://raw.githubusercontent.com/alfred0505y/free-vpn-subscriptions/main/ALL.txt",
-      "content_sha256": "295543a994079446243cdb76c92c8a9fd52cc2bb8b110c7eafe81b851ccfb38c",
+      "content_sha256": "c00b6dadfa53072f2ce3b9be545cbf1f887bdb934414f03266296bcead9b0732",
       "raw_file": "alfred0505y-free-vpn-subscriptions.txt",
-      "raw_bytes": 427023,
+      "raw_bytes": 485098,
       "health": {
         "status": "active",
         "reasons": []
@@ -83,9 +83,9 @@
       "repo": "Alirewa/V2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/Alirewa/V2ray-Configs/main/sub2.txt",
-      "content_sha256": "b43a676c3fb1cda2715c67fbe7e73709f2b98e7a298c1444eee3fac73989db1e",
+      "content_sha256": "b4a4deba9dbf0ce967a2788d004cb39777d99a88155377274c44f0a00b3fd9e8",
       "raw_file": "alirewa-v2ray-configs.txt",
-      "raw_bytes": 30472,
+      "raw_bytes": 38764,
       "health": {
         "status": "active",
         "reasons": []
@@ -93,15 +93,15 @@
     },
     {
       "name": "amir-all-b64",
-      "parsed": 441,
+      "parsed": 357,
       "error": "",
       "kind": "github",
       "repo": "AmirVoid12/Free-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/configs_base64.txt",
-      "content_sha256": "f0c34de9a1aea7a5d60ebb09c3ae3338055cec892f8e31f95fc970764712d39c",
+      "content_sha256": "dd5687aae76f34fa4ac32b294535aaf45aa8e708395622257f4a1b4733f8a2dd",
       "raw_file": "amir-all-b64.txt",
-      "raw_bytes": 239996,
+      "raw_bytes": 193896,
       "health": {
         "status": "active",
         "reasons": []
@@ -109,15 +109,15 @@
     },
     {
       "name": "amir-stable",
-      "parsed": 418,
+      "parsed": 340,
       "error": "",
       "kind": "github",
       "repo": "AmirVoid12/Free-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/stable.txt",
-      "content_sha256": "8b52ebe0b8f6835616883bfd1e53ee700a2d6547d86852ac79cf206ae49584dd",
+      "content_sha256": "620c87be4ff6a8d9aba48b773e730cc31eee128b462f4bed4139fe876d598fe0",
       "raw_file": "amir-stable.txt",
-      "raw_bytes": 169706,
+      "raw_bytes": 136884,
       "health": {
         "status": "active",
         "reasons": []
@@ -163,9 +163,9 @@
       "repo": "Andrejewild/happ-v2rayng-configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/Andrejewild/happ-v2rayng-configs/main/sub.txt",
-      "content_sha256": "df8c6c28e0ffa5c77fd31785fb27fcb130c3779db28e9d008899879cb098f5bd",
+      "content_sha256": "83e7f41342835cbb57e970b368e6601c22188929d21d923734c228bf686eb1c9",
       "raw_file": "andrejewild-happ-v2rayng-configs.txt",
-      "raw_bytes": 7291,
+      "raw_bytes": 7300,
       "health": {
         "status": "active",
         "reasons": []
@@ -179,9 +179,9 @@
       "repo": "Andrejewild/hiddify-singbox-configs-ru",
       "site": "",
       "url": "https://raw.githubusercontent.com/Andrejewild/hiddify-singbox-configs-ru/main/sub.txt",
-      "content_sha256": "df8c6c28e0ffa5c77fd31785fb27fcb130c3779db28e9d008899879cb098f5bd",
+      "content_sha256": "83e7f41342835cbb57e970b368e6601c22188929d21d923734c228bf686eb1c9",
       "raw_file": "andrejewild-hiddify-singbox-configs-ru.txt",
-      "raw_bytes": 7291,
+      "raw_bytes": 7300,
       "health": {
         "status": "active",
         "reasons": []
@@ -211,9 +211,9 @@
       "repo": "AriyanMLZM/github-v2ray-configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted/80/Sub4.txt",
-      "content_sha256": "83bccf9bc42988027c4ae29736f7828de30baa0a468ca71d84048e7bf1d7a751",
+      "content_sha256": "841c7e5e419d72e8d6e14107574098279dcb4fd2321b11fcbc7cfa41cae6af83",
       "raw_file": "ariyanmlzm-github-v2ray-configs.txt",
-      "raw_bytes": 18917,
+      "raw_bytes": 18524,
       "health": {
         "status": "active",
         "reasons": []
@@ -227,9 +227,9 @@
       "repo": "asgharkapk/Sub-Config-Extractor",
       "site": "",
       "url": "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/main/output_configs/clash/mahsa-sub_3.yaml",
-      "content_sha256": "7f83e2f7880b4f6e2e2428ce6cabb586979bf6ed1aee55e8652f188205cd4cee",
+      "content_sha256": "47a6f31f2333542b89f4e8645aad8f2b4fd546d155678259f838df4e398ab85d",
       "raw_file": "asgharkapk-sub-config-extractor.txt",
-      "raw_bytes": 4919,
+      "raw_bytes": 5093,
       "health": {
         "status": "active",
         "reasons": []
@@ -237,15 +237,15 @@
     },
     {
       "name": "au1rxx-clash",
-      "parsed": 1995,
+      "parsed": 1996,
       "error": "",
       "kind": "github",
       "repo": "Au1rxx/free-vpn-subscriptions",
       "site": "",
       "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml",
-      "content_sha256": "e1a2a14ead2682c7dd4e313437876dc466848c2f695ddd000317a2e7bf657080",
+      "content_sha256": "506e3c97464ef6213ea1be3a8e07c4b8847b94aa3fe680370d3b4a4f99a8357e",
       "raw_file": "au1rxx-clash.txt",
-      "raw_bytes": 733689,
+      "raw_bytes": 732237,
       "health": {
         "status": "active",
         "reasons": []
@@ -253,15 +253,15 @@
     },
     {
       "name": "au1rxx-v2ray",
-      "parsed": 1995,
+      "parsed": 1996,
       "error": "",
       "kind": "github",
       "repo": "Au1rxx/free-vpn-subscriptions",
       "site": "",
       "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt",
-      "content_sha256": "5b1d8c26d6ad8295ed922c6ec7bd628f5e8ac56b38a23fc58b9f42cdf9847af5",
+      "content_sha256": "fe261c9294d701ee4fe38bc0119fe8aa44c8ec2bb51d57e52b4e31b9be86c40a",
       "raw_file": "au1rxx-v2ray.txt",
-      "raw_bytes": 621224,
+      "raw_bytes": 618608,
       "health": {
         "status": "active",
         "reasons": []
@@ -269,15 +269,15 @@
     },
     {
       "name": "auuuu4-clash-sub-auto",
-      "parsed": 65,
+      "parsed": 67,
       "error": "",
       "kind": "github",
       "repo": "auuuu4/clash-sub-auto",
       "site": "",
       "url": "https://raw.githubusercontent.com/auuuu4/clash-sub-auto/main/s/y37ocm2gmz4m018gwkfbrraeaijr/sub.yaml",
-      "content_sha256": "07ee0dbc16bd2ec9f34c82024871787c2936626a0cda18995834f9314da86933",
+      "content_sha256": "a3c383c69325763173df40b10701ae8321248bd286a1a446aa325a822df72b51",
       "raw_file": "auuuu4-clash-sub-auto.txt",
-      "raw_bytes": 86212,
+      "raw_bytes": 87183,
       "health": {
         "status": "active",
         "reasons": []
@@ -285,15 +285,15 @@
     },
     {
       "name": "aviamastersgh-vpn-free-russia",
-      "parsed": 8582,
+      "parsed": 8604,
       "error": "",
       "kind": "github",
       "repo": "aviamastersgh/vpn-free-russia",
       "site": "",
       "url": "https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt",
-      "content_sha256": "903e7faf419b3e4f522775adafe67bfb932dafc31be4eb47f9fef8f20879677f",
+      "content_sha256": "05f621a41ff2c6e67bb5c6f64a813c1cd6d68dd4a149e13b88a882ef709664d6",
       "raw_file": "aviamastersgh-vpn-free-russia.txt",
-      "raw_bytes": 2254870,
+      "raw_bytes": 2249946,
       "health": {
         "status": "active",
         "reasons": []
@@ -349,15 +349,15 @@
     },
     {
       "name": "brown-short",
-      "parsed": 1791,
+      "parsed": 1704,
       "error": "",
       "kind": "github",
       "repo": "Brown8600/free-vpn-sub-bilingual",
       "site": "",
       "url": "https://raw.githubusercontent.com/Brown8600/free-vpn-sub-bilingual/main/configs/all.short.txt",
-      "content_sha256": "4a61b0093d8ab7c172574dee68ffc12a7c3b7be3c22a99372cfa83f0eaa9b4b5",
+      "content_sha256": "baf5268cdd8da2583132914d8c8cc2d3274b585fba37f4f2241458fda918a591",
       "raw_file": "brown-short.txt",
-      "raw_bytes": 484175,
+      "raw_bytes": 470293,
       "health": {
         "status": "active",
         "reasons": []
@@ -365,15 +365,15 @@
     },
     {
       "name": "bushilian-bushilian",
-      "parsed": 10,
+      "parsed": 12,
       "error": "",
       "kind": "github",
       "repo": "bushilian/bushilian",
       "site": "",
       "url": "https://raw.githubusercontent.com/bushilian/bushilian/main/sub",
-      "content_sha256": "36681680c22c9290d1bdb53a31f1a9dfe9adf5054f7b9e4197135a612fe288ad",
+      "content_sha256": "14ecc60da50556265c63f761740e2cf189d27f521492b4aa8052caafcbba4526",
       "raw_file": "bushilian-bushilian.txt",
-      "raw_bytes": 5225,
+      "raw_bytes": 6973,
       "health": {
         "status": "active",
         "reasons": []
@@ -381,15 +381,15 @@
     },
     {
       "name": "caa-family-caa-v2ray",
-      "parsed": 3031,
+      "parsed": 2994,
       "error": "",
       "kind": "github",
       "repo": "CAA-Family/CAA_V2ray",
       "site": "",
       "url": "https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/All-Configs",
-      "content_sha256": "5e751d8c7d17145bc33e396ac4d9e1e1c2608f1cd2769d00563daef076114159",
+      "content_sha256": "f7a638b36808ef50e7598ec4d0fbb12631242cf73ab10f0606d50f64e421322a",
       "raw_file": "caa-family-caa-v2ray.txt",
-      "raw_bytes": 747340,
+      "raw_bytes": 737228,
       "health": {
         "status": "active",
         "reasons": []
@@ -413,15 +413,15 @@
     },
     {
       "name": "cfen24713-debug-clash-merged-subscription",
-      "parsed": 1528,
+      "parsed": 1421,
       "error": "",
       "kind": "github",
       "repo": "cfen24713-debug/clash-merged-subscription",
       "site": "",
       "url": "https://raw.githubusercontent.com/cfen24713-debug/clash-merged-subscription/main/clash.yaml",
-      "content_sha256": "ddf724242b8982d5b7aec9c04ceeba2e128255508cbbc8c47c072caf8a81b297",
+      "content_sha256": "f0ba1150067924abf67a53e9372ac1ee6e5f01f332d677faa02f39e3d8284ff8",
       "raw_file": "cfen24713-debug-clash-merged-subscription.txt",
-      "raw_bytes": 1348386,
+      "raw_bytes": 1286725,
       "health": {
         "status": "active",
         "reasons": []
@@ -429,15 +429,15 @@
     },
     {
       "name": "chengaopan-automergepublicnodes",
-      "parsed": 298,
+      "parsed": 316,
       "error": "",
       "kind": "github",
       "repo": "chengaopan/AutoMergePublicNodes",
       "site": "",
       "url": "https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/list.meta.yml",
-      "content_sha256": "54bf8aba8a83320ad589ada81939510d22e482fa1755cc7a51000e5d7cd23a32",
+      "content_sha256": "07d0bebbd2bf461a942edd88b7de95cd5797f812320c3d6968c085aa93a447ba",
       "raw_file": "chengaopan-automergepublicnodes.txt",
-      "raw_bytes": 507772,
+      "raw_bytes": 521932,
       "health": {
         "status": "active",
         "reasons": []
@@ -445,15 +445,15 @@
     },
     {
       "name": "chenzihan-b64",
-      "parsed": 1571,
+      "parsed": 1481,
       "error": "",
       "kind": "github",
       "repo": "chenzhihan1751-cyber/node-sub-zixf",
       "site": "",
       "url": "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/base64.txt",
-      "content_sha256": "67b86dc35218c3e8c9dbe148ffe0ac4be3182e7db504066685c65634425a94d0",
+      "content_sha256": "13ced994d3fe645bb65ea6885674b7f2bd7969f679c3038651965a73313b02e2",
       "raw_file": "chenzihan-b64.txt",
-      "raw_bytes": 432581,
+      "raw_bytes": 412673,
       "health": {
         "status": "active",
         "reasons": []
@@ -461,15 +461,15 @@
     },
     {
       "name": "chenzihan-v2ray",
-      "parsed": 1571,
+      "parsed": 1481,
       "error": "",
       "kind": "github",
       "repo": "chenzhihan1751-cyber/node-sub-zixf",
       "site": "",
       "url": "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/v2ray.txt",
-      "content_sha256": "c92030033750b882a872cc6c95237fd6e99565f4be4b3e84dde94aca51ac0d04",
+      "content_sha256": "256c115f4abf1a93e3b1fc582e9246bebeb32aedce12bc19d06579c875ac88e9",
       "raw_file": "chenzihan-v2ray.txt",
-      "raw_bytes": 324433,
+      "raw_bytes": 309503,
       "health": {
         "status": "active",
         "reasons": []
@@ -477,15 +477,15 @@
     },
     {
       "name": "chhjb-free-sub",
-      "parsed": 282,
+      "parsed": 259,
       "error": "",
       "kind": "github",
       "repo": "chhjb/free-sub",
       "site": "",
       "url": "https://raw.githubusercontent.com/chhjb/free-sub/main/output/clash.yaml",
-      "content_sha256": "d06cbc12a73d770043c824897a9426f5c348b80ec6b9e950783b4b6a07ff3a9c",
+      "content_sha256": "7b3ab3c7e51a2893de50960fefe38f8f7e92c257ef5795b00394076b685278f6",
       "raw_file": "chhjb-free-sub.txt",
-      "raw_bytes": 99792,
+      "raw_bytes": 92248,
       "health": {
         "status": "active",
         "reasons": []
@@ -498,7 +498,7 @@
       "kind": "github",
       "repo": "free-nodes/clashfree",
       "site": "",
-      "url": "https://raw.githubusercontent.com/free-nodes/clashfree/main/clash20261227.yml",
+      "url": "https://raw.githubusercontent.com/free-nodes/clashfree/main/clash20261228.yml",
       "content_sha256": "03a671411bffdedf10f523a3945ce26415690685c0e975049bed207660c54cee",
       "raw_file": "clashfree-daily.txt",
       "raw_bytes": 637553,
@@ -541,15 +541,15 @@
     },
     {
       "name": "dailyfree-clash",
-      "parsed": 3052,
+      "parsed": 2963,
       "error": "",
       "kind": "github",
       "repo": "cbusifabcap/daily_free_vpn",
       "site": "",
       "url": "https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/Clash.yml",
-      "content_sha256": "c182d9958d2fe4fe8a6a70826296fde2cfb125adcf3c30f94421ef5713560bd7",
+      "content_sha256": "89d3733f6b6d41a1d409cde9cede81b908378e861fc5c0b7c7969a2d528eaa74",
       "raw_file": "dailyfree-clash.txt",
-      "raw_bytes": 847227,
+      "raw_bytes": 816900,
       "health": {
         "status": "active",
         "reasons": []
@@ -557,15 +557,15 @@
     },
     {
       "name": "dailyfree-v2ray",
-      "parsed": 3866,
+      "parsed": 3708,
       "error": "",
       "kind": "github",
       "repo": "cbusifabcap/daily_free_vpn",
       "site": "",
       "url": "https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/V2Ray.yml",
-      "content_sha256": "7fb71962d32e1686c23b77d5f07156c0a0b533b910c4dc1280fc5338340d34c2",
+      "content_sha256": "5e568da30ee27b75aecb7f06995b03244c4b675b3821c8bd10707c50111c001e",
       "raw_file": "dailyfree-v2ray.txt",
-      "raw_bytes": 1196452,
+      "raw_bytes": 1138112,
       "health": {
         "status": "active",
         "reasons": []
@@ -589,15 +589,15 @@
     },
     {
       "name": "drmikecrypto-pulseconfigs",
-      "parsed": 360,
+      "parsed": 621,
       "error": "",
       "kind": "github",
       "repo": "drmikecrypto/PulseConfigs",
       "site": "",
       "url": "https://raw.githubusercontent.com/drmikecrypto/PulseConfigs/main/verified/clash.yaml",
-      "content_sha256": "ac6ed72cf0fbb5507e2363c47b4ea00c1e0be7477d9da1babfdb6f21b2a779aa",
+      "content_sha256": "920013540198287cbc9fe1e70126ad9a20c438e875fbe07b3b52dd50ccfa03dc",
       "raw_file": "drmikecrypto-pulseconfigs.txt",
-      "raw_bytes": 80571,
+      "raw_bytes": 145161,
       "health": {
         "status": "active",
         "reasons": []
@@ -605,15 +605,15 @@
     },
     {
       "name": "dukemehdi-freelist-v2ray-configs",
-      "parsed": 12041,
+      "parsed": 12086,
       "error": "",
       "kind": "github",
       "repo": "DukeMehdi/FreeList-V2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/DukeMehdi/FreeList-V2ray-Configs/main/Configs/All-DukeMehdi-Configs.txt",
-      "content_sha256": "9de7dea76fb93d860bd6d4107df79afa10ba90165838ad8e77b9e15e898243fa",
+      "content_sha256": "57ddb9ad5ab9e6c1926fcb616c6baf530123c31852a794b686443a4489b3c80d",
       "raw_file": "dukemehdi-freelist-v2ray-configs.txt",
-      "raw_bytes": 3544136,
+      "raw_bytes": 3557760,
       "health": {
         "status": "active",
         "reasons": []
@@ -717,15 +717,15 @@
     },
     {
       "name": "fanqiang123com-free-nodes",
-      "parsed": 3047,
+      "parsed": 2958,
       "error": "",
       "kind": "github",
       "repo": "fanqiang123com/free-nodes",
       "site": "",
       "url": "https://raw.githubusercontent.com/fanqiang123com/free-nodes/main/clash.yaml",
-      "content_sha256": "61161fb7412f8b733b3cf7e11a4aa6d00830d13cd5c4e60372fdb046f5daeeee",
+      "content_sha256": "2e9c7ec67b5709b1d9a0c61a7d23e3feae44bbc154f19eb322a6def8412b2abd",
       "raw_file": "fanqiang123com-free-nodes.txt",
-      "raw_bytes": 1017668,
+      "raw_bytes": 981877,
       "health": {
         "status": "active",
         "reasons": []
@@ -733,15 +733,15 @@
     },
     {
       "name": "farshid78-free-v2ray-configs",
-      "parsed": 4833,
+      "parsed": 4851,
       "error": "",
       "kind": "github",
       "repo": "farshid78/Free-v2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/farshid78/Free-v2ray-Configs/main/light/clash.yaml",
-      "content_sha256": "08911be8b3008dec0cd8320629f7dcd9a6cbd7cdc2cf0b5205b2c858a52f5718",
+      "content_sha256": "858f6e56391148c8ac7e17cc3a5b4836a5d1ee85adfa1afafe72c2d7beeb5bb6",
       "raw_file": "farshid78-free-v2ray-configs.txt",
-      "raw_bytes": 1807765,
+      "raw_bytes": 1800770,
       "health": {
         "status": "active",
         "reasons": []
@@ -797,15 +797,15 @@
     },
     {
       "name": "freeharbor-b64",
-      "parsed": 39,
+      "parsed": 40,
       "error": "",
       "kind": "github",
       "repo": "Leechuihui/FreeHarbor",
       "site": "",
       "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt",
-      "content_sha256": "f1570e98565c213c73fc04d91139c30d5758b832885b7ead4c71a05e5c6e029d",
+      "content_sha256": "f7a8d773944ea87b4ac924f546e2ae241658d764b7d68f0845fe4f05ae7f2133",
       "raw_file": "freeharbor-b64.txt",
-      "raw_bytes": 17965,
+      "raw_bytes": 17737,
       "health": {
         "status": "active",
         "reasons": []
@@ -813,15 +813,15 @@
     },
     {
       "name": "freeharbor-clash",
-      "parsed": 39,
+      "parsed": 40,
       "error": "",
       "kind": "github",
       "repo": "Leechuihui/FreeHarbor",
       "site": "",
       "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/clients/clash.yaml",
-      "content_sha256": "25189b6440a8c716639e4d1324fc247b9ede9ff71da612f8cde367eea7027aa0",
+      "content_sha256": "accb06ded23e3b08ff1bf339db28d10e8130a4b81efcd5ad81359e261d5dd141",
       "raw_file": "freeharbor-clash.txt",
-      "raw_bytes": 14145,
+      "raw_bytes": 13698,
       "health": {
         "status": "active",
         "reasons": []
@@ -877,15 +877,15 @@
     },
     {
       "name": "grisha-seleznev-free-vless-keys-russia",
-      "parsed": 274,
+      "parsed": 226,
       "error": "",
       "kind": "github",
       "repo": "grisha-seleznev/free-vless-keys-russia",
       "site": "",
       "url": "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt",
-      "content_sha256": "b6321d6521e28bf70b342f800f48fe4acf01bc868cb0f40a6f4cb3bede2de48b",
+      "content_sha256": "c69d38168eb2a58b74a548d6880d610f51ef805dace26115a41f975b72fdbcca",
       "raw_file": "grisha-seleznev-free-vless-keys-russia.txt",
-      "raw_bytes": 90797,
+      "raw_bytes": 75453,
       "health": {
         "status": "active",
         "reasons": []
@@ -899,9 +899,9 @@
       "repo": "gslege/CloudflareIP",
       "site": "",
       "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/Vless.txt",
-      "content_sha256": "dcb9fd97331cc142f82ed4a93914b298776a7c531effa356252481b606b322a6",
+      "content_sha256": "820d20b30778c750ac2685e16e340e3f1af6a0b09edc5bc969182800d9779a53",
       "raw_file": "gslege-cloudflareip.txt",
-      "raw_bytes": 4055,
+      "raw_bytes": 4080,
       "health": {
         "status": "active",
         "reasons": []
@@ -909,15 +909,15 @@
     },
     {
       "name": "guhaoxin123-dsh-vpn",
-      "parsed": 2048,
+      "parsed": 1974,
       "error": "",
       "kind": "github",
       "repo": "guhaoxin123/dsh-vpn",
       "site": "",
       "url": "https://raw.githubusercontent.com/guhaoxin123/dsh-vpn/main/clash.yaml",
-      "content_sha256": "756a1fa4bcdaa25e6d25b0f7c8fdfc240f53044ecce9cbfd44e4eaf655fd025b",
+      "content_sha256": "ba9ba6e6c7bcc0f5c10e2156ed12c2a8173919ac690ecbbea22689643c9d0933",
       "raw_file": "guhaoxin123-dsh-vpn.txt",
-      "raw_bytes": 582059,
+      "raw_bytes": 573107,
       "health": {
         "status": "active",
         "reasons": []
@@ -973,15 +973,15 @@
     },
     {
       "name": "hamedmoradi70701-dotcom-free-v2ray-configs",
-      "parsed": 13194,
+      "parsed": 10591,
       "error": "",
       "kind": "github",
       "repo": "hamedmoradi70701-dotcom/Free-v2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/hamedmoradi70701-dotcom/Free-v2ray-Configs/main/heavy/clash.yaml",
-      "content_sha256": "935440fd270627c2357cc99b31e7ec9543b44dfc45578253ac155106e5f4a820",
+      "content_sha256": "d76028b6b6a247dbdff02f510c9650a91850f65af3ecd5da5394420452a23c13",
       "raw_file": "hamedmoradi70701-dotcom-free-v2ray-configs.txt",
-      "raw_bytes": 5391015,
+      "raw_bytes": 4304420,
       "health": {
         "status": "active",
         "reasons": []
@@ -989,15 +989,15 @@
     },
     {
       "name": "hbc1997-nodefusion",
-      "parsed": 16,
+      "parsed": 21,
       "error": "",
       "kind": "github",
       "repo": "hbc1997/nodefusion",
       "site": "",
       "url": "https://raw.githubusercontent.com/hbc1997/nodefusion/main/out/clash.yaml",
-      "content_sha256": "16c9e3a547e39c704710a71f236d2ad271c7693dd54c6b46ac792bfb56202cc7",
+      "content_sha256": "2fd4ca6466ac6151e29f53e8fd86c90e5848eca1863f607ee5a513ecd55c5d69",
       "raw_file": "hbc1997-nodefusion.txt",
-      "raw_bytes": 5466,
+      "raw_bytes": 7036,
       "health": {
         "status": "active",
         "reasons": []
@@ -1011,9 +1011,9 @@
       "repo": "hello-world-1989/cn-news",
       "site": "",
       "url": "https://raw.githubusercontent.com/hello-world-1989/cn-news/main/clash-free.yaml",
-      "content_sha256": "58e5ac4028bb34bdb2850cc1685817f457cc7dad26fd2882181580f87818ca81",
+      "content_sha256": "63fb39ac1c1d572f107ef5195aefbf043e7a014b9195143d358174753355c00d",
       "raw_file": "hello-world-1989-cn-news.txt",
-      "raw_bytes": 531416,
+      "raw_bytes": 531412,
       "health": {
         "status": "active",
         "reasons": []
@@ -1043,9 +1043,9 @@
       "repo": "hulibuld/free-nodes-daily",
       "site": "",
       "url": "https://raw.githubusercontent.com/hulibuld/free-nodes-daily/main/output/full_clash.yaml",
-      "content_sha256": "6c2eeda251862c0ee1769e1d677e6a1e581c43d50780689d6612968fbfdd1366",
+      "content_sha256": "af5cf4d565948d2db002818457845e25ea962cb20ee5e300a35de16745168666",
       "raw_file": "hulibuld-free-nodes-daily.txt",
-      "raw_bytes": 92113,
+      "raw_bytes": 90641,
       "health": {
         "status": "active",
         "reasons": []
@@ -1053,15 +1053,15 @@
     },
     {
       "name": "huqingci1234-clash-plus-subscription",
-      "parsed": 414,
+      "parsed": 401,
       "error": "",
       "kind": "github",
       "repo": "huqingci1234/clash-plus-subscription",
       "site": "",
       "url": "https://raw.githubusercontent.com/huqingci1234/clash-plus-subscription/main/output/config.yaml",
-      "content_sha256": "024f183112ad01f3734869675ed6184b67a7a1cb5105f17c0cb8e339b84d242f",
+      "content_sha256": "01ed9e81f94d80b2fea2a23b46aa3cb7f0ea8b23271f8857d8293998f98977c1",
       "raw_file": "huqingci1234-clash-plus-subscription.txt",
-      "raw_bytes": 146634,
+      "raw_bytes": 141318,
       "health": {
         "status": "active",
         "reasons": []
@@ -1069,15 +1069,15 @@
     },
     {
       "name": "igareck-vpn-configs-for-russia",
-      "parsed": 375,
+      "parsed": 424,
       "error": "",
       "kind": "github",
       "repo": "igareck/vpn-configs-for-russia",
       "site": "",
       "url": "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Clash/PROXIES_ONLY/BLACK_VLESS_RUS_clash_proxies.yaml",
-      "content_sha256": "76ab2361431567cb3d3def5dad50dd6241e8a50a77f4a8568cce927e9f603881",
+      "content_sha256": "134368f61660e128e72873760e1a7f2cd8e9f667d76d133cbcb9e69458451789",
       "raw_file": "igareck-vpn-configs-for-russia.txt",
-      "raw_bytes": 226141,
+      "raw_bytes": 257552,
       "health": {
         "status": "active",
         "reasons": []
@@ -1085,15 +1085,15 @@
     },
     {
       "name": "ishalumi-proxy-node-collector",
-      "parsed": 4011,
+      "parsed": 3542,
       "error": "",
       "kind": "github",
       "repo": "ishalumi/proxy-node-collector",
       "site": "",
       "url": "https://raw.githubusercontent.com/ishalumi/proxy-node-collector/main/output/nodes.txt",
-      "content_sha256": "0d95059e2df1aa50be1788719459ccd19a0086ed4d4523398931821a68c2460c",
+      "content_sha256": "93f521d704e251d967d0c76f4a1ec16993aafe8606c5853322e2b3d18499f194",
       "raw_file": "ishalumi-proxy-node-collector.txt",
-      "raw_bytes": 1014070,
+      "raw_bytes": 898577,
       "health": {
         "status": "active",
         "reasons": []
@@ -1101,15 +1101,15 @@
     },
     {
       "name": "javadz501-sub0",
-      "parsed": 116,
+      "parsed": 111,
       "error": "",
       "kind": "github",
       "repo": "javadz501/SUB0",
       "site": "",
       "url": "https://raw.githubusercontent.com/javadz501/SUB0/main/configs/proxy_configs.txt",
-      "content_sha256": "818296068f10317e1c003ebc6c6174474b923b18c348d4ae979864a13a462703",
+      "content_sha256": "33a455fc8a660855a7e3bcc240e354844ff7817909343ef8faed1f5b48a680e2",
       "raw_file": "javadz501-sub0.txt",
-      "raw_bytes": 20825,
+      "raw_bytes": 20407,
       "health": {
         "status": "active",
         "reasons": []
@@ -1123,7 +1123,7 @@
       "repo": "Jessie-guan/node-pool",
       "site": "",
       "url": "https://raw.githubusercontent.com/Jessie-guan/node-pool/main/dist/clash.yaml",
-      "content_sha256": "3d8864d0245ce0db4664b8942a75a7a9bbe3e3393ae57afb1cc445d8cd15c71f",
+      "content_sha256": "ae1bf30357e358f05eb3ac0dc9cd170c974f52dffb839701ae7e8ffaa5cc8cbb",
       "raw_file": "jessie-guan-node-pool.txt",
       "raw_bytes": 12850,
       "health": {
@@ -1149,15 +1149,15 @@
     },
     {
       "name": "kanaltvyt-dev-freeforyoung",
-      "parsed": 0,
+      "parsed": 99,
       "error": "",
       "kind": "github",
       "repo": "kanaltvyt-dev/FreeForYoung",
       "site": "",
       "url": "https://raw.githubusercontent.com/kanaltvyt-dev/FreeForYoung/main/output/singapore-base64.txt",
-      "content_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "content_sha256": "2e7d3792a75e9a584be38ae5a93dc4e485bf52a6ed6b937b2f2029a2f93e962e",
       "raw_file": "kanaltvyt-dev-freeforyoung.txt",
-      "raw_bytes": 1,
+      "raw_bytes": 30165,
       "health": {
         "status": "active",
         "reasons": []
@@ -1165,15 +1165,15 @@
     },
     {
       "name": "kaneki649717-free-nodes-sub",
-      "parsed": 61,
+      "parsed": 60,
       "error": "",
       "kind": "github",
       "repo": "kaneki649717/free-nodes-sub",
       "site": "",
       "url": "https://raw.githubusercontent.com/kaneki649717/free-nodes-sub/main/sub.yaml",
-      "content_sha256": "eb7378d136668fa708a8cf535460766f9056e20c043491667fcc437eb3aa5d25",
+      "content_sha256": "7616aa88618bf6ba1cc142be0b4440b928c43b514d5cdc484167e80901d76eb4",
       "raw_file": "kaneki649717-free-nodes-sub.txt",
-      "raw_bytes": 29639,
+      "raw_bytes": 30146,
       "health": {
         "status": "active",
         "reasons": []
@@ -1213,15 +1213,15 @@
     },
     {
       "name": "kort0881-vpn-vless-configs-russia",
-      "parsed": 6621,
+      "parsed": 6516,
       "error": "",
       "kind": "github",
       "repo": "kort0881/vpn-vless-configs-russia",
       "site": "",
       "url": "https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/output/vless.txt",
-      "content_sha256": "a678a91314dffd0bf7196a0a5660dc3104e3e0a9b6c211382cb7e4f184498374",
+      "content_sha256": "eff30585443cf4c45dae5ab16452ee21321be04e8ff1b81df0d06013705f7041",
       "raw_file": "kort0881-vpn-vless-configs-russia.txt",
-      "raw_bytes": 2101928,
+      "raw_bytes": 2078473,
       "health": {
         "status": "active",
         "reasons": []
@@ -1251,9 +1251,9 @@
       "repo": "LeilaoMi/AutoMergePublicNodes-Optimized",
       "site": "",
       "url": "https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/global.yaml",
-      "content_sha256": "f3cdc4f03db0b296006b4e1c578fadf3331b4ecdf44b6c141bca9f9f830197ac",
+      "content_sha256": "f490b7e7e25bb42b5321e03f6c8469fb3bb1ee473ca0d781324e884505f910bf",
       "raw_file": "leilaomi-automergepublicnodes-optimized.txt",
-      "raw_bytes": 126217,
+      "raw_bytes": 137513,
       "health": {
         "status": "active",
         "reasons": []
@@ -1261,15 +1261,15 @@
     },
     {
       "name": "lfbibi-lfbibi-dl",
-      "parsed": 294,
+      "parsed": 295,
       "error": "",
       "kind": "github",
       "repo": "lfbibi/LFBIBI-DL",
       "site": "",
       "url": "https://raw.githubusercontent.com/lfbibi/LFBIBI-DL/main/sub",
-      "content_sha256": "342d3e1ca980bfac30a56a2a064dbcdc0ef86eaa2ff2a450a19cb88e0dd122a5",
+      "content_sha256": "5c8c94799875c870111a5e605f3ded31da5f71bb87e4433eb7a1c6e85b0a1ebd",
       "raw_file": "lfbibi-lfbibi-dl.txt",
-      "raw_bytes": 100701,
+      "raw_bytes": 100009,
       "health": {
         "status": "active",
         "reasons": []
@@ -1299,9 +1299,9 @@
       "repo": "liu0615j/free-nodes-daily",
       "site": "",
       "url": "https://raw.githubusercontent.com/liu0615j/free-nodes-daily/main/clash.yaml",
-      "content_sha256": "06a51ec003f453f35b1f1130ab02e0e674c7c844dc23343550a1d23917439288",
+      "content_sha256": "11600bae223301c15303f411d80ae8b358f623daabfb10295cd2bfa444863aac",
       "raw_file": "liu0615j-free-nodes-daily.txt",
-      "raw_bytes": 76537,
+      "raw_bytes": 86296,
       "health": {
         "status": "active",
         "reasons": []
@@ -1309,15 +1309,15 @@
     },
     {
       "name": "liuweicool77-maker-free-node-hub",
-      "parsed": 400,
+      "parsed": 403,
       "error": "",
       "kind": "github",
       "repo": "liuweicool77-maker/free-node-hub",
       "site": "",
       "url": "https://raw.githubusercontent.com/liuweicool77-maker/free-node-hub/main/dist/free-proxies.yaml",
-      "content_sha256": "ca012000c3db00e5bbc103a45b76a3b0614e5d448127171ceaf104fb5dd0d2cd",
+      "content_sha256": "ae97efbc55ae396186345e612be9d77428c439dc2a2b77437b7c56b44f04201e",
       "raw_file": "liuweicool77-maker-free-node-hub.txt",
-      "raw_bytes": 82557,
+      "raw_bytes": 82730,
       "health": {
         "status": "active",
         "reasons": []
@@ -1341,15 +1341,15 @@
     },
     {
       "name": "lorenzazy7kenyon-free-vpn-subscriptions",
-      "parsed": 496,
+      "parsed": 489,
       "error": "",
       "kind": "github",
       "repo": "lorenzazy7kenyon/free-vpn-subscriptions",
       "site": "",
       "url": "https://raw.githubusercontent.com/lorenzazy7kenyon/free-vpn-subscriptions/main/output/stable/clash-0001.yaml",
-      "content_sha256": "a7611467b7132a6bee3d9790cb8584868fb3aecbf683642eb3b31c9e2dea2ad6",
+      "content_sha256": "a0f50861d74c34772cff7bfcb248bcb36117f9cbabd1ab2fecbd671d7fc4bffa",
       "raw_file": "lorenzazy7kenyon-free-vpn-subscriptions.txt",
-      "raw_bytes": 137328,
+      "raw_bytes": 143769,
       "health": {
         "status": "active",
         "reasons": []
@@ -1363,9 +1363,9 @@
       "repo": "ma-1003/pony-nodes",
       "site": "",
       "url": "https://raw.githubusercontent.com/ma-1003/pony-nodes/main/dist/clash.yaml",
-      "content_sha256": "b958ce6b698911aaf474e64588782900a48ccf5d5cb1ca36ebef384709b3f9e3",
+      "content_sha256": "f8d133a09d82d06e0d3f3b4618a20753f40956178575b917d100f90b66c52089",
       "raw_file": "ma-1003-pony-nodes.txt",
-      "raw_bytes": 23473,
+      "raw_bytes": 24760,
       "health": {
         "status": "active",
         "reasons": []
@@ -1405,15 +1405,15 @@
     },
     {
       "name": "mcajun87-free-node-aggregator",
-      "parsed": 32332,
+      "parsed": 33303,
       "error": "",
       "kind": "github",
       "repo": "mcajun87/free-node-aggregator",
       "site": "",
       "url": "https://raw.githubusercontent.com/mcajun87/free-node-aggregator/main/sub/sub.txt",
-      "content_sha256": "2e7135d1b502189c6e4dc7b35d9cdca30f9e3f08d74475f69ee312e24dd06eda",
+      "content_sha256": "8013c85f68a7dcf1d620f5d853544518712ed897b407d2e67226a19783958921",
       "raw_file": "mcajun87-free-node-aggregator.txt",
-      "raw_bytes": 13174968,
+      "raw_bytes": 13567376,
       "health": {
         "status": "active",
         "reasons": []
@@ -1421,15 +1421,15 @@
     },
     {
       "name": "meroseem-acaesub",
-      "parsed": 1581,
+      "parsed": 1460,
       "error": "",
       "kind": "github",
       "repo": "meroseem/acaesub",
       "site": "",
       "url": "https://raw.githubusercontent.com/meroseem/acaesub/main/output/clash.yaml",
-      "content_sha256": "1f8c7c004be642cdda8f519db5995738182cabe06ed5d6dca078a3107bbabc7d",
+      "content_sha256": "2dd1d424171f1e4ba376db16dade25323944c9786bea1f3bc19be246482ee163",
       "raw_file": "meroseem-acaesub.txt",
-      "raw_bytes": 543395,
+      "raw_bytes": 503802,
       "health": {
         "status": "active",
         "reasons": []
@@ -1437,15 +1437,15 @@
     },
     {
       "name": "metafetch-b64",
-      "parsed": 2236,
+      "parsed": 2284,
       "error": "",
       "kind": "github",
       "repo": "lanzm/MetaFetch",
       "site": "",
       "url": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.b64",
-      "content_sha256": "a9afb53923a5ad2ef1b407747d93023d89a54ac79dd6f6ea30b46cac75ec248f",
+      "content_sha256": "85323776a4ac316235bd8b58ac7ffade839b00e64ee3e2947140ccd31bec8908",
       "raw_file": "metafetch-b64.txt",
-      "raw_bytes": 617932,
+      "raw_bytes": 640640,
       "health": {
         "status": "active",
         "reasons": []
@@ -1453,15 +1453,15 @@
     },
     {
       "name": "metafetch-clash",
-      "parsed": 2241,
+      "parsed": 2289,
       "error": "",
       "kind": "github",
       "repo": "lanzm/MetaFetch",
       "site": "",
       "url": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.meta.yml",
-      "content_sha256": "701571e07997e8330f77c3cf06a16907e48497f2d40dbd2e56f41f9342f54581",
+      "content_sha256": "5159e178e9cfbf81e1ce8d1be6d9ca0c4a2b76fd533ac928e532b283d0eae1a4",
       "raw_file": "metafetch-clash.txt",
-      "raw_bytes": 573754,
+      "raw_bytes": 606524,
       "health": {
         "status": "active",
         "reasons": []
@@ -1501,15 +1501,15 @@
     },
     {
       "name": "miravyndev-lobby-configs",
-      "parsed": 60,
+      "parsed": 56,
       "error": "",
       "kind": "github",
       "repo": "miravyndev/lobby-configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/miravyndev/lobby-configs/main/sub/lobby.txt",
-      "content_sha256": "ef8ee5cf2daf632401a7c2cefdd5e3af4d725ff7aebd9665e15ac083c8cf243d",
+      "content_sha256": "e4f79ba17a9855e6cb37be3ed7e728a82d58215fc0a8f290345aa7eb7e172f7e",
       "raw_file": "miravyndev-lobby-configs.txt",
-      "raw_bytes": 24077,
+      "raw_bytes": 25893,
       "health": {
         "status": "active",
         "reasons": []
@@ -1517,15 +1517,15 @@
     },
     {
       "name": "mirrorrepomagic-free-v2ray-public-list",
-      "parsed": 14151,
+      "parsed": 14226,
       "error": "",
       "kind": "github",
       "repo": "mirrorrepomagic/free-v2ray-public-list",
       "site": "",
       "url": "https://raw.githubusercontent.com/mirrorrepomagic/free-v2ray-public-list/main/vless_configs.txt",
-      "content_sha256": "a2e2cb54254203c43ddafb9115c3b4f6cb448303964c0cba7307fc334f0a1ef8",
+      "content_sha256": "322d20ba20abc92a033692436ffc871010871220d8721d4c29a154abcbfd4f18",
       "raw_file": "mirrorrepomagic-free-v2ray-public-list.txt",
-      "raw_bytes": 3680969,
+      "raw_bytes": 3669646,
       "health": {
         "status": "active",
         "reasons": []
@@ -1533,15 +1533,15 @@
     },
     {
       "name": "mohammadbahemmat-v2ray-collector",
-      "parsed": 854,
+      "parsed": 478,
       "error": "",
       "kind": "github",
       "repo": "MohammadBahemmat/V2ray-Collector",
       "site": "",
       "url": "https://raw.githubusercontent.com/MohammadBahemmat/V2ray-Collector/main/all_servers.txt",
-      "content_sha256": "60ef3ec0b5e10521a1d4f4af31254866cbf7acf4bc85e39582d3739d5e9def0c",
+      "content_sha256": "b2cdc74cef1640f48ad13cb34b35e6f318691996bbc6c5110b6fd52e91da3bf7",
       "raw_file": "mohammadbahemmat-v2ray-collector.txt",
-      "raw_bytes": 282542,
+      "raw_bytes": 183919,
       "health": {
         "status": "active",
         "reasons": []
@@ -1549,15 +1549,15 @@
     },
     {
       "name": "morpheusadam-v2ray-config",
-      "parsed": 68484,
+      "parsed": 67477,
       "error": "",
       "kind": "github",
       "repo": "morpheusadam/v2ray-config",
       "site": "",
       "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt",
-      "content_sha256": "a8f97238e0592308599d207fd5bf603422c4d39343ed165273279cb3ca893c80",
+      "content_sha256": "2d9301f8743abe5ec1de1784ca4feefe8eeaf897c83b5fbffacc98191e0ef140",
       "raw_file": "morpheusadam-v2ray-config.txt",
-      "raw_bytes": 16713310,
+      "raw_bytes": 16121364,
       "health": {
         "status": "active",
         "reasons": []
@@ -1565,15 +1565,15 @@
     },
     {
       "name": "mustafabaqer-vestranet-nodes",
-      "parsed": 771,
+      "parsed": 934,
       "error": "",
       "kind": "github",
       "repo": "MustafaBaqer/VestraNet-Nodes",
       "site": "",
       "url": "https://raw.githubusercontent.com/MustafaBaqer/VestraNet-Nodes/main/protocols/vless.txt",
-      "content_sha256": "82892d6f181443692960f86b15f528bff04baf4927f777a40f24613b6f6c2dab",
+      "content_sha256": "fb9210746303da47bb760f50cfc66290d80cf38680706e63c904d41671c5fea8",
       "raw_file": "mustafabaqer-vestranet-nodes.txt",
-      "raw_bytes": 184891,
+      "raw_bytes": 228708,
       "health": {
         "status": "active",
         "reasons": []
@@ -1581,15 +1581,15 @@
     },
     {
       "name": "myominn062-svg-mk-studio-vpn-service",
-      "parsed": 8695,
+      "parsed": 8999,
       "error": "",
       "kind": "github",
       "repo": "myominn062-svg/mk-studio-vpn-service",
       "site": "",
       "url": "https://raw.githubusercontent.com/myominn062-svg/mk-studio-vpn-service/main/vless_configs.txt",
-      "content_sha256": "4a33a73059f932e444610144a1629fce761c60db77fab1f73ae8b58f7938c868",
+      "content_sha256": "eff38f8af86ad53ebe23a5658ac769ef6c1793f1ea1d92d65cc20330dc5233f6",
       "raw_file": "myominn062-svg-mk-studio-vpn-service.txt",
-      "raw_bytes": 2714976,
+      "raw_bytes": 2804860,
       "health": {
         "status": "active",
         "reasons": []
@@ -1645,15 +1645,15 @@
     },
     {
       "name": "nomorewalls-clash",
-      "parsed": 216,
+      "parsed": 229,
       "error": "",
       "kind": "github",
       "repo": "peasoft/NoMoreWalls",
       "site": "",
       "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml",
-      "content_sha256": "9c7d97ff3b395c5e559cd1b04a7654ce258fcbdd198af1eeb7719bf8f3fd74b1",
+      "content_sha256": "6b74d2f8783e779be1c5965dfa1eb631b921ce89720f2839414f138b4e98b7a7",
       "raw_file": "nomorewalls-clash.txt",
-      "raw_bytes": 447557,
+      "raw_bytes": 450897,
       "health": {
         "status": "active",
         "reasons": []
@@ -1661,15 +1661,15 @@
     },
     {
       "name": "nomorewalls-txt",
-      "parsed": 378,
+      "parsed": 386,
       "error": "",
       "kind": "github",
       "repo": "peasoft/NoMoreWalls",
       "site": "",
       "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt",
-      "content_sha256": "9b5e3aeb457bdc0dd46b65a0a26bc82079102f63bee796cc4a54e317416daf9c",
+      "content_sha256": "c8457789481fa8b9ee5e212c7fb3c0f662759a2b03c89ef909b1db2a1876c157",
       "raw_file": "nomorewalls-txt.txt",
-      "raw_bytes": 100824,
+      "raw_bytes": 104096,
       "health": {
         "status": "active",
         "reasons": []
@@ -1699,9 +1699,9 @@
       "repo": "Pawdroid/Free-servers",
       "site": "",
       "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
-      "content_sha256": "f1fa3414f8e36b8898612336c84d5b75249284ef41e1fa862811ad9c8ad1d9dd",
+      "content_sha256": "055871b486b33f291bc5302253344291ec477c50bf3210f21b38c5ec9f6f436a",
       "raw_file": "pawdroid-free-servers.txt",
-      "raw_bytes": 8716,
+      "raw_bytes": 10884,
       "health": {
         "status": "active",
         "reasons": []
@@ -1725,15 +1725,15 @@
     },
     {
       "name": "problemthecode-sylphnet-public",
-      "parsed": 1412,
+      "parsed": 1135,
       "error": "",
       "kind": "github",
       "repo": "ProblemTheCode/SylphNet-public",
       "site": "",
       "url": "https://raw.githubusercontent.com/ProblemTheCode/SylphNet-public/main/sub/sub.txt",
-      "content_sha256": "cf0140ae897a71ccd8628b1dd1b6e638e0a95726674f24dfbe23036f78921e96",
+      "content_sha256": "c18e95b67f0bf2d1b10bc17403ac9798d8b1ed7556508b6104609585e7a04ee1",
       "raw_file": "problemthecode-sylphnet-public.txt",
-      "raw_bytes": 440432,
+      "raw_bytes": 347348,
       "health": {
         "status": "active",
         "reasons": []
@@ -1747,9 +1747,9 @@
       "repo": "rekt0ro/ProxyRift",
       "site": "",
       "url": "https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/all.txt",
-      "content_sha256": "6a23e4cf669b5c7eaa234b02b3effd054c58b8e0987c6ae0500ec9e840781f50",
+      "content_sha256": "5236ea7bbde11d31479b41be2db094e3f067d2497d75766b6756673b567104de",
       "raw_file": "proxyrift-all.txt",
-      "raw_bytes": 546645,
+      "raw_bytes": 561015,
       "health": {
         "status": "active",
         "reasons": []
@@ -1773,15 +1773,15 @@
     },
     {
       "name": "radikal-all-b64",
-      "parsed": 8282,
+      "parsed": 8308,
       "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs_base64.txt",
-      "content_sha256": "89ac518479a25ad3a736e0a4482deab7ed023cb73f2cd145912c5492a00e915c",
+      "content_sha256": "f08a08619b66f306d00e09499d107c1361a0aa26290280212a2f338bebae0299",
       "raw_file": "radikal-all-b64.txt",
-      "raw_bytes": 3106560,
+      "raw_bytes": 3129596,
       "health": {
         "status": "active",
         "reasons": []
@@ -1789,15 +1789,15 @@
     },
     {
       "name": "radikal-all-clash",
-      "parsed": 8379,
+      "parsed": 8399,
       "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/clash.yaml",
-      "content_sha256": "f288dbfac244f0547526d1ddb87161af069e9fac5634f178c948a597971f9077",
+      "content_sha256": "4c9e269eedf1db69550bf5a1d25f4bc7667b25406bffc62be24a0a6b4db18a3f",
       "raw_file": "radikal-all-clash.txt",
-      "raw_bytes": 3655475,
+      "raw_bytes": 3667538,
       "health": {
         "status": "active",
         "reasons": []
@@ -1805,15 +1805,15 @@
     },
     {
       "name": "radikal-verified-b64",
-      "parsed": 1612,
+      "parsed": 1933,
       "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base64.txt",
-      "content_sha256": "99ffbee8af047fa8cbf664d552eca9a20ecf438ec53e7369059a048e9565cbb4",
+      "content_sha256": "3064553395f1770e56030ce41e87f7bb32302c69e8453bfe52865e8455fe79f2",
       "raw_file": "radikal-verified-b64.txt",
-      "raw_bytes": 551161,
+      "raw_bytes": 669749,
       "health": {
         "status": "active",
         "reasons": []
@@ -1821,15 +1821,15 @@
     },
     {
       "name": "radikal-verified-clash",
-      "parsed": 1617,
+      "parsed": 1938,
       "error": "",
       "kind": "github",
       "repo": "0xRadikal/Free-v2ray-Configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/clash.yaml",
-      "content_sha256": "fdc082caf5c4819c68c4959f63e06bbae7e32f254bca995278180ca2698aacb4",
+      "content_sha256": "5693f19a92cfd0b93ab4271a44786fa012d66923a712bf9160ddcdd14da6361d",
       "raw_file": "radikal-verified-clash.txt",
-      "raw_bytes": 655470,
+      "raw_bytes": 792471,
       "health": {
         "status": "active",
         "reasons": []
@@ -1875,9 +1875,9 @@
       "repo": "shaoyouvip/free",
       "site": "",
       "url": "https://raw.githubusercontent.com/shaoyouvip/free/main/all.yaml",
-      "content_sha256": "5625ce6ebe84e4b1d507f5e61868efe61882f41524c4cac3d9f261d07e355075",
+      "content_sha256": "6c2d124d84fd648ac8aae1d76b113fee024484123f7967f4082d37575b61a5ed",
       "raw_file": "shaoyouvip-all.txt",
-      "raw_bytes": 26810,
+      "raw_bytes": 28243,
       "health": {
         "status": "active",
         "reasons": []
@@ -1891,9 +1891,9 @@
       "repo": "shaoyouvip/free",
       "site": "",
       "url": "https://raw.githubusercontent.com/shaoyouvip/free/main/base64.txt",
-      "content_sha256": "decc5475de6c5a9b1566311e0ee7e4db7d543888d3b9be6ecc94bbdcdb9a702b",
+      "content_sha256": "1917c5126aa47a59d7ac6cd59236958ae3bbf7676ea266e6178031e638041e0e",
       "raw_file": "shaoyouvip-b64.txt",
-      "raw_bytes": 16372,
+      "raw_bytes": 17540,
       "health": {
         "status": "active",
         "reasons": []
@@ -1901,15 +1901,15 @@
     },
     {
       "name": "share-daily-node",
-      "parsed": 53,
+      "parsed": 47,
       "error": "",
       "kind": "github",
       "repo": "share-daily/node",
       "site": "",
       "url": "https://raw.githubusercontent.com/share-daily/node/main/clash.yaml",
-      "content_sha256": "fffb030e2d39f0fcd7a2547a25317c03031d5688179828cd88ab21ca8f58d909",
+      "content_sha256": "db44cb66b663f5625ad516dcf940ed5cb458c7a9a3c92bae3e1af1ab017fb2cc",
       "raw_file": "share-daily-node.txt",
-      "raw_bytes": 143689,
+      "raw_bytes": 142264,
       "health": {
         "status": "active",
         "reasons": []
@@ -1949,15 +1949,15 @@
     },
     {
       "name": "solispirit-solvpn",
-      "parsed": 50,
+      "parsed": 49,
       "error": "",
       "kind": "github",
       "repo": "SoliSpirit/SolVPN",
       "site": "",
       "url": "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub4.txt",
-      "content_sha256": "df0d2215f89c2d1b4cd0383dfc663581ab7ad3143f80f56f9c827e375d0a4849",
+      "content_sha256": "5d82b53d509600b399fe859f54c08857008d2bd7e658b3d7581e3ef5df4728e4",
       "raw_file": "solispirit-solvpn.txt",
-      "raw_bytes": 10521,
+      "raw_bytes": 13009,
       "health": {
         "status": "active",
         "reasons": []
@@ -1965,15 +1965,15 @@
     },
     {
       "name": "st0rer-proxy-sub",
-      "parsed": 48,
+      "parsed": 45,
       "error": "",
       "kind": "github",
       "repo": "st0rer/proxy-sub",
       "site": "",
       "url": "https://raw.githubusercontent.com/st0rer/proxy-sub/main/clash.yaml",
-      "content_sha256": "82dc853a98166c130c13976a1efac3ef722320c2ca9da3af13d645b49b9bdbaf",
+      "content_sha256": "394139b8b3ea6629902954cc8d30e5dcd4a2927ea0ac8298b5ac22da1a9c483c",
       "raw_file": "st0rer-proxy-sub.txt",
-      "raw_bytes": 18603,
+      "raw_bytes": 18093,
       "health": {
         "status": "active",
         "reasons": []
@@ -1981,15 +1981,15 @@
     },
     {
       "name": "sunmiao4458-free-proxy-airport",
-      "parsed": 64,
+      "parsed": 60,
       "error": "",
       "kind": "github",
       "repo": "sunmiao4458/free-proxy-airport",
       "site": "",
       "url": "https://raw.githubusercontent.com/sunmiao4458/free-proxy-airport/main/output/clash.yaml",
-      "content_sha256": "1a675a30b430717a6aa8c00004c685558ec70f7bfd55c68ee2f4bbd4b62a33e2",
+      "content_sha256": "8127cfe6f4ffa0129eb05608548fe92544e73c9d4ab45d61ce3adfbe4457d43d",
       "raw_file": "sunmiao4458-free-proxy-airport.txt",
-      "raw_bytes": 26122,
+      "raw_bytes": 26005,
       "health": {
         "status": "active",
         "reasons": []
@@ -2003,9 +2003,9 @@
       "repo": "ts-sf/fly",
       "site": "",
       "url": "https://raw.githubusercontent.com/ts-sf/fly/main/clash",
-      "content_sha256": "f9193d7e1676ebd370011afae2263f055e5988ef13fb49029ace7b9cad48365b",
+      "content_sha256": "a05e63e7471130b20c321c440ae2b4954a855a3dab6ad900ff0783eb3815197e",
       "raw_file": "ts-sf-fly.txt",
-      "raw_bytes": 248717,
+      "raw_bytes": 248736,
       "health": {
         "status": "active",
         "reasons": []
@@ -2029,15 +2029,15 @@
     },
     {
       "name": "uiran23-free-vpn-subscriptions",
-      "parsed": 140,
+      "parsed": 123,
       "error": "",
       "kind": "github",
       "repo": "UIRAN23/free-vpn-subscriptions",
       "site": "",
       "url": "https://raw.githubusercontent.com/UIRAN23/free-vpn-subscriptions/main/sub/mihomo-all.yaml",
-      "content_sha256": "96e1211d55df6d7bf90259552e42e80cdad4c15c0fd8e52a1a72d6e5ef923bd1",
+      "content_sha256": "2cc9be14522cdbc0c57774b1ee4cf77bf7e35546df04b5b7930de59a434bd7e9",
       "raw_file": "uiran23-free-vpn-subscriptions.txt",
-      "raw_bytes": 76500,
+      "raw_bytes": 67095,
       "health": {
         "status": "active",
         "reasons": []
@@ -2189,15 +2189,15 @@
     },
     {
       "name": "wlget-v2ray-configs-64",
-      "parsed": 3,
+      "parsed": 5,
       "error": "",
       "kind": "github",
       "repo": "WLget/V2Ray_configs_64",
       "site": "",
       "url": "https://raw.githubusercontent.com/WLget/V2Ray_configs_64/master/ConfigSub_list.txt",
-      "content_sha256": "93f62650cfc90261496eff6b6523c857cdb41aa560f9219b3d4d47b9c3e466ef",
+      "content_sha256": "3284c8e66d6c320a3c8dec999f81ad73c4bdda9a104fe315d1c65f7b8a155c1b",
       "raw_file": "wlget-v2ray-configs-64.txt",
-      "raw_bytes": 1188,
+      "raw_bytes": 3172,
       "health": {
         "status": "active",
         "reasons": []
@@ -2211,9 +2211,9 @@
       "repo": "xiaozeng2515/vpngate-jp-sub",
       "site": "",
       "url": "https://raw.githubusercontent.com/xiaozeng2515/vpngate-jp-sub/main/sub.yaml",
-      "content_sha256": "e189ef4ad34d6de720f508b86c0e4e32d84816d56438f2fe174864cc05c60daf",
+      "content_sha256": "b53988c9810820e29d1ee1665f90e8461182c8651d3768e278440a012c42ee8b",
       "raw_file": "xiaozeng2515-vpngate-jp-sub.txt",
-      "raw_bytes": 51340,
+      "raw_bytes": 50757,
       "health": {
         "status": "active",
         "reasons": []
@@ -2221,15 +2221,15 @@
     },
     {
       "name": "yugezhang27-bit-my-free-nodes",
-      "parsed": 263,
+      "parsed": 71,
       "error": "",
       "kind": "github",
       "repo": "yugezhang27-bit/my-free-nodes",
       "site": "",
       "url": "https://raw.githubusercontent.com/yugezhang27-bit/my-free-nodes/main/clash.yaml",
-      "content_sha256": "a801cff9d68896656f6ce558086c7e2d42a988be974f8253f4e2eb007e03b7e8",
+      "content_sha256": "6b2bc9ebda785d4a1ff78b12ab7506f90c50ebf7b6005887aaeea46a54c1b70f",
       "raw_file": "yugezhang27-bit-my-free-nodes.txt",
-      "raw_bytes": 200288,
+      "raw_bytes": 56646,
       "health": {
         "status": "active",
         "reasons": []
@@ -2237,15 +2237,15 @@
     },
     {
       "name": "yy1588133-proxy-pool",
-      "parsed": 584,
+      "parsed": 506,
       "error": "",
       "kind": "github",
       "repo": "yy1588133/proxy-pool",
       "site": "",
       "url": "https://raw.githubusercontent.com/yy1588133/proxy-pool/main/clash.yaml",
-      "content_sha256": "be2acd3a0a70b927311b4b85af1610c9088574fb2952517c9cc7e912fc97d165",
+      "content_sha256": "4c3b0878b5628944b8f2f0dc7d863877a4ce0d039853a670791bf76a32f106fd",
       "raw_file": "yy1588133-proxy-pool.txt",
-      "raw_bytes": 384778,
+      "raw_bytes": 360430,
       "health": {
         "status": "active",
         "reasons": []
@@ -2259,9 +2259,9 @@
       "repo": "Z-ikko/ZikkO-Vpn-configs",
       "site": "",
       "url": "https://raw.githubusercontent.com/Z-ikko/ZikkO-Vpn-configs/main/sub/4.txt",
-      "content_sha256": "afc109255e8f85250c0bcbecda3f1d019456c8637dc736d8a0a6b616edd229e3",
+      "content_sha256": "5dec6f924e647c034cab8714be2814ea954537389461935beec9c2d929cede7f",
       "raw_file": "z-ikko-zikko-vpn-configs.txt",
-      "raw_bytes": 79178,
+      "raw_bytes": 79162,
       "health": {
         "status": "active",
         "reasons": []
@@ -2269,15 +2269,15 @@
     },
     {
       "name": "zhuhaiuk-clash",
-      "parsed": 10,
+      "parsed": 16,
       "error": "",
       "kind": "github",
       "repo": "zhuhaiuk/free-nodes",
       "site": "",
       "url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml",
-      "content_sha256": "55856ebecf995c98848372685eccd05a7ea3924457328d4b76db2f82016b6b8a",
+      "content_sha256": "c9a43d6944e1c0e7886ce2b728c13fc46ee2f835610015ea9d8c594048cb5b0c",
       "raw_file": "zhuhaiuk-clash.txt",
-      "raw_bytes": 6440,
+      "raw_bytes": 6903,
       "health": {
         "status": "active",
         "reasons": []
@@ -2285,15 +2285,15 @@
     },
     {
       "name": "zhuhaiuk-extra",
-      "parsed": 6,
+      "parsed": 1,
       "error": "",
       "kind": "github",
       "repo": "zhuhaiuk/free-nodes",
       "site": "",
       "url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/extra_clash_config.yaml",
-      "content_sha256": "f87daa63147029b52a3862ab1f0e6511e9f881c11f7b531983532f98664abcd0",
+      "content_sha256": "cf931b0c5c0ebd9bff06d4545e2ce87560e08e8a389d01d23a619f56cd6173eb",
       "raw_file": "zhuhaiuk-extra.txt",
-      "raw_bytes": 1930,
+      "raw_bytes": 443,
       "health": {
         "status": "active",
         "reasons": []
@@ -2304,10 +2304,10 @@
     "day_dir": "raw/2026-12/28",
     "retention_days": 3,
     "format": "txt",
-    "snapshots_today": 2,
-    "last_snapshot": "raw/2026-12/28/023038.txt",
+    "snapshots_today": 3,
+    "last_snapshot": "raw/2026-12/28/065407.txt",
     "snapshot_parts": 1,
     "files": 143,
-    "bytes": 103603881
+    "bytes": 102140540
   }
 }
