@@ -1,1 +1,1 @@
-
+anytls://47f74d8a-31f4-40fa-bea1-7a4643fd77ca@177.2.20.241:36779/?insecure=1&sni=www.lamer.com&fp=random#%40yudievilla%20%F0%9F%87%B0%F0%9F%87%B7%20KR-01
