@@ -1,1 +1,1 @@
-
+tuic://41b5e789-fd65-48ab-b877-37e665f62a2a:41b5e789-fd65-48ab-b877-37e665f62a2a@kr1.629630.xyz:443?sni=kr1.629630.xyz&alpn=h3&allow_insecure=1#%40yudievilla%20%F0%9F%87%B0%F0%9F%87%B7%20KR-01

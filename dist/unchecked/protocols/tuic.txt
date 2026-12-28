@@ -1,4 +1,4 @@
-tuic://4aa8b639-21ab-45df-acf3-1b9f9a605e35:alvin9999.com@198.247.70.193:33556?alpn=h3&congestion_control=cubic&allow_insecure=1#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%2FSan%20Jose%20%5BGH%3Abarry-far%2FV2ray-config%5D
+tuic://41b5e789-fd65-48ab-b877-37e665f62a2a:41b5e789-fd65-48ab-b877-37e665f62a2a@kr1.629630.xyz:443?sni=kr1.629630.xyz&alpn=h3&allow_insecure=1#KR%20-%20zhuhai.uk%2002
 tuic://95eba93a-e7d7-4030-a085-9ce5c05e3318:95eba93a-e7d7-4030-a085-9ce5c05e3318@singapore.ruixing.fun:58441?sni=singapore.ruixing.fun&alpn=h3&congestion_control=bbr&udp_relay_mode=native&allow_insecure=1#%F0%9F%87%B8%F0%9F%87%ACSG_4%7C3.3MB%2Fs
 tuic://633b661b-272e-457d-85ad-fb0175caa675:633b661b-272e-457d-85ad-fb0175caa675@singapore.ruixing.fun:58441?sni=singapore.ruixing.fun&alpn=h3&congestion_control=bbr&udp_relay_mode=native&allow_insecure=1#%F0%9F%87%B8%F0%9F%87%ACSG_5%7C2.9MB%2Fs
 tuic://4cda0f74-e5d6-45ff-ad98-d2686eb1ec26:4cda0f74-e5d6-45ff-ad98-d2686eb1ec26@singapore.ruixing.fun:58441?sni=singapore.ruixing.fun&alpn=h3&congestion_control=bbr&udp_relay_mode=native&allow_insecure=1#%F0%9F%87%B8%F0%9F%87%ACSG_6%7C1.2MB%2Fs
