@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-28T22:28:38Z",
+  "updated_at": "2026-12-29T04:42:00Z",
   "tested": false,
   "note": "去重后的完整候选池，未做抽样验证、未剔除不可用节点、未做国旗改名；客户端请自行测速。",
-  "pool_count": 10993,
+  "pool_count": 11371,
   "uri_failed": 0,
   "clients": {
     "clash-meta": {
@@ -19,7 +19,7 @@
         "vless",
         "vmess"
       ],
-      "count": 10993
+      "count": 11371
     },
     "v2ray": {
       "name": "v2rayNG / v2rayN (Xray core)",
@@ -32,7 +32,7 @@
         "vless",
         "vmess"
       ],
-      "count": 10655
+      "count": 11031
     },
     "sing-box": {
       "name": "sing-box",
@@ -50,8 +50,8 @@
         "vless",
         "vmess"
       ],
-      "count": 10926,
-      "skipped": 67
+      "count": 11296,
+      "skipped": 75
     },
     "all-uri": {
       "name": "全协议 URI（NekoBox 等）",
@@ -67,7 +67,7 @@
         "vless",
         "vmess"
       ],
-      "count": 10993
+      "count": 11371
     }
   },
   "protocol_files": {
@@ -75,25 +75,25 @@
       "file": "unchecked/protocols/shadowsocks.txt",
       "url": "https://nilvox.github.io/node-subscription/unchecked/protocols/shadowsocks.txt",
       "protocol": "ss",
-      "count": 2002
+      "count": 1931
     },
     "vmess": {
       "file": "unchecked/protocols/vmess.txt",
       "url": "https://nilvox.github.io/node-subscription/unchecked/protocols/vmess.txt",
       "protocol": "vmess",
-      "count": 2765
+      "count": 2773
     },
     "vless": {
       "file": "unchecked/protocols/vless.txt",
       "url": "https://nilvox.github.io/node-subscription/unchecked/protocols/vless.txt",
       "protocol": "vless",
-      "count": 5420
+      "count": 5792
     },
     "trojan": {
       "file": "unchecked/protocols/trojan.txt",
       "url": "https://nilvox.github.io/node-subscription/unchecked/protocols/trojan.txt",
       "protocol": "trojan",
-      "count": 468
+      "count": 535
     },
     "hysteria2": {
       "file": "unchecked/protocols/hysteria2.txt",
@@ -105,7 +105,7 @@
       "file": "unchecked/protocols/tuic.txt",
       "url": "https://nilvox.github.io/node-subscription/unchecked/protocols/tuic.txt",
       "protocol": "tuic",
-      "count": 20
+      "count": 22
     },
     "anytls": {
       "file": "unchecked/protocols/anytls.txt",
