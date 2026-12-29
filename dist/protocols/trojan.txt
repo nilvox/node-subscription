@@ -1,1 +1,1 @@
-trojan://hgjkkjk66-vpnjantit.com@be1.vpnjantit.com:8443?sni=be1.vpnjantit.com#%40yudievilla%20%F0%9F%87%A7%F0%9F%87%AA%20BE-04
+trojan://31591f6d-a620-4d78-80c1-a2c1625f8192@43.200.1.210:443?security=tls&headerType=none&type=tcp&allowInsecure=0&sni=43.200.1.210#%40yudievilla%20%F0%9F%87%B0%F0%9F%87%B7%20KR-02

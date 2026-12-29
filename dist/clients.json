@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T04:44:05Z",
-  "published": 251,
+  "updated_at": "2026-12-29T13:36:23Z",
+  "published": 240,
   "clients": {
     "clash-meta": {
       "name": "Clash Meta / Mihomo / FlClash / Clash Verge Rev",
@@ -16,7 +16,7 @@
         "vless",
         "vmess"
       ],
-      "count": 251
+      "count": 240
     },
     "v2ray": {
       "name": "v2rayNG / v2rayN (Xray core)",
@@ -29,7 +29,7 @@
         "vless",
         "vmess"
       ],
-      "count": 245
+      "count": 232
     },
     "sing-box": {
       "name": "sing-box",
@@ -47,8 +47,8 @@
         "vless",
         "vmess"
       ],
-      "count": 251,
-      "skipped": 0
+      "count": 239,
+      "skipped": 1
     },
     "all-uri": {
       "name": "全协议 URI（NekoBox 等支持全部协议的客户端）",
@@ -64,7 +64,7 @@
         "vless",
         "vmess"
       ],
-      "count": 251
+      "count": 240
     }
   },
   "protocol_files": {
@@ -72,19 +72,19 @@
       "file": "protocols/shadowsocks.txt",
       "url": "https://nilvox.github.io/node-subscription/protocols/shadowsocks.txt",
       "protocol": "ss",
-      "count": 80
+      "count": 70
     },
     "vmess": {
       "file": "protocols/vmess.txt",
       "url": "https://nilvox.github.io/node-subscription/protocols/vmess.txt",
       "protocol": "vmess",
-      "count": 77
+      "count": 79
     },
     "vless": {
       "file": "protocols/vless.txt",
       "url": "https://nilvox.github.io/node-subscription/protocols/vless.txt",
       "protocol": "vless",
-      "count": 87
+      "count": 82
     },
     "trojan": {
       "file": "protocols/trojan.txt",
@@ -96,7 +96,7 @@
       "file": "protocols/hysteria2.txt",
       "url": "https://nilvox.github.io/node-subscription/protocols/hysteria2.txt",
       "protocol": "hysteria2",
-      "count": 5
+      "count": 8
     },
     "tuic": {
       "file": "protocols/tuic.txt",
@@ -108,7 +108,7 @@
       "file": "protocols/anytls.txt",
       "url": "https://nilvox.github.io/node-subscription/protocols/anytls.txt",
       "protocol": "anytls",
-      "count": 1
+      "count": 0
     }
   }
 }
