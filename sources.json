@@ -813,14 +813,6 @@
     "kind": "github"
   },
   {
-    "name": "mhmdxahmd-mafly",
-    "repo": "mhmdxahmd/mafly",
-    "branch": "main",
-    "url": "https://raw.githubusercontent.com/mhmdxahmd/mafly/main/MAfly1/sub/kulao7-7.txt",
-    "max_nodes": 250,
-    "kind": "github"
-  },
-  {
     "name": "miravyndev-lobby-configs",
     "repo": "miravyndev/lobby-configs",
     "branch": "main",
