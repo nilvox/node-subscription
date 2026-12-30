@@ -1,7 +1,17 @@
 {
-  "updated_at": "2026-12-30T01:52:46Z",
-  "count": 1,
+  "updated_at": "2026-12-30T09:19:31Z",
+  "count": 2,
   "sources": [
+    {
+      "name": "kasesm-free-config",
+      "url": "https://raw.githubusercontent.com/kasesm/Free-Config/main/vless_sub.txt",
+      "error": "HTTP Error 404: Not Found",
+      "parsed": 0,
+      "reasons": [
+        "6 consecutive fetch failures"
+      ],
+      "removed_at": "2026-12-30T09:19:31Z"
+    },
     {
       "name": "mhmdxahmd-mafly",
       "url": "https://raw.githubusercontent.com/mhmdxahmd/mafly/main/MAfly1/sub/kulao7-7.txt",

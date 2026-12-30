@@ -701,14 +701,6 @@
     "kind": "github"
   },
   {
-    "name": "kasesm-free-config",
-    "repo": "kasesm/Free-Config",
-    "branch": "main",
-    "url": "https://raw.githubusercontent.com/kasesm/Free-Config/main/vless_sub.txt",
-    "max_nodes": 250,
-    "kind": "github"
-  },
-  {
     "name": "kingmj668-clash-subscriptions",
     "repo": "kingmj668/clash-subscriptions",
     "branch": "main",
