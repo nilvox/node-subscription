@@ -317,14 +317,6 @@
     "kind": "github"
   },
   {
-    "name": "elmoshy-aenet-subs",
-    "repo": "Elmoshy/aenet-subs",
-    "branch": "main",
-    "url": "https://raw.githubusercontent.com/Elmoshy/aenet-subs/main/subs.txt",
-    "max_nodes": 250,
-    "kind": "github"
-  },
-  {
     "name": "freedom-guard-builder-freedom-finder",
     "repo": "Freedom-Guard-Builder/Freedom-Finder",
     "branch": "main",

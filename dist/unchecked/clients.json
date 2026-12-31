@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-30T23:38:47Z",
+  "updated_at": "2026-12-31T06:19:39Z",
   "tested": false,
   "note": "去重后的完整候选池，未做抽样验证、未剔除不可用节点、未做国旗改名；客户端请自行测速。",
-  "pool_count": 10750,
+  "pool_count": 11118,
   "uri_failed": 0,
   "clients": {
     "clash-meta": {
@@ -19,7 +19,7 @@
         "vless",
         "vmess"
       ],
-      "count": 10750
+      "count": 11118
     },
     "v2ray": {
       "name": "v2rayNG / v2rayN (Xray core)",
@@ -32,7 +32,7 @@
         "vless",
         "vmess"
       ],
-      "count": 10442
+      "count": 10806
     },
     "sing-box": {
       "name": "sing-box",
@@ -50,7 +50,7 @@
         "vless",
         "vmess"
       ],
-      "count": 10668,
+      "count": 11036,
       "skipped": 82
     },
     "all-uri": {
@@ -67,7 +67,7 @@
         "vless",
         "vmess"
       ],
-      "count": 10750
+      "count": 11118
     }
   },
   "protocol_files": {
@@ -75,31 +75,31 @@
       "file": "unchecked/protocols/shadowsocks.txt",
       "url": "https://nilvox.github.io/node-subscription/unchecked/protocols/shadowsocks.txt",
       "protocol": "ss",
-      "count": 1986
+      "count": 1968
     },
     "vmess": {
       "file": "unchecked/protocols/vmess.txt",
       "url": "https://nilvox.github.io/node-subscription/unchecked/protocols/vmess.txt",
       "protocol": "vmess",
-      "count": 2784
+      "count": 2810
     },
     "vless": {
       "file": "unchecked/protocols/vless.txt",
       "url": "https://nilvox.github.io/node-subscription/unchecked/protocols/vless.txt",
       "protocol": "vless",
-      "count": 5246
+      "count": 5568
     },
     "trojan": {
       "file": "unchecked/protocols/trojan.txt",
       "url": "https://nilvox.github.io/node-subscription/unchecked/protocols/trojan.txt",
       "protocol": "trojan",
-      "count": 426
+      "count": 460
     },
     "hysteria2": {
       "file": "unchecked/protocols/hysteria2.txt",
       "url": "https://nilvox.github.io/node-subscription/unchecked/protocols/hysteria2.txt",
       "protocol": "hysteria2",
-      "count": 269
+      "count": 273
     },
     "tuic": {
       "file": "unchecked/protocols/tuic.txt",
