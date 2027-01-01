@@ -36,6 +36,8 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: pip install -r requirements.txt
+      - name: Run offline unit tests
+        run: python3 scripts/selftest.py
       - name: Download mihomo
         run: python3 scripts/fetch_mihomo.py /tmp/mihomo
       - name: Fetch all sources, dedupe, save pool, validate sample, rename and publish
@@ -44,7 +46,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist raw sources.json
+          git add dist raw sources.json sources-candidates.json
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else

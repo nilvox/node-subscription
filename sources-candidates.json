@@ -1,0 +1,66 @@
+[
+  {
+    "name": "wenxig-free-nodes-sub",
+    "repo": "wenxig/free-nodes-sub",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/wenxig/free-nodes-sub/main/data/sub.txt",
+    "max_nodes": 200,
+    "kind": "github"
+  },
+  {
+    "name": "svinakraft-maker-flarefeed-trojan",
+    "repo": "svinakraft-maker/FlareFeed",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/svinakraft-maker/FlareFeed/main/public/trojan.txt",
+    "max_nodes": 200,
+    "kind": "github"
+  },
+  {
+    "name": "zhangkaiitugithub-passcro",
+    "repo": "zhangkaiitugithub/passcro",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/zhangkaiitugithub/passcro/main/speednodes.txt",
+    "max_nodes": 200,
+    "kind": "github"
+  },
+  {
+    "name": "mani-moh-pattn-trojan",
+    "repo": "mani-moh/pattn",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/mani-moh/pattn/main/subs/protocols/trojan-tested-iran.txt",
+    "max_nodes": 250,
+    "kind": "github"
+  },
+  {
+    "name": "pctaha501-freetrial-mirror",
+    "repo": "pctaha501-create/FreeVPN-Subscription-Mirror",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/pctaha501-create/FreeVPN-Subscription-Mirror/main/output/v2ray-base64.txt",
+    "max_nodes": 300,
+    "kind": "github"
+  },
+  {
+    "name": "hamzawih0-zorvpn",
+    "repo": "hamzawih0/zorVPN",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/hamzawih0/zorVPN/main/ZorVPN-all.txt",
+    "max_nodes": 200,
+    "kind": "github"
+  },
+  {
+    "name": "xyfqzy-free-nodes-clash",
+    "repo": "xyfqzy/free-nodes",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/xyfqzy/free-nodes/main/docs/subscriptions/clash.yaml",
+    "max_nodes": 200,
+    "kind": "github"
+  },
+  {
+    "name": "llg0301-free-nodes-us",
+    "repo": "llg0301/free-nodes-us",
+    "branch": "main",
+    "url": "https://raw.githubusercontent.com/llg0301/free-nodes-us/main/us-nodes-plain.txt",
+    "max_nodes": 200,
+    "kind": "github"
+  }
+]

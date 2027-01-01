@@ -35,8 +35,12 @@ SOURCES_FILE = ROOT / "sources.json"
 MAX_FETCH_BYTES = 16 * 1024 * 1024
 FETCH_TIMEOUT = 25
 MAX_PER_SOURCE = 250
-SAMPLE_SIZE = int(os.environ.get("SAMPLE_SIZE", "500"))
-MAX_OUTPUT = 500
+SAMPLE_SIZE = int(os.environ.get("SAMPLE_SIZE", "1500"))
+MAX_OUTPUT = int(os.environ.get("MAX_OUTPUT", "3000"))
+HISTORY_MAX = int(os.environ.get("HISTORY_MAX", "3000"))
+MIN_SOURCES = int(os.environ.get("MIN_SOURCES", "140"))
+CANDIDATES_FILE = ROOT / "sources-candidates.json"
+HISTORY_FILE = DIST / "validated-history.json"
 FETCH_CONCURRENCY = 20
 BATCH_SIZE = 150
 TEST_CONCURRENCY = 80
@@ -93,7 +97,13 @@ from archive import (  # noqa: E402
 )
 from singbox import build_singbox_config  # noqa: E402
 from unchecked import build_unchecked_outputs  # noqa: E402
-from source_health import assess_source, check_repo_activity, now_utc  # noqa: E402
+from source_health import (  # noqa: E402
+    FILE_STALE_DAYS,
+    assess_source,
+    check_file_activity,
+    check_repo_activity,
+    now_utc,
+)
 
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 USER_AGENT = (
@@ -187,7 +197,10 @@ def resolve_source_url(source: dict[str, Any]) -> str:
     ]
     if not names:
         return ""
-    latest = sorted(names)[-1]
+    def _natural_key(value: str) -> list[Any]:
+        return [int(part) if part.isdigit() else part.lower() for part in re.split(r"(\d+)", value)]
+
+    latest = max(names, key=_natural_key)
     return f"https://raw.githubusercontent.com/{repo}/{branch}/{urllib.parse.quote(latest)}"
 
 
@@ -245,6 +258,13 @@ def process_source(source: dict[str, Any], archive_dir: Path | None = None) -> d
                 stat["archive_error"] = str(archive_exc)[:160]
         nodes = extract_nodes(text, name)
         stat["parsed"] = len(nodes)
+        # Node-level fingerprint: ignores formatting/reorder/comment-only changes so the
+        # "content unchanged" freshness rule reflects the actual node set.
+        try:
+            fingerprints = sorted(dedupe_key(node) for node in nodes)
+            stat["node_fingerprint"] = hashlib.sha256("\n".join(fingerprints).encode("utf-8")).hexdigest() if fingerprints else ""
+        except Exception:  # noqa: BLE001
+            stat["node_fingerprint"] = ""
         cap = int(source.get("max_nodes") or MAX_PER_SOURCE)
         if len(nodes) > cap:
             rnd = random.Random(20261226 + (zlib.crc32(name.encode("utf-8")) & 0xFFFF))
@@ -507,6 +527,18 @@ def main() -> int:
                     is_dead = False
                     if not dry:
                         source = source_by_name.get(str(label) or "", {})
+                        try:
+                            file_meta = check_file_activity(
+                                source,
+                                str(stat.get("url") or ""),
+                                prev_sources.get(str(label) or ""),
+                                health_now,
+                                github_json,
+                            )
+                            if file_meta:
+                                repo_meta_by_name.setdefault(str(label) or "", {}).update(file_meta)
+                        except Exception as exc:  # noqa: BLE001
+                            log(f"  [health] {label}: file check skipped: {str(exc)[:100]}")
                         entry, reasons = assess_source(
                             stat,
                             source,
@@ -591,6 +623,28 @@ def main() -> int:
                 json.dumps(sources, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
             )
             log(f"removed {len(dead_sources)} dead/stale sources; {len(sources)} active sources remain")
+        if len(sources) < MIN_SOURCES and CANDIDATES_FILE.exists():
+            try:
+                candidates = json.loads(CANDIDATES_FILE.read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                candidates = []
+            if not isinstance(candidates, list):
+                candidates = []
+            existing_repos = {str(item.get("repo") or "").lower() for item in sources if item.get("repo")}
+            promoted: list[dict[str, Any]] = []
+            remaining: list[dict[str, Any]] = []
+            for candidate in candidates:
+                repo_key = str(candidate.get("repo") or "").lower()
+                if len(sources) < MIN_SOURCES and repo_key and repo_key not in existing_repos:
+                    sources.append(candidate)
+                    existing_repos.add(repo_key)
+                    promoted.append(candidate)
+                else:
+                    remaining.append(candidate)
+            if promoted:
+                SOURCES_FILE.write_text(json.dumps(sources, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                CANDIDATES_FILE.write_text(json.dumps(remaining, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                log(f"promoted {len(promoted)} validated candidates to fill the source pool ({len(sources)} sources); they are fetched next run")
         DIST.mkdir(parents=True, exist_ok=True)
         removed_path = DIST / "sources-removed.json"
         removed_by_name: dict[str, Any] = {}
@@ -626,6 +680,7 @@ def main() -> int:
                         "no_success_hours_to_remove": 48,
                         "unchanged_days_to_remove": 7,
                         "github_repo_pushed_days_to_remove": 14,
+                        "source_file_commit_days_to_remove": FILE_STALE_DAYS,
                     },
                     "sources": health_entries,
                 },
@@ -706,17 +761,56 @@ def main() -> int:
             log("DONE: pool-only mode; validation and published subscriptions left untouched")
             return 0
 
-    # Validate a random sample of the unique pool; never validate the whole pool.
-    sample_seed = ""
-    if len(deduped) > SAMPLE_SIZE:
-        sample_seed = os.environ.get("SAMPLE_SEED") or (
-            dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M%S") + f":{SAMPLE_SIZE}"
-        )
-        sampled = random.Random(sample_seed).sample(deduped, SAMPLE_SIZE)
-        log(f"sampled {len(sampled)} of {len(deduped)} unique candidates for validation (seed {sample_seed})")
-    else:
-        sampled = list(deduped)
-        log(f"validating all {len(sampled)} unique candidates (pool smaller than sample size {SAMPLE_SIZE})")
+    # Validation coverage: re-validate nodes that passed before (kept fresh each run), then
+    # rotate through the rest of the pool so every candidate is covered over multiple runs.
+    # Passed nodes are persisted in dist/validated-history.json.
+    history_nodes: dict[str, Any] = {}
+    history_cursor = 0
+    if HISTORY_FILE.exists():
+        try:
+            hist_doc = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
+            history_nodes = hist_doc.get("nodes") or {}
+            history_cursor = int(hist_doc.get("cursor") or 0)
+        except Exception:  # noqa: BLE001
+            history_nodes, history_cursor = {}, 0
+    pool_by_key: dict[str, dict[str, Any]] = {}
+    pool_order: list[str] = []
+    for node in deduped:
+        try:
+            key = dedupe_key(node)
+        except Exception:  # noqa: BLE001
+            continue
+        if key and key not in pool_by_key:
+            pool_by_key[key] = node
+            pool_order.append(key)
+    targets: list[dict[str, Any]] = []
+    target_keys: set[str] = set()
+    for key in sorted(history_nodes.keys()):
+        node = pool_by_key.get(key)
+        if node is None:
+            continue
+        if len(targets) >= HISTORY_MAX:
+            break
+        targets.append(node)
+        target_keys.add(key)
+    history_target_count = len(targets)
+    unseen = [key for key in pool_order if key not in target_keys]
+    if unseen:
+        fresh_keys = [key for key in unseen if key not in history_nodes]
+        order = fresh_keys + [key for key in unseen if key in history_nodes]
+        start = history_cursor % len(order)
+        rotated = order[start:] + order[:start]
+        take = rotated[: max(0, SAMPLE_SIZE)]
+        for key in take:
+            targets.append(pool_by_key[key])
+            target_keys.add(key)
+        history_cursor = (start + len(take)) % max(1, len(order))
+    sampled = targets
+    sample_seed = f"history:{len(history_nodes)};cursor:{history_cursor};targets:{len(sampled)}"
+    log(
+        f"validation targets: {len(sampled)} of {len(deduped)} unique candidates "
+        f"(from history {history_target_count}, rotating {len(sampled) - history_target_count})"
+    )
 
     # Unique, safe display names (reserved Clash names are skipped).
     used = set(RESERVED_NAMES)
@@ -738,6 +832,69 @@ def main() -> int:
             log(f"  valid in batch: {len(result)}")
     finally:
         tester.close()
+
+    # Persist validation history: passed nodes stay in the rotation; failures are
+    # dropped after 2 misses; entries no longer in the pool are pruned.
+    valid_delay: dict[str, int] = {}
+    for proxy, delay in valid:
+        try:
+            valid_delay[dedupe_key(proxy)] = int(delay)
+        except Exception:  # noqa: BLE001
+            continue
+    history_now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    new_history: dict[str, Any] = {}
+    for key in target_keys:
+        node = pool_by_key.get(key)
+        if node is None:
+            continue
+        rec = history_nodes.get(key) if isinstance(history_nodes.get(key), dict) else {}
+        if key in valid_delay:
+            new_history[key] = {
+                "proxy": node,
+                "delay": valid_delay[key],
+                "validated_at": history_now,
+                "hits": int(rec.get("hits") or 0) + 1,
+                "misses": 0,
+            }
+        elif rec:
+            misses = int(rec.get("misses") or 0) + 1
+            if misses < 2 and rec.get("proxy"):
+                new_history[key] = {
+                    "proxy": rec.get("proxy"),
+                    "delay": rec.get("delay", 0),
+                    "validated_at": rec.get("validated_at", history_now),
+                    "hits": int(rec.get("hits") or 0),
+                    "misses": misses,
+                }
+    for key, rec in history_nodes.items():
+        if key in new_history or key in target_keys or key not in pool_by_key:
+            continue
+        if isinstance(rec, dict):
+            new_history[key] = rec
+    if len(new_history) > HISTORY_MAX:
+        new_history = dict(
+            sorted(
+                new_history.items(),
+                key=lambda kv: (int(kv[1].get("delay") or 10**9), -int(kv[1].get("hits") or 0)),
+            )[:HISTORY_MAX]
+        )
+    try:
+        HISTORY_FILE.write_text(
+            json.dumps(
+                {
+                    "updated_at": history_now,
+                    "cursor": history_cursor,
+                    "pool_size": len(pool_by_key),
+                    "nodes": new_history,
+                },
+                ensure_ascii=False,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+    except Exception as exc:  # noqa: BLE001
+        log(f"warning: failed to write validated history: {exc}")
+    log(f"validation history: {len(new_history)} previously validated nodes kept (targets {len(sampled)}, valid {len(valid)})")
 
     if not valid:
         log("FATAL: no valid nodes found; keeping previous output untouched")
