@@ -1,1 +1,4 @@
-tuic://4aa8b639-21ab-45df-acf3-1b9f9a605e35:alvin9999.com@quick2.634570.xyz:33556?sni=quick2.634570.xyz&alpn=h3&congestion_control=bbr#%40OutlineReleasedKey%20%233
+tuic://4aa8b639-21ab-45df-acf3-1b9f9a605e35:alvin9999.com@198.247.124.153:33556?alpn=h3&congestion_control=cubic&sni=quick2.634570.xyz&sub_tag=B004-260618&udp=true&udp_relay_mode=native#%F0%9F%87%BA%F0%9F%87%B8US_2561%7C817KB%2Fs%7CB004-260618
+tuic://2c01eae6-0b6a-11ee-a058-f23c91369f2d:2c01eae6-0b6a-11ee-a058-f23c91369f2d@104bf23a-tpneo0-tzkd63-1jr1u.sj.gotochinatown.net:443?alpn=h3&congestion_control=bbr&sni=104bf23a-tpneo0-tzkd63-1jr1u.sj.gotochinatown.net&sub_tag=M003-260806&udp=true&udp_relay_mode=native#%F0%9F%87%BA%F0%9F%87%B8US_2643%7C3.6MB%2Fs%7CM003-260806
+tuic://4aa8b639-21ab-45df-acf3-1b9f9a605e35:alvin9999.com@quick2.634570.xyz:33556?sni=quick2.634570.xyz&alpn=h3&congestion_control=bbr#%40OutlineReleasedKey%20%232
+tuic://cde6f2b9-44d3-4d1b-8351-95dbad496e81:KnZbydeoghEquDyBQNMQ@45.196.97.184:8444?sni=www.bing.com&alpn=h3&congestion_control=bbr&udp_relay_mode=native&allow_insecure=1#DE%2032%20%5Btuic%5D
