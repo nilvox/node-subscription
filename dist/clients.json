@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T21:32:11Z",
-  "published": 226,
+  "updated_at": "2027-01-01T02:46:43Z",
+  "published": 269,
   "clients": {
     "clash-meta": {
       "name": "Clash Meta / Mihomo / FlClash / Clash Verge Rev",
@@ -16,7 +16,7 @@
         "vless",
         "vmess"
       ],
-      "count": 226
+      "count": 269
     },
     "v2ray": {
       "name": "v2rayNG / v2rayN (Xray core)",
@@ -29,7 +29,7 @@
         "vless",
         "vmess"
       ],
-      "count": 221
+      "count": 261
     },
     "sing-box": {
       "name": "sing-box",
@@ -47,7 +47,7 @@
         "vless",
         "vmess"
       ],
-      "count": 226,
+      "count": 269,
       "skipped": 0
     },
     "all-uri": {
@@ -64,7 +64,7 @@
         "vless",
         "vmess"
       ],
-      "count": 226
+      "count": 269
     }
   },
   "protocol_files": {
@@ -72,31 +72,31 @@
       "file": "protocols/shadowsocks.txt",
       "url": "https://nilvox.github.io/node-subscription/protocols/shadowsocks.txt",
       "protocol": "ss",
-      "count": 67
+      "count": 89
     },
     "vmess": {
       "file": "protocols/vmess.txt",
       "url": "https://nilvox.github.io/node-subscription/protocols/vmess.txt",
       "protocol": "vmess",
-      "count": 82
+      "count": 72
     },
     "vless": {
       "file": "protocols/vless.txt",
       "url": "https://nilvox.github.io/node-subscription/protocols/vless.txt",
       "protocol": "vless",
-      "count": 72
+      "count": 99
     },
     "trojan": {
       "file": "protocols/trojan.txt",
       "url": "https://nilvox.github.io/node-subscription/protocols/trojan.txt",
       "protocol": "trojan",
-      "count": 0
+      "count": 1
     },
     "hysteria2": {
       "file": "protocols/hysteria2.txt",
       "url": "https://nilvox.github.io/node-subscription/protocols/hysteria2.txt",
       "protocol": "hysteria2",
-      "count": 5
+      "count": 8
     },
     "tuic": {
       "file": "protocols/tuic.txt",

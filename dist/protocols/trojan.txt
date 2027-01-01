@@ -1,1 +1,1 @@
-
+trojan://273e3ba1-ef63-47c1-88db-c368bf1e8736@172.66.147.167:443?allowInsecure=1&insecure=1&security=tls&sni=musetest.pages.dev&type=ws&path=%2F#%40yudievilla%20%F0%9F%87%BA%F0%9F%87%B8%20US-37

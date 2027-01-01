@@ -1,3 +1,5 @@
+anytls://dongtaiwang.com@ip5.934618.xyz:55001?sni=ip5.934618.xyz&insecure=1#%F0%9F%87%AB%F0%9F%87%B7%20%E6%B3%95%E5%9B%BD%20%7C%20FRA%203
+anytls://36a06b00fd6590f1@192.238.239.218:8444?sni=www.microsoft.com&insecure=1#%F0%9F%87%BA%F0%9F%87%B8%20%E7%BE%8E%E5%9B%BD%20%7C%20USA%202
 anytls://c90afede-81f8-439d-9a20-f45579f623ec@us77.jdoanst2026.com:443?security=tls&sni=us77.jdoanst2026.com&insecure=0&allowInsecure=0&type=tcp#JP%E6%97%A5%E6%9C%AC%28mibei77.com%20%E7%B1%B3%E8%B4%9D%E8%8A%82%E7%82%B9%E5%88%86%E4%BA%AB%29
 anytls://c90afede-81f8-439d-9a20-f45579f623ec@de003.asgg2026.vip:443?security=tls&insecure=1&allowInsecure=1&type=tcp#DE%E5%BE%B7%E5%9B%BD%28mibei77.com%20%E7%B1%B3%E8%B4%9D%E8%8A%82%E7%82%B9%E5%88%86%E4%BA%AB%29
 anytls://c90afede-81f8-439d-9a20-f45579f623ec@de004.asgg2026.vip:443?security=tls&sni=de004.asgg2026.vip&insecure=0&allowInsecure=0&type=tcp#DE%E5%BE%B7%E5%9B%BD%28mibei77.com%20%E7%B1%B3%E8%B4%9D%E8%8A%82%E7%82%B9%E5%88%86%E4%BA%AB%29%20%232
@@ -9,11 +11,10 @@ anytls://0324fbc29561@5641sdds.df6h451rh.xin:443?sni=images.ctfassets.net&insecu
 anytls://2902c46c8493@rtifgjdr.df6h451rh.xin:443?sni=docs.microsoft.com&insecure=1#%F0%9F%87%B9%F0%9F%87%BC_TW_%E5%8F%B0%E6%B9%BE_IPV4%20%282%29
 anytls://2902c46c8493@ibsdsf.df6h451rh.xin:443?sni=docs.microsoft.com&insecure=1#%F0%9F%87%AD%F0%9F%87%B0_HK_%E9%A6%99%E6%B8%AF_IPV4%20%282%29
 anytls://0324fbc29561@sdf65h46wr.df6h451rh.xin:443?sni=images.ctfassets.net&insecure=1#%F0%9F%87%B9%F0%9F%87%BC_TW_%E5%8F%B0%E6%B9%BE-%3E%F0%9F%87%BA%F0%9F%87%B8_US_%E7%BE%8E%E5%9B%BD_IPV4
-anytls://dongtaiwang.com@ip5.934618.xyz:55001?sni=ip5.934618.xyz&insecure=1#FR-anytls-001-578ms
 anytls://zssrOQ@api.meituan88.com:7008?sni=globalnetworktraffic.com&insecure=1#%F0%9F%87%AD%F0%9F%87%B0HK_7%7C4.7MB%2Fs
 anytls://2902c46c8493@rtifgjdr.df6h451rh.xin:443?security=tls&sni=docs.microsoft.com&insecure=1&allowInsecure=1&type=tcp#%F0%9F%87%B9%F0%9F%87%BCTW%E5%8F%B0%E6%B9%BE%E4%B8%A8yoyapai.com
 anytls://0324fbc29561@a54ge.df6h451rh.xin:443?security=tls&sni=docs.microsoft.com&fp=chrome&insecure=1&allowInsecure=1&type=tcp#%F0%9F%87%B9%F0%9F%87%BCTW%E5%8F%B0%E6%B9%BE%E4%B8%A8yoyapai.com%20%232
 anytls://0324fbc29561@sdf65h46wr.df6h451rh.xin:443?security=tls&sni=images.ctfassets.net&insecure=1&allowInsecure=1&type=tcp#%F0%9F%87%B9%F0%9F%87%BCTW%E5%8F%B0%E6%B9%BE%E4%B8%A8yoyapai.com%20%233
 anytls://2902c46c8493@ibsdsf.df6h451rh.xin:443?security=tls&sni=docs.microsoft.com&fp=chrome&insecure=1&allowInsecure=1&type=tcp#%F0%9F%87%AD%F0%9F%87%B0HK%E9%A6%99%E6%B8%AF%E4%B8%A8yoyapai.com%20%235
 anytls://0324fbc29561@5641sdds.df6h451rh.xin:443?security=tls&sni=images.ctfassets.net&fp=chrome&insecure=1&allowInsecure=1&type=tcp#%F0%9F%87%AD%F0%9F%87%B0HK%E9%A6%99%E6%B8%AF%E4%B8%A8yoyapai.com%20%237
-anytls://0324fbc29561@a54ge.df6h451rh.xin:443?sni=docs.microsoft.com&insecure=1#%F0%9F%87%B9%F0%9F%87%BCTW%E5%8F%B0%E6%B9%BE%E4%B8%A8yoyapai.com%20%283%29
+anytls://0324fbc29561@a54ge.df6h451rh.xin:443?sni=docs.microsoft.com&insecure=1#%F0%9F%87%B9%F0%9F%87%BCTW%E5%8F%B0%E6%B9%BE%E4%B8%A8yoyapai.com%20%234
