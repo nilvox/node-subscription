@@ -1,2 +1,3 @@
-anytls://36a06b00fd6590f1@192.238.239.218:8444?sni=www.microsoft.com&insecure=1#%40yudievilla%20%F0%9F%87%BA%F0%9F%87%B8%20US-224
-anytls://dongtaiwang.com@ip5.934618.xyz:55001?sni=ip5.934618.xyz&insecure=1#%40yudievilla%20%F0%9F%87%AB%F0%9F%87%B7%20FR-139
+anytls://36a06b00fd6590f1@192.238.239.218:8444?sni=www.microsoft.com&insecure=1#%40yudievilla%20%F0%9F%87%BA%F0%9F%87%B8%20US-604
+anytls://dongtaiwang.com@ip5.934618.xyz:55001?sni=ip5.934618.xyz&insecure=1#%40yudievilla%20%F0%9F%87%AB%F0%9F%87%B7%20FR-01
+anytls://e20a6fda-ef1e-4523-8e04-4d67d5560f04@182.237.2.107:2033?sni=182.237.2.107&insecure=1#%40yudievilla%20%F0%9F%87%BA%F0%9F%87%B8%20US-1231

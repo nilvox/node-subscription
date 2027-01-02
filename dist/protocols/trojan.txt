@@ -1,6 +1,6 @@
-trojan://SvCfTrojanbcdd0a945ddc@172.67.155.224:443?sni=proxy.csctvawtfagent.com&type=ws&path=%2Ftrojan-cf&host=proxy.csctvawtfagent.com&fp=chrome#%40yudievilla%20%F0%9F%87%A8%F0%9F%87%A6%20CA-77
-trojan://hgjkkjk66-vpnjantit.com@be1.vpnjantit.com:8443?sni=be1.vpnjantit.com#%40yudievilla%20%F0%9F%87%A7%F0%9F%87%AA%20BE-37
-trojan://dc59711e-f5c9-4c4f-a5e7-502a0c785561@216.167.38.175:443?allowInsecure=0&sni=216-167-38-175.sslip.io#%40yudievilla%20%F0%9F%87%BA%F0%9F%87%B8%20US-1177
-trojan://UX82473651@45.135.228.80:443?sni=faithful-lemming.otter826.click&fp=chrome#%40yudievilla%20%F0%9F%87%B8%F0%9F%87%AC%20SG-53
-trojan://SvCfTrojanbcdd0a945ddc@proxy.csctvawtfagent.com:443?sni=proxy.csctvawtfagent.com&type=ws&path=%2Ftrojan-cf&host=proxy.csctvawtfagent.com&fp=chrome#%40yudievilla%20%F0%9F%87%A8%F0%9F%87%A6%20CA-78
-trojan://5931134d1cde66bf83a54acdfebe7ab2@47.250.84.25:443?#%40yudievilla%20%F0%9F%87%B2%F0%9F%87%BE%20MY-03
+trojan://hgjkkjk66-vpnjantit.com@be1.vpnjantit.com:8443?#%40yudievilla%20%F0%9F%87%A7%F0%9F%87%AA%20BE-24
+trojan://UX82473651@45.135.228.80:443?allowInsecure=1&sni=faithful-lemming.otter826.click&type=tcp#%40yudievilla%20%F0%9F%87%B8%F0%9F%87%AC%20SG-34
+trojan://5931134d1cde66bf83a54acdfebe7ab2@47.250.84.25:443?#%40yudievilla%20%F0%9F%87%B2%F0%9F%87%BE%20MY-04
+trojan://SvCfTrojanbcdd0a945ddc@172.67.155.224:443?path=/trojan-cf&security=tls&insecure=0&host=proxy.csctvawtfagent.com&fp=chrome&type=ws&allowInsecure=0&sni=proxy.csctvawtfagent.com#%40yudievilla%20%F0%9F%87%BA%F0%9F%87%B8%20US-1242
+trojan://SvCfTrojanbcdd0a945ddc@proxy.csctvawtfagent.com:443?allowInsecure=1&insecure=1&security=tls&sni=proxy.csctvawtfagent.com&type=ws&host=proxy.csctvawtfagent.com&path=%2Ftrojan-cf#%40yudievilla%20%F0%9F%87%AB%F0%9F%87%AE%20FI-21
+trojan://dc59711e-f5c9-4c4f-a5e7-502a0c785561@216.167.38.175:443?sni=216-167-38-175.sslip.io#%40yudievilla%20%F0%9F%87%BA%F0%9F%87%B8%20US-1252

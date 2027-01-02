@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-02T00:53:05Z",
-  "published": 2760,
+  "updated_at": "2027-01-02T07:54:11Z",
+  "published": 2827,
   "clients": {
     "clash-meta": {
       "name": "Clash Meta / Mihomo / FlClash / Clash Verge Rev",
@@ -16,7 +16,7 @@
         "vless",
         "vmess"
       ],
-      "count": 2760
+      "count": 2827
     },
     "v2ray": {
       "name": "v2rayNG / v2rayN (Xray core)",
@@ -29,7 +29,7 @@
         "vless",
         "vmess"
       ],
-      "count": 2665
+      "count": 2736
     },
     "sing-box": {
       "name": "sing-box",
@@ -47,8 +47,8 @@
         "vless",
         "vmess"
       ],
-      "count": 2756,
-      "skipped": 4
+      "count": 2820,
+      "skipped": 7
     },
     "all-uri": {
       "name": "全协议 URI（NekoBox 等支持全部协议的客户端）",
@@ -64,7 +64,7 @@
         "vless",
         "vmess"
       ],
-      "count": 2760
+      "count": 2827
     }
   },
   "protocol_files": {
@@ -72,19 +72,19 @@
       "file": "protocols/shadowsocks.txt",
       "url": "https://nilvox.github.io/node-subscription/protocols/shadowsocks.txt",
       "protocol": "ss",
-      "count": 971
+      "count": 905
     },
     "vmess": {
       "file": "protocols/vmess.txt",
       "url": "https://nilvox.github.io/node-subscription/protocols/vmess.txt",
       "protocol": "vmess",
-      "count": 883
+      "count": 1099
     },
     "vless": {
       "file": "protocols/vless.txt",
       "url": "https://nilvox.github.io/node-subscription/protocols/vless.txt",
       "protocol": "vless",
-      "count": 805
+      "count": 726
     },
     "trojan": {
       "file": "protocols/trojan.txt",
@@ -96,19 +96,19 @@
       "file": "protocols/hysteria2.txt",
       "url": "https://nilvox.github.io/node-subscription/protocols/hysteria2.txt",
       "protocol": "hysteria2",
-      "count": 91
+      "count": 87
     },
     "tuic": {
       "file": "protocols/tuic.txt",
       "url": "https://nilvox.github.io/node-subscription/protocols/tuic.txt",
       "protocol": "tuic",
-      "count": 2
+      "count": 1
     },
     "anytls": {
       "file": "protocols/anytls.txt",
       "url": "https://nilvox.github.io/node-subscription/protocols/anytls.txt",
       "protocol": "anytls",
-      "count": 2
+      "count": 3
     }
   }
 }
